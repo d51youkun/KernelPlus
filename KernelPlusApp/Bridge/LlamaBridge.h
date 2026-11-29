@@ -1,1 +1,21 @@
-I2ltcG9ydCA8Rm91bmRhdGlvbi9Gb3VuZGF0aW9uLmg+Ck5TX0FTU1VNRV9OT05OVUxMX0JFR0lOCnR5cGVkZWYgdm9pZCAoXkxsYW1hVG9rZW5DYWxsYmFjaykoTlNTdHJpbmcgKiBfTnVsbGFibGUgcGllY2UsIEJPT0wgaXNEb25lLCBOU0Vycm9yICogX051bGxhYmxlIGVycm9yKTsKQGludGVyZmFjZSBMbGFtYUJyaWRnZSA6IE5TT2JqZWN0CkBwcm9wZXJ0eSAobm9uYXRvbWljLCByZWFkb25seSkgQk9PTCBpc01vZGVsTG9hZGVkOwpAcHJvcGVydHkgKG5vbmF0b21pYywgcmVhZG9ubHksIG51bGxhYmxlKSBOU1N0cmluZyAqbW9kZWxEZXNjcmlwdGlvbjsKQHByb3BlcnR5IChub25hdG9taWMsIGFzc2lnbikgaW50MzJfdCBjb250ZXh0TGVuZ3RoOwpAcHJvcGVydHkgKG5vbmF0b21pYywgYXNzaWduKSBpbnQzMl90IG5HcHVMYXllcnM7CkBwcm9wZXJ0eSAobm9uYXRvbWljLCBhc3NpZ24pIGZsb2F0IHRlbXBlcmF0dXJlOwpAcHJvcGVydHkgKG5vbmF0b21pYywgYXNzaWduKSBpbnQzMl90IHRvcEs7CkBwcm9wZXJ0eSAobm9uYXRvbWljLCBhc3NpZ24pIGZsb2F0IHRvcFA7CkBwcm9wZXJ0eSAobm9uYXRvbWljLCBhc3NpZ24pIGludDMyX3QgbWF4TmV3VG9rZW5zOworICh2b2lkKWluaXRpYWxpemVCYWNrZW5kOworICh2b2lkKWZyZWVCYWNrZW5kOwotIChCT09MKWxvYWRNb2RlbEZyb21QYXRoOihOU1N0cmluZyAqKXBhdGggZXJyb3I6KE5TRXJyb3IgKiopZXJyb3I7Ci0gKHZvaWQpdW5sb2FkTW9kZWw7Ci0gKHZvaWQpZ2VuZXJhdGVGcm9tTWVzc2FnZXM6KE5TQXJyYXk8TlNEaWN0aW9uYXJ5PE5TU3RyaW5nICosIE5TU3RyaW5nICo+ICo+ICopbWVzc2FnZXMKICAgICAgICAgICAgICAgdG9rZW5DYWxsYmFjazooTGxhbWFUb2tlbkNhbGxiYWNrKWNhbGxiYWNrOwotICh2b2lkKWNhbmNlbEdlbmVyYXRpb247CkBlbmQKTlNfQVNTVU1FX05PTk5VTExfRU5ECg==
+#import <Foundation/Foundation.h>
+NS_ASSUME_NONNULL_BEGIN
+typedef void (^LlamaTokenCallback)(NSString * _Nullable piece, BOOL isDone, NSError * _Nullable error);
+@interface LlamaBridge : NSObject
+@property (nonatomic, readonly) BOOL isModelLoaded;
+@property (nonatomic, readonly, nullable) NSString *modelDescription;
+@property (nonatomic, assign) int32_t contextLength;
+@property (nonatomic, assign) int32_t nGpuLayers;
+@property (nonatomic, assign) float temperature;
+@property (nonatomic, assign) int32_t topK;
+@property (nonatomic, assign) float topP;
+@property (nonatomic, assign) int32_t maxNewTokens;
++ (void)initializeBackend;
++ (void)freeBackend;
+- (BOOL)loadModelFromPath:(NSString *)path error:(NSError **)error;
+- (void)unloadModel;
+- (void)generateFromMessages:(NSArray<NSDictionary<NSString *, NSString *> *> *)messages
+               tokenCallback:(LlamaTokenCallback)callback;
+- (void)cancelGeneration;
+@end
+NS_ASSUME_NONNULL_END
