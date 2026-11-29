@@ -1,1 +1,8 @@
-aW1wb3J0IEZvdW5kYXRpb24Kc3RydWN0IE1lc3NhZ2U6IElkZW50aWZpYWJsZSwgQ29kYWJsZSwgRXF1YXRhYmxlIHsKICAgIGVudW0gUm9sZTogU3RyaW5nLCBDb2RhYmxlIHsgY2FzZSBzeXN0ZW0sIHVzZXIsIGFzc2lzdGFudCB9CiAgICB2YXIgaWQ6IFVVSUQgPSBVVUlEKCkKICAgIHZhciByb2xlOiBSb2xlCiAgICB2YXIgY29udGVudDogU3RyaW5nCiAgICB2YXIgZGF0ZTogRGF0ZSA9IERhdGUoKQp9Cg==
+import Foundation
+struct Message: Identifiable, Codable, Equatable {
+    enum Role: String, Codable { case system, user, assistant }
+    var id: UUID = UUID()
+    var role: Role
+    var content: String
+    var date: Date = Date()
+}
