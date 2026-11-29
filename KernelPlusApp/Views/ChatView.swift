@@ -23,6 +23,21 @@ struct ChatView: View {
                 } else {
                     MessageListView(visible: visible)
                 }
+                if vm.isTransient(conv) {
+                    Label("一時チャット：この会話は保存されません", systemImage: "hourglass")
+                        .font(.caption).foregroundStyle(.orange)
+                        .padding(.top, 4)
+                }
+                if !vm.isGenerating, visible.last?.role == .assistant, !(visible.last?.content.isEmpty ?? true) {
+                    Button { vm.regenerate() } label: {
+                        Label("再生成", systemImage: "arrow.clockwise")
+                            .font(.subheadline)
+                            .padding(.horizontal, 12).padding(.vertical, 6)
+                            .background(Color.primary.opacity(0.06), in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.top, 6)
+                }
                 if let s = vm.statusText {
                     Text(s).font(.footnote).foregroundStyle(.secondary)
                         .padding(.horizontal).padding(.top, 4)
@@ -41,6 +56,7 @@ struct ChatView: View {
                 if let conv = vm.selected {
                     Menu {
                         Button { showConvSettings = true } label: { Label("会話の設定", systemImage: "slider.horizontal.3") }
+                        Button { vm.extractMemories() } label: { Label("この会話からメモリを抽出", systemImage: "brain") }
                         Button { exportURL = vm.exportMarkdown(conv) } label: { Label("Markdownで書き出し", systemImage: "square.and.arrow.up") }
                     } label: { Image(systemName: "ellipsis.circle") }
                 }
@@ -49,6 +65,11 @@ struct ChatView: View {
         .sheet(isPresented: $showConvSettings) { ConversationSettingsView() }
         .sheet(item: Binding(get: { exportURL.map { ExportItem(url: $0) } }, set: { exportURL = $0?.url })) { item in
             ShareSheetView(url: item.url)
+        }
+        .sheet(item: $vm.editingMessage) { msg in
+            EditMessageView(initialText: msg.content) { newText in
+                vm.editAndResend(messageId: msg.id, newText: newText)
+            }
         }
     }
 
@@ -152,6 +173,31 @@ private struct GenerationStatsView: View {
             }
         }
         .font(.caption2).foregroundStyle(.secondary)
+    }
+}
+/// Edit-and-resend sheet for a user message (ChatGPT-style).
+struct EditMessageView: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var text: String
+    let onSend: (String) -> Void
+    init(initialText: String, onSend: @escaping (String) -> Void) {
+        _text = State(initialValue: initialText)
+        self.onSend = onSend
+    }
+    var body: some View {
+        NavigationStack {
+            TextEditor(text: $text)
+                .padding()
+                .navigationTitle("メッセージを編集")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) { Button("キャンセル") { dismiss() } }
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("送信") { onSend(text); dismiss() }
+                            .disabled(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    }
+                }
+        }
     }
 }
 struct ExportItem: Identifiable { let url: URL; var id: String { url.path } }
