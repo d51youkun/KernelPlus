@@ -1,1 +1,74 @@
-aW1wb3J0IFN3aWZ0VUkKc3RydWN0IENoYXRWaWV3OiBWaWV3IHsKICAgIEBFbnZpcm9ubWVudE9iamVjdCB2YXIgdm06IENoYXRWaWV3TW9kZWwKICAgIEBTdGF0ZU9iamVjdCBwcml2YXRlIHZhciBzcGVlY2ggPSBTcGVlY2hSZWNvZ25pdGlvblNlcnZpY2UoKQogICAgQFN0YXRlIHByaXZhdGUgdmFyIGlucHV0ID0gIiIKICAgIEBTdGF0ZSBwcml2YXRlIHZhciBzaG93Q29udlNldHRpbmdzID0gZmFsc2UKICAgIEBTdGF0ZSBwcml2YXRlIHZhciBleHBvcnRVUkw6IFVSTD8KICAgIHZhciBib2R5OiBzb21lIFZpZXcgewogICAgICAgIFZTdGFjayhzcGFjaW5nOiAwKSB7CiAgICAgICAgICAgIGlmIGxldCBjb252ID0gdm0uc2VsZWN0ZWQgewogICAgICAgICAgICAgICAgU2Nyb2xsVmlld1JlYWRlciB7IHByb3h5IGluCiAgICAgICAgICAgICAgICAgICAgU2Nyb2xsVmlldyB7CiAgICAgICAgICAgICAgICAgICAgICAgIExhenlWU3RhY2soYWxpZ25tZW50OiAubGVhZGluZywgc3BhY2luZzogMTIpIHsKICAgICAgICAgICAgICAgICAgICAgICAgICAgIEZvckVhY2goY29udi5tZXNzYWdlcy5maWx0ZXIgeyAkMC5yb2xlICE9IC5zeXN0ZW0gfSkgeyBtc2cgaW4KICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBNZXNzYWdlQnViYmxlVmlldyhtZXNzYWdlOiBtc2cpLmlkKG1zZy5pZCkKICAgICAgICAgICAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgICAgICAgICAgICAgIGlmIGxldCBzID0gdm0uc3RhdHVzVGV4dCB7IFRleHQocykuZm9udCguZm9vdG5vdGUpLmZvcmVncm91bmRTdHlsZSguc2Vjb25kYXJ5KSB9CiAgICAgICAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgICAgICAgICAgLnBhZGRpbmcoKQogICAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgICAgICAub25DaGFuZ2Uob2Y6IGNvbnYubWVzc2FnZXMubGFzdD8uY29udGVudCkgeyBfLCBfIGluCiAgICAgICAgICAgICAgICAgICAgICAgIGlmIGxldCBsYXN0ID0gY29udi5tZXNzYWdlcy5sYXN0IHsgd2l0aEFuaW1hdGlvbiB7IHByb3h5LnNjcm9sbFRvKGxhc3QuaWQsIGFuY2hvcjogLmJvdHRvbSkgfSB9CiAgICAgICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgRGl2aWRlcigpCiAgICAgICAgICAgICAgICBzdGF0dXNCYXIoY29udjogY29udikKICAgICAgICAgICAgICAgIElucHV0QmFyVmlldyh0ZXh0OiAkaW5wdXQsIGlzR2VuZXJhdGluZzogdm0uaXNHZW5lcmF0aW5nLCBpc1JlY29yZGluZzogc3BlZWNoLmlzUmVjb3JkaW5nLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgIG9uU2VuZDogeyB2bS5zZW5kKGlucHV0KTsgaW5wdXQgPSAiIiB9LAogICAgICAgICAgICAgICAgICAgICAgICAgICAgIG9uU3RvcDogeyB2bS5jYW5jZWxHZW5lcmF0aW9uKCkgfSwKICAgICAgICAgICAgICAgICAgICAgICAgICAgICBvbk1pYzogeyBzcGVlY2gudG9nZ2xlIHsgdGV4dCBpbiBpbnB1dCA9IHRleHQgfSB9KQogICAgICAgICAgICB9IGVsc2UgewogICAgICAgICAgICAgICAgQ29udGVudFVuYXZhaWxhYmxlVmlldygi5Lya6Kmx44GM44GC44KK44G+44Gb44KTIiwgc3lzdGVtSW1hZ2U6ICJidWJibGUubGVmdC5hbmQuYnViYmxlLnJpZ2h0IiwgZGVzY3JpcHRpb246IFRleHQoIuW3puS4iuOBruODnOOCv+ODs+OBi+OCieaWsOOBl+OBhOS8muipseOCkuS9nOaIkOOBl+OBpuOBj+OBoOOBleOBhCIpKQogICAgICAgICAgICB9CiAgICAgICAgfQogICAgICAgIC5uYXZpZ2F0aW9uVGl0bGUodm0uc2VsZWN0ZWQ/LnRpdGxlID8/ICJLZXJuZWxQbHVzIikKICAgICAgICAubmF2aWdhdGlvbkJhclRpdGxlRGlzcGxheU1vZGUoLmlubGluZSkKICAgICAgICAudG9vbGJhciB7CiAgICAgICAgICAgIGlmIGxldCBjb252ID0gdm0uc2VsZWN0ZWQgewogICAgICAgICAgICAgICAgVG9vbGJhckl0ZW0ocGxhY2VtZW50OiAucHJpbWFyeUFjdGlvbikgewogICAgICAgICAgICAgICAgICAgIE1lbnUgewogICAgICAgICAgICAgICAgICAgICAgICBQaWNrZXIoIuODouODh+ODqyIsIHNlbGVjdGlvbjogQmluZGluZyhnZXQ6IHsgY29udi5tb2RlbElkIH0sIHNldDogeyBpZCBpbiB2bS51cGRhdGVTZWxlY3RlZCB7ICQwLm1vZGVsSWQgPSBpZCB9IH0pKSB7CiAgICAgICAgICAgICAgICAgICAgICAgICAgICBUZXh0KCLml6Llrprjga7jg6Ljg4fjg6siKS50YWcoVVVJRD8ubm9uZSkKICAgICAgICAgICAgICAgICAgICAgICAgICAgIEZvckVhY2godm0ubW9kZWxNYW5hZ2VyLm1vZGVscykgeyBtIGluIFRleHQobS5uYW1lKS50YWcoT3B0aW9uYWwobS5pZCkpIH0KICAgICAgICAgICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgICAgICAgICBCdXR0b24geyBzaG93Q29udlNldHRpbmdzID0gdHJ1ZSB9IGxhYmVsOiB7IExhYmVsKCLkvJroqbHjga7oqK3lrpoiLCBzeXN0ZW1JbWFnZTogInNsaWRlci5ob3Jpem9udGFsLjMiKSB9CiAgICAgICAgICAgICAgICAgICAgICAgIEJ1dHRvbiB7IGV4cG9ydFVSTCA9IHZtLmV4cG9ydE1hcmtkb3duKGNvbnYpIH0gbGFiZWw6IHsgTGFiZWwoIk1hcmtkb3du44Gn5pu444GN5Ye644GXIiwgc3lzdGVtSW1hZ2U6ICJzcXVhcmUuYW5kLmFycm93LnVwIikgfQogICAgICAgICAgICAgICAgICAgIH0gbGFiZWw6IHsgSW1hZ2Uoc3lzdGVtTmFtZTogImVsbGlwc2lzLmNpcmNsZSIpIH0KICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgfQogICAgICAgIH0KICAgICAgICAuc2hlZXQoaXNQcmVzZW50ZWQ6ICRzaG93Q29udlNldHRpbmdzKSB7IENvbnZlcnNhdGlvblNldHRpbmdzVmlldygpIH0KICAgICAgICAuc2hlZXQoaXRlbTogQmluZGluZyhnZXQ6IHsgZXhwb3J0VVJMLm1hcCB7IEV4cG9ydEl0ZW0odXJsOiAkMCkgfSB9LCBzZXQ6IHsgZXhwb3J0VVJMID0gJDA/LnVybCB9KSkgeyBpdGVtIGluCiAgICAgICAgICAgIFNoYXJlU2hlZXRWaWV3KHVybDogaXRlbS51cmwpCiAgICAgICAgfQogICAgfQogICAgcHJpdmF0ZSBmdW5jIHN0YXR1c0Jhcihjb252OiBDb252ZXJzYXRpb24pIC0+IHNvbWUgVmlldyB7CiAgICAgICAgSFN0YWNrKHNwYWNpbmc6IDEyKSB7CiAgICAgICAgICAgIFRleHQodm0uYWN0aXZlTW9kZWwoZm9yOiBjb252KT8ubmFtZSA/PyAi44Oi44OH44Or5pyq6YG45oqeIikubGluZUxpbWl0KDEpCiAgICAgICAgICAgIFNwYWNlcigpCiAgICAgICAgICAgIGlmIHZtLmlzR2VuZXJhdGluZyB8fCB2bS5sbGFtYS5nZW5lcmF0ZWRUb2tlbnMgPiAwIHsKICAgICAgICAgICAgICAgIFRleHQoU3RyaW5nKGZvcm1hdDogIiUuMWYgdG9rL3MiLCB2bS5sbGFtYS50b2tlbnNQZXJTZWNvbmQpKQogICAgICAgICAgICAgICAgVGV4dCgiXCh2bS5sbGFtYS5nZW5lcmF0ZWRUb2tlbnMpIHRva2VucyIpCiAgICAgICAgICAgIH0KICAgICAgICAgICAgVGV4dChTdHJpbmcoZm9ybWF0OiAiUkFNICUuMGYgTUIiLCBMbGFtYVNlcnZpY2UubWVtb3J5VXNhZ2VNQikpCiAgICAgICAgfQogICAgICAgIC5mb250KC5jYXB0aW9uKS5mb3JlZ3JvdW5kU3R5bGUoLnNlY29uZGFyeSkucGFkZGluZyguaG9yaXpvbnRhbCkucGFkZGluZygudmVydGljYWwsIDQpCiAgICB9Cn0Kc3RydWN0IEV4cG9ydEl0ZW06IElkZW50aWZpYWJsZSB7IGxldCB1cmw6IFVSTDsgdmFyIGlkOiBTdHJpbmcgeyB1cmwucGF0aCB9IH0Kc3RydWN0IFNoYXJlU2hlZXRWaWV3OiBVSVZpZXdDb250cm9sbGVyUmVwcmVzZW50YWJsZSB7CiAgICBsZXQgdXJsOiBVUkwKICAgIGZ1bmMgbWFrZVVJVmlld0NvbnRyb2xsZXIoY29udGV4dDogQ29udGV4dCkgLT4gVUlBY3Rpdml0eVZpZXdDb250cm9sbGVyIHsgVUlBY3Rpdml0eVZpZXdDb250cm9sbGVyKGFjdGl2aXR5SXRlbXM6IFt1cmxdLCBhcHBsaWNhdGlvbkFjdGl2aXRpZXM6IG5pbCkgfQogICAgZnVuYyB1cGRhdGVVSVZpZXdDb250cm9sbGVyKF8gdmM6IFVJQWN0aXZpdHlWaWV3Q29udHJvbGxlciwgY29udGV4dDogQ29udGV4dCkge30KfQo=
+import SwiftUI
+struct ChatView: View {
+    @EnvironmentObject var vm: ChatViewModel
+    @StateObject private var speech = SpeechRecognitionService()
+    @State private var input = ""
+    @State private var showConvSettings = false
+    @State private var exportURL: URL?
+    var body: some View {
+        VStack(spacing: 0) {
+            if let conv = vm.selected {
+                ScrollViewReader { proxy in
+                    ScrollView {
+                        LazyVStack(alignment: .leading, spacing: 12) {
+                            ForEach(conv.messages.filter { $0.role != .system }) { msg in
+                                MessageBubbleView(message: msg).id(msg.id)
+                            }
+                            if let s = vm.statusText { Text(s).font(.footnote).foregroundStyle(.secondary) }
+                        }
+                        .padding()
+                    }
+                    .onChange(of: conv.messages.last?.content) { _, _ in
+                        if let last = conv.messages.last { withAnimation { proxy.scrollTo(last.id, anchor: .bottom) } }
+                    }
+                }
+                Divider()
+                statusBar(conv: conv)
+                InputBarView(text: $input, isGenerating: vm.isGenerating, isRecording: speech.isRecording,
+                             onSend: { vm.send(input); input = "" },
+                             onStop: { vm.cancelGeneration() },
+                             onMic: { speech.toggle { text in input = text } })
+            } else {
+                ContentUnavailableView("会話がありません", systemImage: "bubble.left.and.bubble.right", description: Text("左上のボタンから新しい会話を作成してください"))
+            }
+        }
+        .navigationTitle(vm.selected?.title ?? "KernelPlus")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            if let conv = vm.selected {
+                ToolbarItem(placement: .primaryAction) {
+                    Menu {
+                        Picker("モデル", selection: Binding(get: { conv.modelId }, set: { id in vm.updateSelected { $0.modelId = id } })) {
+                            Text("既定のモデル").tag(UUID?.none)
+                            ForEach(vm.modelManager.models) { m in Text(m.name).tag(Optional(m.id)) }
+                        }
+                        Button { showConvSettings = true } label: { Label("会話の設定", systemImage: "slider.horizontal.3") }
+                        Button { exportURL = vm.exportMarkdown(conv) } label: { Label("Markdownで書き出し", systemImage: "square.and.arrow.up") }
+                    } label: { Image(systemName: "ellipsis.circle") }
+                }
+            }
+        }
+        .sheet(isPresented: $showConvSettings) { ConversationSettingsView() }
+        .sheet(item: Binding(get: { exportURL.map { ExportItem(url: $0) } }, set: { exportURL = $0?.url })) { item in
+            ShareSheetView(url: item.url)
+        }
+    }
+    private func statusBar(conv: Conversation) -> some View {
+        HStack(spacing: 12) {
+            Text(vm.activeModel(for: conv)?.name ?? "モデル未選択").lineLimit(1)
+            Spacer()
+            if vm.isGenerating || vm.llama.generatedTokens > 0 {
+                Text(String(format: "%.1f tok/s", vm.llama.tokensPerSecond))
+                Text("\(vm.llama.generatedTokens) tokens")
+            }
+            Text(String(format: "RAM %.0f MB", LlamaService.memoryUsageMB))
+        }
+        .font(.caption).foregroundStyle(.secondary).padding(.horizontal).padding(.vertical, 4)
+    }
+}
+struct ExportItem: Identifiable { let url: URL; var id: String { url.path } }
+struct ShareSheetView: UIViewControllerRepresentable {
+    let url: URL
+    func makeUIViewController(context: Context) -> UIActivityViewController { UIActivityViewController(activityItems: [url], applicationActivities: nil) }
+    func updateUIViewController(_ vc: UIActivityViewController, context: Context) {}
+}
