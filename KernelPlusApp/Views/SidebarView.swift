@@ -1,1 +1,35 @@
-aW1wb3J0IFN3aWZ0VUkKc3RydWN0IFNpZGViYXJWaWV3OiBWaWV3IHsKICAgIEBFbnZpcm9ubWVudE9iamVjdCB2YXIgdm06IENoYXRWaWV3TW9kZWwKICAgIEBCaW5kaW5nIHZhciBzaG93TW9kZWxzOiBCb29sCiAgICBAQmluZGluZyB2YXIgc2hvd1NldHRpbmdzOiBCb29sCiAgICB2YXIgYm9keTogc29tZSBWaWV3IHsKICAgICAgICBMaXN0IHsKICAgICAgICAgICAgRm9yRWFjaCh2bS5ncm91cGVkQnlEYXRlLCBpZDogXC4wKSB7IGdyb3VwIGluCiAgICAgICAgICAgICAgICBTZWN0aW9uKGdyb3VwLjApIHsKICAgICAgICAgICAgICAgICAgICBGb3JFYWNoKGdyb3VwLjEpIHsgY29udiBpbgogICAgICAgICAgICAgICAgICAgICAgICBCdXR0b24geyB2bS5zZWxlY3QoY29udikgfSBsYWJlbDogewogICAgICAgICAgICAgICAgICAgICAgICAgICAgVlN0YWNrKGFsaWdubWVudDogLmxlYWRpbmcsIHNwYWNpbmc6IDIpIHsKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBUZXh0KGNvbnYudGl0bGUpLmxpbmVMaW1pdCgxKS5mb3JlZ3JvdW5kU3R5bGUoLnByaW1hcnkpCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgVGV4dChjb252LnVwZGF0ZWRBdCwgc3R5bGU6IC5kYXRlKS5mb250KC5jYXB0aW9uKS5mb3JlZ3JvdW5kU3R5bGUoLnNlY29uZGFyeSkKICAgICAgICAgICAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgICAgICAgICAubGlzdFJvd0JhY2tncm91bmQodm0uc2VsZWN0ZWRJZCA9PSBjb252LmlkID8gQ29sb3IuYWNjZW50Q29sb3Iub3BhY2l0eSgwLjE1KSA6IG5pbCkKICAgICAgICAgICAgICAgICAgICAgICAgLnN3aXBlQWN0aW9ucyB7IEJ1dHRvbihyb2xlOiAuZGVzdHJ1Y3RpdmUpIHsgdm0uZGVsZXRlQ29udmVyc2F0aW9uKGNvbnYpIH0gbGFiZWw6IHsgTGFiZWwoIuWJiumZpCIsIHN5c3RlbUltYWdlOiAidHJhc2giKSB9IH0KICAgICAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICAgICAgLm5hdmlnYXRpb25UaXRsZSgiS2VybmVsUGx1cyIpCiAgICAgICAgLnRvb2xiYXIgewogICAgICAgICAgICBUb29sYmFySXRlbShwbGFjZW1lbnQ6IC5wcmltYXJ5QWN0aW9uKSB7CiAgICAgICAgICAgICAgICBCdXR0b24geyB2bS5uZXdDb252ZXJzYXRpb24oKSB9IGxhYmVsOiB7IEltYWdlKHN5c3RlbU5hbWU6ICJzcXVhcmUuYW5kLnBlbmNpbCIpIH0KICAgICAgICAgICAgfQogICAgICAgICAgICBUb29sYmFySXRlbUdyb3VwKHBsYWNlbWVudDogLmJvdHRvbUJhcikgewogICAgICAgICAgICAgICAgQnV0dG9uIHsgc2hvd01vZGVscyA9IHRydWUgfSBsYWJlbDogeyBMYWJlbCgi44Oi44OH44OrIiwgc3lzdGVtSW1hZ2U6ICJjdWJlLmJveCIpIH0KICAgICAgICAgICAgICAgIFNwYWNlcigpCiAgICAgICAgICAgICAgICBCdXR0b24geyBzaG93U2V0dGluZ3MgPSB0cnVlIH0gbGFiZWw6IHsgTGFiZWwoIuioreWumiIsIHN5c3RlbUltYWdlOiAiZ2VhcnNoYXBlIikgfQogICAgICAgICAgICB9CiAgICAgICAgfQogICAgfQp9Cg==
+import SwiftUI
+struct SidebarView: View {
+    @EnvironmentObject var vm: ChatViewModel
+    @Binding var showModels: Bool
+    @Binding var showSettings: Bool
+    var body: some View {
+        List {
+            ForEach(vm.groupedByDate, id: \.0) { group in
+                Section(group.0) {
+                    ForEach(group.1) { conv in
+                        Button { vm.select(conv) } label: {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(conv.title).lineLimit(1).foregroundStyle(.primary)
+                                Text(conv.updatedAt, style: .date).font(.caption).foregroundStyle(.secondary)
+                            }
+                        }
+                        .listRowBackground(vm.selectedId == conv.id ? Color.accentColor.opacity(0.15) : nil)
+                        .swipeActions { Button(role: .destructive) { vm.deleteConversation(conv) } label: { Label("削除", systemImage: "trash") } }
+                    }
+                }
+            }
+        }
+        .navigationTitle("KernelPlus")
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Button { vm.newConversation() } label: { Image(systemName: "square.and.pencil") }
+            }
+            ToolbarItemGroup(placement: .bottomBar) {
+                Button { showModels = true } label: { Label("モデル", systemImage: "cube.box") }
+                Spacer()
+                Button { showSettings = true } label: { Label("設定", systemImage: "gearshape") }
+            }
+        }
+    }
+}
