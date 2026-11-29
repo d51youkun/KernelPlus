@@ -10,4 +10,23 @@ struct AppSettings: Codable, Equatable {
     var params = GenerationParams()
     var defaultSystemPrompt: String = "あなたは親切なAIアシスタントです。"
     var activeModelId: UUID? = nil
+    /// Long-term memory (like ChatGPT/Muse memory): saved facts about
+    /// the user are injected into every conversation's system prompt.
+    var useMemory: Bool = true
+    /// Optional web search (DuckDuckGo) whose results are added to the
+    /// prompt context for each generation.
+    var webSearch: Bool = false
+
+    enum CodingKeys: String, CodingKey { case params, defaultSystemPrompt, activeModelId, useMemory, webSearch }
+    init() {}
+    // Custom decode so settings saved by older builds (without the
+    // newer keys) keep working instead of resetting to defaults.
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        params = try c.decodeIfPresent(GenerationParams.self, forKey: .params) ?? GenerationParams()
+        defaultSystemPrompt = try c.decodeIfPresent(String.self, forKey: .defaultSystemPrompt) ?? "あなたは親切なAIアシスタントです。"
+        activeModelId = try c.decodeIfPresent(UUID.self, forKey: .activeModelId) ?? nil
+        useMemory = try c.decodeIfPresent(Bool.self, forKey: .useMemory) ?? true
+        webSearch = try c.decodeIfPresent(Bool.self, forKey: .webSearch) ?? false
+    }
 }
