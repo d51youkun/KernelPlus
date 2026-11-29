@@ -1,1 +1,15 @@
-aW1wb3J0IFN3aWZ0VUkKc3RydWN0IENvbnRlbnRWaWV3OiBWaWV3IHsKICAgIEBFbnZpcm9ubWVudE9iamVjdCB2YXIgdm06IENoYXRWaWV3TW9kZWwKICAgIEBTdGF0ZSBwcml2YXRlIHZhciBzaG93TW9kZWxzID0gZmFsc2UKICAgIEBTdGF0ZSBwcml2YXRlIHZhciBzaG93U2V0dGluZ3MgPSBmYWxzZQogICAgdmFyIGJvZHk6IHNvbWUgVmlldyB7CiAgICAgICAgTmF2aWdhdGlvblNwbGl0VmlldyB7CiAgICAgICAgICAgIFNpZGViYXJWaWV3KHNob3dNb2RlbHM6ICRzaG93TW9kZWxzLCBzaG93U2V0dGluZ3M6ICRzaG93U2V0dGluZ3MpCiAgICAgICAgfSBkZXRhaWw6IHsKICAgICAgICAgICAgQ2hhdFZpZXcoKQogICAgICAgIH0KICAgICAgICAuc2hlZXQoaXNQcmVzZW50ZWQ6ICRzaG93TW9kZWxzKSB7IE1vZGVsTWFuYWdlclZpZXcoKSB9CiAgICAgICAgLnNoZWV0KGlzUHJlc2VudGVkOiAkc2hvd1NldHRpbmdzKSB7IFNldHRpbmdzVmlldygpIH0KICAgIH0KfQo=
+import SwiftUI
+struct ContentView: View {
+    @EnvironmentObject var vm: ChatViewModel
+    @State private var showModels = false
+    @State private var showSettings = false
+    var body: some View {
+        NavigationSplitView {
+            SidebarView(showModels: $showModels, showSettings: $showSettings)
+        } detail: {
+            ChatView()
+        }
+        .sheet(isPresented: $showModels) { ModelManagerView() }
+        .sheet(isPresented: $showSettings) { SettingsView() }
+    }
+}
