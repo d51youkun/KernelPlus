@@ -1,1 +1,8 @@
-aW1wb3J0IFN3aWZ0VUkKQG1haW4Kc3RydWN0IEtlcm5lbFBsdXNBcHA6IEFwcCB7CiAgICBAU3RhdGVPYmplY3QgcHJpdmF0ZSB2YXIgdm0gPSBDaGF0Vmlld01vZGVsKCkKICAgIHZhciBib2R5OiBzb21lIFNjZW5lIHsKICAgICAgICBXaW5kb3dHcm91cCB7IENvbnRlbnRWaWV3KCkuZW52aXJvbm1lbnRPYmplY3Qodm0pIH0KICAgIH0KfQo=
+import SwiftUI
+@main
+struct KernelPlusApp: App {
+    @StateObject private var vm = ChatViewModel()
+    var body: some Scene {
+        WindowGroup { ContentView().environmentObject(vm) }
+    }
+}
