@@ -3,7 +3,7 @@ struct GenerationParams: Codable, Equatable {
     var temperature: Double = 0.7
     var topP: Double = 0.95
     var topK: Int = 40
-    var contextSize: Int = 4096
+    var contextSize: Int = 8192
     var maxTokens: Int = 1024
 }
 struct AppSettings: Codable, Equatable {
