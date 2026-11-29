@@ -1,0 +1,51 @@
+name: Build IPA
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Fetch llama.xcframework
+        run: bash scripts/fetch_llama.sh
+      - name: Generate project
+        run: xcodegen generate --spec project.yml
+      - name: Build (unsigned)
+        run: |
+          set -euo pipefail
+          xcodebuild build -project KernelPlus.xcodeproj -scheme KernelPlus -sdk iphoneos -destination 'generic/platform=iOS' -configuration Release -derivedDataPath build/DerivedData CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+      - name: Package IPA
+        run: |
+          set -euo pipefail
+          rm -rf build/Payload KernelPlus.ipa
+          mkdir -p build/Payload
+          ditto "build/DerivedData/Build/Products/Release-iphoneos/KernelPlus.app" "build/Payload/KernelPlus.app"
+          while IFS= read -r -d '' f; do codesign --force --sign - "$f" || true; done < <(find build/Payload/KernelPlus.app -type d -name '*.framework' -print0)
+          codesign --force --sign - build/Payload/KernelPlus.app || true
+          (cd build && ditto -c -k --keepParent Payload ../KernelPlus.ipa)
+          ls -lh KernelPlus.ipa
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: KernelPlus-ipa
+          path: KernelPlus.ipa
+          if-no-files-found: error
+      - name: Publish Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: KernelPlus build ${{ github.run_number }}
+          files: KernelPlus.ipa
+          body: |
+            Unsigned / ad-hoc IPA for iPad (iOS 17+). Re-sign with your usual sideload tool before installing.
+            Commit: ${{ github.sha }}
