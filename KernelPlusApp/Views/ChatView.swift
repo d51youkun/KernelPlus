@@ -4,8 +4,6 @@ import SwiftUI
 /// conversation is empty, and a floating composer at the bottom.
 struct ChatView: View {
     @EnvironmentObject var vm: ChatViewModel
-    @StateObject private var speech = SpeechRecognitionService()
-    @State private var input = ""
     @State private var showConvSettings = false
     @State private var exportURL: URL?
 
@@ -23,7 +21,7 @@ struct ChatView: View {
                 if visible.isEmpty {
                     emptyState
                 } else {
-                    messageList(conv: conv, visible: visible)
+                    MessageListView(visible: visible)
                 }
                 if let s = vm.statusText {
                     Text(s).font(.footnote).foregroundStyle(.secondary)
@@ -95,7 +93,25 @@ struct ChatView: View {
         .padding()
     }
 
-    private func messageList(conv: Conversation, visible: [Message]) -> some View {
+    private func composer(conv: Conversation) -> some View {
+        VStack(spacing: 6) {
+            InputBarView(isGenerating: vm.isGenerating,
+                         onSend: { vm.send($0) },
+                         onStop: { vm.cancelGeneration() })
+            GenerationStatsView(llama: vm.llama, isGenerating: vm.isGenerating)
+        }
+        .frame(maxWidth: 780)
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 6)
+    }
+}
+/// The scrolling message list as its own view: it re-renders on view
+/// model changes (new messages, streaming) but is completely decoupled
+/// from the composer, so typing never touches it.
+private struct MessageListView: View {
+    @EnvironmentObject var vm: ChatViewModel
+    let visible: [Message]
+    var body: some View {
         ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 20) {
@@ -120,20 +136,8 @@ struct ChatView: View {
             }
         }
     }
-
-    private func composer(conv: Conversation) -> some View {
-        VStack(spacing: 6) {
-            InputBarView(text: $input, isGenerating: vm.isGenerating, isRecording: speech.isRecording,
-                         onSend: { vm.send(input); input = "" },
-                         onStop: { vm.cancelGeneration() },
-                         onMic: { speech.toggle { text in input = text } })
-            GenerationStatsView(llama: vm.llama, isGenerating: vm.isGenerating)
-        }
-        .frame(maxWidth: 780)
-        .frame(maxWidth: .infinity)
-        .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 6)
-    }
 }
+
 /// Isolated stats line: observes LlamaService directly so its ~4 Hz
 /// tok/s updates re-render only this tiny view, not the whole chat.
 private struct GenerationStatsView: View {
