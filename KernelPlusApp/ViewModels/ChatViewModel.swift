@@ -1,1 +1,101 @@
-aW1wb3J0IEZvdW5kYXRpb24KQE1haW5BY3RvcgpmaW5hbCBjbGFzcyBDaGF0Vmlld01vZGVsOiBPYnNlcnZhYmxlT2JqZWN0IHsKICAgIEBQdWJsaXNoZWQgdmFyIGNvbnZlcnNhdGlvbnM6IFtDb252ZXJzYXRpb25dID0gW10KICAgIEBQdWJsaXNoZWQgdmFyIHNlbGVjdGVkSWQ6IFVVSUQ/CiAgICBAUHVibGlzaGVkIHZhciBzZXR0aW5ncyA9IEFwcFNldHRpbmdzKCkKICAgIEBQdWJsaXNoZWQgdmFyIGlzR2VuZXJhdGluZyA9IGZhbHNlCiAgICBAUHVibGlzaGVkIHZhciBzdGF0dXNUZXh0OiBTdHJpbmc/CiAgICBwcml2YXRlIHZhciBnZW5lcmF0aW9uVGFzazogVGFzazxWb2lkLCBOZXZlcj4/CiAgICBsZXQgbGxhbWEgPSBMbGFtYVNlcnZpY2Uuc2hhcmVkCiAgICBsZXQgbW9kZWxNYW5hZ2VyID0gTW9kZWxNYW5hZ2VyLnNoYXJlZAoKICAgIHZhciBzZWxlY3RlZDogQ29udmVyc2F0aW9uPyB7IGNvbnZlcnNhdGlvbnMuZmlyc3QgeyAkMC5pZCA9PSBzZWxlY3RlZElkIH0gfQogICAgaW5pdCgpIHsgbG9hZCgpOyBpZiBjb252ZXJzYXRpb25zLmlzRW1wdHkgeyBuZXdDb252ZXJzYXRpb24oKSB9IH0KCiAgICAvLyBNQVJLOiBjb252ZXJzYXRpb25zCiAgICBmdW5jIG5ld0NvbnZlcnNhdGlvbigpIHsKICAgICAgICB2YXIgYyA9IENvbnZlcnNhdGlvbigpCiAgICAgICAgYy5zeXN0ZW1Qcm9tcHQgPSBzZXR0aW5ncy5kZWZhdWx0U3lzdGVtUHJvbXB0CiAgICAgICAgYy5tb2RlbElkID0gc2V0dGluZ3MuYWN0aXZlTW9kZWxJZAogICAgICAgIGNvbnZlcnNhdGlvbnMuaW5zZXJ0KGMsIGF0OiAwKTsgc2VsZWN0ZWRJZCA9IGMuaWQ7IHNhdmUoKQogICAgfQogICAgZnVuYyBkZWxldGVDb252ZXJzYXRpb24oXyBjOiBDb252ZXJzYXRpb24pIHsKICAgICAgICBjb252ZXJzYXRpb25zLnJlbW92ZUFsbCB7ICQwLmlkID09IGMuaWQgfQogICAgICAgIGlmIHNlbGVjdGVkSWQgPT0gYy5pZCB7IHNlbGVjdGVkSWQgPSBjb252ZXJzYXRpb25zLmZpcnN0Py5pZCB9CiAgICAgICAgc2F2ZSgpCiAgICB9CiAgICBmdW5jIHNlbGVjdChfIGM6IENvbnZlcnNhdGlvbikgeyBzZWxlY3RlZElkID0gYy5pZCB9CiAgICBmdW5jIHVwZGF0ZVNlbGVjdGVkKF8gbXV0YXRlOiAoaW5vdXQgQ29udmVyc2F0aW9uKSAtPiBWb2lkKSB7CiAgICAgICAgZ3VhcmQgbGV0IGlkeCA9IGNvbnZlcnNhdGlvbnMuZmlyc3RJbmRleCh3aGVyZTogeyAkMC5pZCA9PSBzZWxlY3RlZElkIH0pIGVsc2UgeyByZXR1cm4gfQogICAgICAgIG11dGF0ZSgmY29udmVyc2F0aW9uc1tpZHhdKTsgY29udmVyc2F0aW9uc1tpZHhdLnVwZGF0ZWRBdCA9IERhdGUoKTsgc2F2ZSgpCiAgICB9CiAgICB2YXIgZ3JvdXBlZEJ5RGF0ZTogWyhTdHJpbmcsIFtDb252ZXJzYXRpb25dKV0gewogICAgICAgIGxldCBjYWwgPSBDYWxlbmRhci5jdXJyZW50CiAgICAgICAgdmFyIGdyb3VwczogWyhTdHJpbmcsIFtDb252ZXJzYXRpb25dKV0gPSBbXQogICAgICAgIGZvciBjIGluIGNvbnZlcnNhdGlvbnMuc29ydGVkKGJ5OiB7ICQwLnVwZGF0ZWRBdCA+ICQxLnVwZGF0ZWRBdCB9KSB7CiAgICAgICAgICAgIGxldCBsYWJlbCA9IGNhbC5pc0RhdGVJblRvZGF5KGMudXBkYXRlZEF0KSA/ICLku4rml6UiIDogY2FsLmlzRGF0ZUluWWVzdGVyZGF5KGMudXBkYXRlZEF0KSA/ICLmmKjml6UiIDogIuOBneOCjOS7peWJjSIKICAgICAgICAgICAgaWYgbGV0IGkgPSBncm91cHMuZmlyc3RJbmRleCh3aGVyZTogeyAkMC4wID09IGxhYmVsIH0pIHsgZ3JvdXBzW2ldLjEuYXBwZW5kKGMpIH0gZWxzZSB7IGdyb3Vwcy5hcHBlbmQoKGxhYmVsLCBbY10pKSB9CiAgICAgICAgfQogICAgICAgIHJldHVybiBncm91cHMKICAgIH0KICAgIGZ1bmMgYWN0aXZlTW9kZWwoZm9yIGNvbnZlcnNhdGlvbjogQ29udmVyc2F0aW9uKSAtPiBNb2RlbEVudHJ5PyB7CiAgICAgICAgaWYgbGV0IGlkID0gY29udmVyc2F0aW9uLm1vZGVsSWQsIGxldCBtID0gbW9kZWxNYW5hZ2VyLm1vZGVscy5maXJzdCh3aGVyZTogeyAkMC5pZCA9PSBpZCB9KSB7IHJldHVybiBtIH0KICAgICAgICBpZiBsZXQgaWQgPSBzZXR0aW5ncy5hY3RpdmVNb2RlbElkLCBsZXQgbSA9IG1vZGVsTWFuYWdlci5tb2RlbHMuZmlyc3Qod2hlcmU6IHsgJDAuaWQgPT0gaWQgfSkgeyByZXR1cm4gbSB9CiAgICAgICAgcmV0dXJuIG1vZGVsTWFuYWdlci5tb2RlbHMuZmlyc3QKICAgIH0KCiAgICAvLyBNQVJLOiBnZW5lcmF0aW9uCiAgICBmdW5jIHNlbmQoXyB0ZXh0OiBTdHJpbmcpIHsKICAgICAgICBsZXQgdHJpbW1lZCA9IHRleHQudHJpbW1pbmdDaGFyYWN0ZXJzKGluOiAud2hpdGVzcGFjZXNBbmROZXdsaW5lcykKICAgICAgICBndWFyZCAhdHJpbW1lZC5pc0VtcHR5LCAhaXNHZW5lcmF0aW5nLCBsZXQgY29udiA9IHNlbGVjdGVkIGVsc2UgeyByZXR1cm4gfQogICAgICAgIGd1YXJkIGxldCBtb2RlbCA9IGFjdGl2ZU1vZGVsKGZvcjogY29udikgZWxzZSB7IHN0YXR1c1RleHQgPSAi5YWI44Gr44Oi44OH44Or44KS44OA44Km44Oz44Ot44O844OJ44GX44Gm44GP44Gg44GV44GE77yI5bem5LiL44Gu44Oi44OH44Or566h55CG44GL44KJ77yJIjsgcmV0dXJuIH0KICAgICAgICB1cGRhdGVTZWxlY3RlZCB7ICQwLm1lc3NhZ2VzLmFwcGVuZChNZXNzYWdlKHJvbGU6IC51c2VyLCBjb250ZW50OiB0cmltbWVkKSkgfQogICAgICAgIGlmIGNvbnYudGl0bGUgPT0gIuaWsOOBl+OBhOS8muipsSIgeyBsZXQgdCA9IFN0cmluZyh0cmltbWVkLnByZWZpeCgzMCkpOyB1cGRhdGVTZWxlY3RlZCB7ICQwLnRpdGxlID0gdCB9IH0KICAgICAgICB1cGRhdGVTZWxlY3RlZCB7ICQwLm1lc3NhZ2VzLmFwcGVuZChNZXNzYWdlKHJvbGU6IC5hc3Npc3RhbnQsIGNvbnRlbnQ6ICIiKSkgfQogICAgICAgIGlzR2VuZXJhdGluZyA9IHRydWU7IHN0YXR1c1RleHQgPSAi44Oi44OH44Or6Kqt44G/6L6844G/5Lit4oCmIgogICAgICAgIGdlbmVyYXRpb25UYXNrID0gVGFzayB7CiAgICAgICAgICAgIGRvIHsKICAgICAgICAgICAgICAgIHRyeSBhd2FpdCBsbGFtYS5sb2FkTW9kZWwobW9kZWwsIHBhcmFtczogc2V0dGluZ3MucGFyYW1zKQogICAgICAgICAgICAgICAgc3RhdHVzVGV4dCA9IG5pbAogICAgICAgICAgICAgICAgZ3VhcmQgbGV0IGN1cnJlbnQgPSBzZWxlY3RlZCBlbHNlIHsgcmV0dXJuIH0KICAgICAgICAgICAgICAgIHZhciBwYXlsb2FkOiBbW1N0cmluZzogU3RyaW5nXV0gPSBbWyJyb2xlIjogInN5c3RlbSIsICJjb250ZW50IjogY3VycmVudC5zeXN0ZW1Qcm9tcHRdXQogICAgICAgICAgICAgICAgZm9yIG0gaW4gY3VycmVudC5tZXNzYWdlcy5kcm9wTGFzdCgpIHdoZXJlIG0ucm9sZSAhPSAuc3lzdGVtIHsgcGF5bG9hZC5hcHBlbmQoWyJyb2xlIjogbS5yb2xlLnJhd1ZhbHVlLCAiY29udGVudCI6IG0uY29udGVudF0pIH0KICAgICAgICAgICAgICAgIGxldCBzdHJlYW0gPSBsbGFtYS5nZW5lcmF0ZShtZXNzYWdlczogcGF5bG9hZCkKICAgICAgICAgICAgICAgIGZvciB0cnkgYXdhaXQgcGllY2UgaW4gc3RyZWFtIHsKICAgICAgICAgICAgICAgICAgICBpZiBUYXNrLmlzQ2FuY2VsbGVkIHsgYnJlYWsgfQogICAgICAgICAgICAgICAgICAgIHVwZGF0ZVNlbGVjdGVkIHsgYyBpbgogICAgICAgICAgICAgICAgICAgICAgICBpZiBsZXQgbGFzdCA9IGMubWVzc2FnZXMuaW5kaWNlcy5sYXN0LCBjLm1lc3NhZ2VzW2xhc3RdLnJvbGUgPT0gLmFzc2lzdGFudCB7IGMubWVzc2FnZXNbbGFzdF0uY29udGVudCArPSBwaWVjZSB9CiAgICAgICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgfQogICAgICAgICAgICB9IGNhdGNoIHsKICAgICAgICAgICAgICAgIHN0YXR1c1RleHQgPSAi44Ko44Op44O8OiBcKGVycm9yLmxvY2FsaXplZERlc2NyaXB0aW9uKSIKICAgICAgICAgICAgfQogICAgICAgICAgICBsbGFtYS5nZW5lcmF0aW9uRmluaXNoZWQoKTsgaXNHZW5lcmF0aW5nID0gZmFsc2UKICAgICAgICB9CiAgICB9CiAgICBmdW5jIGNhbmNlbEdlbmVyYXRpb24oKSB7CiAgICAgICAgZ2VuZXJhdGlvblRhc2s/LmNhbmNlbCgpOyBsbGFtYS5jYW5jZWwoKTsgaXNHZW5lcmF0aW5nID0gZmFsc2U7IGxsYW1hLmdlbmVyYXRpb25GaW5pc2hlZCgpCiAgICB9CgogICAgLy8gTUFSSzogZXhwb3J0CiAgICBmdW5jIGV4cG9ydE1hcmtkb3duKF8gY29udmVyc2F0aW9uOiBDb252ZXJzYXRpb24pIC0+IFVSTD8gewogICAgICAgIHZhciBtZCA9ICIjIFwoY29udmVyc2F0aW9uLnRpdGxlKVxuXG4iCiAgICAgICAgZm9yIG0gaW4gY29udmVyc2F0aW9uLm1lc3NhZ2VzIHdoZXJlIG0ucm9sZSAhPSAuc3lzdGVtIHsKICAgICAgICAgICAgbWQgKz0gIiMjIFwobS5yb2xlID09IC51c2VyID8gIuOBguOBquOBnyIgOiAiS2VybmVsUGx1cyIpXG5cblwobS5jb250ZW50KVxuXG4iCiAgICAgICAgfQogICAgICAgIGxldCB1cmwgPSBGaWxlTWFuYWdlci5kZWZhdWx0LnRlbXBvcmFyeURpcmVjdG9yeS5hcHBlbmRpbmdQYXRoQ29tcG9uZW50KCJcKGNvbnZlcnNhdGlvbi50aXRsZSkubWQiKQogICAgICAgIGRvIHsgdHJ5IG1kLndyaXRlKHRvOiB1cmwsIGF0b21pY2FsbHk6IHRydWUsIGVuY29kaW5nOiAudXRmOCk7IHJldHVybiB1cmwgfSBjYXRjaCB7IHJldHVybiBuaWwgfQogICAgfQoKICAgIC8vIE1BUks6IHBlcnNpc3RlbmNlIChVc2VyRGVmYXVsdHMgKyBKU09OKQogICAgcHJpdmF0ZSBmdW5jIHNhdmUoKSB7CiAgICAgICAgaWYgbGV0IGRhdGEgPSB0cnk/IEpTT05FbmNvZGVyKCkuZW5jb2RlKGNvbnZlcnNhdGlvbnMpIHsgVXNlckRlZmF1bHRzLnN0YW5kYXJkLnNldChkYXRhLCBmb3JLZXk6ICJrcC5jb252ZXJzYXRpb25zIikgfQogICAgICAgIGlmIGxldCBkYXRhID0gdHJ5PyBKU09ORW5jb2RlcigpLmVuY29kZShzZXR0aW5ncykgeyBVc2VyRGVmYXVsdHMuc3RhbmRhcmQuc2V0KGRhdGEsIGZvcktleTogImtwLnNldHRpbmdzIikgfQogICAgfQogICAgZnVuYyBzYXZlU2V0dGluZ3MoKSB7IHNhdmUoKSB9CiAgICBwcml2YXRlIGZ1bmMgbG9hZCgpIHsKICAgICAgICBpZiBsZXQgZGF0YSA9IFVzZXJEZWZhdWx0cy5zdGFuZGFyZC5kYXRhKGZvcktleTogImtwLmNvbnZlcnNhdGlvbnMiKSwgbGV0IHNhdmVkID0gdHJ5PyBKU09ORGVjb2RlcigpLmRlY29kZShbQ29udmVyc2F0aW9uXS5zZWxmLCBmcm9tOiBkYXRhKSB7IGNvbnZlcnNhdGlvbnMgPSBzYXZlZDsgc2VsZWN0ZWRJZCA9IHNhdmVkLmZpcnN0Py5pZCB9CiAgICAgICAgaWYgbGV0IGRhdGEgPSBVc2VyRGVmYXVsdHMuc3RhbmRhcmQuZGF0YShmb3JLZXk6ICJrcC5zZXR0aW5ncyIpLCBsZXQgc2F2ZWQgPSB0cnk/IEpTT05EZWNvZGVyKCkuZGVjb2RlKEFwcFNldHRpbmdzLnNlbGYsIGZyb206IGRhdGEpIHsgc2V0dGluZ3MgPSBzYXZlZCB9CiAgICB9Cn0K
+import Foundation
+@MainActor
+final class ChatViewModel: ObservableObject {
+    @Published var conversations: [Conversation] = []
+    @Published var selectedId: UUID?
+    @Published var settings = AppSettings()
+    @Published var isGenerating = false
+    @Published var statusText: String?
+    private var generationTask: Task<Void, Never>?
+    let llama = LlamaService.shared
+    let modelManager = ModelManager.shared
+
+    var selected: Conversation? { conversations.first { $0.id == selectedId } }
+    init() { load(); if conversations.isEmpty { newConversation() } }
+
+    // MARK: conversations
+    func newConversation() {
+        var c = Conversation()
+        c.systemPrompt = settings.defaultSystemPrompt
+        c.modelId = settings.activeModelId
+        conversations.insert(c, at: 0); selectedId = c.id; save()
+    }
+    func deleteConversation(_ c: Conversation) {
+        conversations.removeAll { $0.id == c.id }
+        if selectedId == c.id { selectedId = conversations.first?.id }
+        save()
+    }
+    func select(_ c: Conversation) { selectedId = c.id }
+    func updateSelected(_ mutate: (inout Conversation) -> Void) {
+        guard let idx = conversations.firstIndex(where: { $0.id == selectedId }) else { return }
+        mutate(&conversations[idx]); conversations[idx].updatedAt = Date(); save()
+    }
+    var groupedByDate: [(String, [Conversation])] {
+        let cal = Calendar.current
+        var groups: [(String, [Conversation])] = []
+        for c in conversations.sorted(by: { $0.updatedAt > $1.updatedAt }) {
+            let label = cal.isDateInToday(c.updatedAt) ? "今日" : cal.isDateInYesterday(c.updatedAt) ? "昨日" : "それ以前"
+            if let i = groups.firstIndex(where: { $0.0 == label }) { groups[i].1.append(c) } else { groups.append((label, [c])) }
+        }
+        return groups
+    }
+    func activeModel(for conversation: Conversation) -> ModelEntry? {
+        if let id = conversation.modelId, let m = modelManager.models.first(where: { $0.id == id }) { return m }
+        if let id = settings.activeModelId, let m = modelManager.models.first(where: { $0.id == id }) { return m }
+        return modelManager.models.first
+    }
+
+    // MARK: generation
+    func send(_ text: String) {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty, !isGenerating, let conv = selected else { return }
+        guard let model = activeModel(for: conv) else { statusText = "先にモデルをダウンロードしてください（左下のモデル管理から）"; return }
+        updateSelected { $0.messages.append(Message(role: .user, content: trimmed)) }
+        if conv.title == "新しい会話" { let t = String(trimmed.prefix(30)); updateSelected { $0.title = t } }
+        updateSelected { $0.messages.append(Message(role: .assistant, content: "")) }
+        isGenerating = true; statusText = "モデル読み込み中…"
+        generationTask = Task {
+            do {
+                try await llama.loadModel(model, params: settings.params)
+                statusText = nil
+                guard let current = selected else { return }
+                var payload: [[String: String]] = [["role": "system", "content": current.systemPrompt]]
+                for m in current.messages.dropLast() where m.role != .system { payload.append(["role": m.role.rawValue, "content": m.content]) }
+                let stream = llama.generate(messages: payload)
+                for try await piece in stream {
+                    if Task.isCancelled { break }
+                    updateSelected { c in
+                        if let last = c.messages.indices.last, c.messages[last].role == .assistant { c.messages[last].content += piece }
+                    }
+                }
+            } catch {
+                statusText = "エラー: \(error.localizedDescription)"
+            }
+            llama.generationFinished(); isGenerating = false
+        }
+    }
+    func cancelGeneration() {
+        generationTask?.cancel(); llama.cancel(); isGenerating = false; llama.generationFinished()
+    }
+
+    // MARK: export
+    func exportMarkdown(_ conversation: Conversation) -> URL? {
+        var md = "# \(conversation.title)\n\n"
+        for m in conversation.messages where m.role != .system {
+            md += "## \(m.role == .user ? "あなた" : "KernelPlus")\n\n\(m.content)\n\n"
+        }
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(conversation.title).md")
+        do { try md.write(to: url, atomically: true, encoding: .utf8); return url } catch { return nil }
+    }
+
+    // MARK: persistence (UserDefaults + JSON)
+    private func save() {
+        if let data = try? JSONEncoder().encode(conversations) { UserDefaults.standard.set(data, forKey: "kp.conversations") }
+        if let data = try? JSONEncoder().encode(settings) { UserDefaults.standard.set(data, forKey: "kp.settings") }
+    }
+    func saveSettings() { save() }
+    private func load() {
+        if let data = UserDefaults.standard.data(forKey: "kp.conversations"), let saved = try? JSONDecoder().decode([Conversation].self, from: data) { conversations = saved; selectedId = saved.first?.id }
+        if let data = UserDefaults.standard.data(forKey: "kp.settings"), let saved = try? JSONDecoder().decode(AppSettings.self, from: data) { settings = saved }
+    }
+}
