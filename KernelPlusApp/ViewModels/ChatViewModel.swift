@@ -72,27 +72,31 @@ final class ChatViewModel: ObservableObject {
                 let stream = llama.generate(messages: payload)
                 // Buffer pieces and flush to the UI at ~20 Hz instead of
                 // re-rendering (and re-saving) on every single token.
+                // (A nested helper func here would be nonisolated and could
+                // not call MainActor methods, so flushing goes through the
+                // instance method appendStreamingChunk.)
                 var buffer = ""
                 var lastFlush = Date.distantPast
-                func flush() {
-                    guard !buffer.isEmpty else { return }
-                    let chunk = buffer; buffer = ""
-                    mutateSelected { c in
-                        if let last = c.messages.indices.last, c.messages[last].role == .assistant { c.messages[last].content += chunk }
-                    }
-                    lastFlush = Date()
-                }
                 for try await piece in stream {
                     if Task.isCancelled { break }
                     buffer += piece
-                    if buffer.count >= 24 || Date().timeIntervalSince(lastFlush) > 0.05 { flush() }
+                    if buffer.count >= 24 || Date().timeIntervalSince(lastFlush) > 0.05 {
+                        appendStreamingChunk(buffer); buffer = ""; lastFlush = Date()
+                    }
                 }
-                flush()
+                if !buffer.isEmpty { appendStreamingChunk(buffer) }
                 updateSelected { $0.updatedAt = Date() }
             } catch {
                 statusText = "エラー: \(error.localizedDescription)"
             }
             llama.generationFinished(); isGenerating = false
+        }
+    }
+    /// Appends one buffered chunk to the streaming assistant message
+    /// without persisting (persistence happens once, at the end).
+    private func appendStreamingChunk(_ chunk: String) {
+        mutateSelected { c in
+            if let last = c.messages.indices.last, c.messages[last].role == .assistant { c.messages[last].content += chunk }
         }
     }
     func cancelGeneration() {
