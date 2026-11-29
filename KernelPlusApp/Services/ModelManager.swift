@@ -1,1 +1,82 @@
-aW1wb3J0IEZvdW5kYXRpb24KLy8vIERvd25sb2FkcyBHR1VGIGZpbGVzIGZyb20gSHVnZ2luZyBGYWNlIC8gZGlyZWN0IFVSTHMsIHdpdGggcHJvZ3Jlc3MuCkBNYWluQWN0b3IKZmluYWwgY2xhc3MgTW9kZWxNYW5hZ2VyOiBOU09iamVjdCwgT2JzZXJ2YWJsZU9iamVjdCB7CiAgICBzdGF0aWMgbGV0IHNoYXJlZCA9IE1vZGVsTWFuYWdlcigpCiAgICBAUHVibGlzaGVkIHZhciBtb2RlbHM6IFtNb2RlbEVudHJ5XSA9IFtdCiAgICBAUHVibGlzaGVkIHZhciBkb3dubG9hZGluZ05hbWU6IFN0cmluZz8KICAgIEBQdWJsaXNoZWQgdmFyIGRvd25sb2FkUHJvZ3Jlc3M6IERvdWJsZSA9IDAKICAgIEBQdWJsaXNoZWQgdmFyIGRvd25sb2FkRXJyb3I6IFN0cmluZz8KICAgIHByaXZhdGUgdmFyIHNlc3Npb246IFVSTFNlc3Npb24/CiAgICBwcml2YXRlIHZhciBwZW5kaW5nTmFtZSA9ICIiCiAgICBwcml2YXRlIHZhciBwZW5kaW5nU291cmNlID0gIiIKICAgIHByaXZhdGUgdmFyIGNvbXBsZXRpb246ICgoUmVzdWx0PE1vZGVsRW50cnksIEVycm9yPikgLT4gVm9pZCk/CgogICAgc3RhdGljIHZhciBtb2RlbHNEaXJlY3Rvcnk6IFVSTCB7CiAgICAgICAgbGV0IGRpciA9IEZpbGVNYW5hZ2VyLmRlZmF1bHQudXJscyhmb3I6IC5kb2N1bWVudERpcmVjdG9yeSwgaW46IC51c2VyRG9tYWluTWFzaylbMF0uYXBwZW5kaW5nUGF0aENvbXBvbmVudCgiTW9kZWxzIiwgaXNEaXJlY3Rvcnk6IHRydWUpCiAgICAgICAgdHJ5PyBGaWxlTWFuYWdlci5kZWZhdWx0LmNyZWF0ZURpcmVjdG9yeShhdDogZGlyLCB3aXRoSW50ZXJtZWRpYXRlRGlyZWN0b3JpZXM6IHRydWUpCiAgICAgICAgcmV0dXJuIGRpcgogICAgfQogICAgcHJpdmF0ZSBvdmVycmlkZSBpbml0KCkgeyBzdXBlci5pbml0KCk7IHJlc3RvcmVJbmRleCgpIH0KICAgIGZ1bmMgc2NhbigpIHsKICAgICAgICBsZXQgZmlsZXMgPSAodHJ5PyBGaWxlTWFuYWdlci5kZWZhdWx0LmNvbnRlbnRzT2ZEaXJlY3RvcnkoYXQ6IFNlbGYubW9kZWxzRGlyZWN0b3J5LCBpbmNsdWRpbmdQcm9wZXJ0aWVzRm9yS2V5czogWy5maWxlU2l6ZUtleV0pKSA/PyBbXQogICAgICAgIHZhciBmb3VuZDogW01vZGVsRW50cnldID0gW10KICAgICAgICBmb3IgZiBpbiBmaWxlcyB3aGVyZSBmLnBhdGhFeHRlbnNpb24ubG93ZXJjYXNlZCgpID09ICJnZ3VmIiB7CiAgICAgICAgICAgIGxldCBzaXplID0gKHRyeT8gZi5yZXNvdXJjZVZhbHVlcyhmb3JLZXlzOiBbLmZpbGVTaXplS2V5XSkpPy5maWxlU2l6ZSA/PyAwCiAgICAgICAgICAgIGlmIGxldCBleGlzdGluZyA9IG1vZGVscy5maXJzdCh3aGVyZTogeyAkMC5maWxlTmFtZSA9PSBmLmxhc3RQYXRoQ29tcG9uZW50IH0pIHsKICAgICAgICAgICAgICAgIHZhciBlID0gZXhpc3Rpbmc7IGUuc2l6ZUJ5dGVzID0gSW50NjQoc2l6ZSk7IGZvdW5kLmFwcGVuZChlKQogICAgICAgICAgICB9IGVsc2UgewogICAgICAgICAgICAgICAgZm91bmQuYXBwZW5kKE1vZGVsRW50cnkobmFtZTogZi5kZWxldGluZ1BhdGhFeHRlbnNpb24oKS5sYXN0UGF0aENvbXBvbmVudCwgZmlsZU5hbWU6IGYubGFzdFBhdGhDb21wb25lbnQsIHNpemVCeXRlczogSW50NjQoc2l6ZSkpKQogICAgICAgICAgICB9CiAgICAgICAgfQogICAgICAgIG1vZGVscyA9IGZvdW5kLnNvcnRlZCB7ICQwLmFkZGVkQXQgPCAkMS5hZGRlZEF0IH0KICAgICAgICBzYXZlSW5kZXgoKQogICAgfQogICAgZnVuYyBkZWxldGUoXyBlbnRyeTogTW9kZWxFbnRyeSkgewogICAgICAgIHRyeT8gRmlsZU1hbmFnZXIuZGVmYXVsdC5yZW1vdmVJdGVtKGF0OiBlbnRyeS5maWxlVVJMKQogICAgICAgIG1vZGVscy5yZW1vdmVBbGwgeyAkMC5pZCA9PSBlbnRyeS5pZCB9OyBzYXZlSW5kZXgoKQogICAgfQogICAgZnVuYyBkb3dubG9hZChmcm9tIHVybFN0cmluZzogU3RyaW5nKSB7CiAgICAgICAgZ3VhcmQgbGV0IHVybCA9IFVSTChzdHJpbmc6IHVybFN0cmluZy50cmltbWluZ0NoYXJhY3RlcnMoaW46IC53aGl0ZXNwYWNlcykpLCB1cmxTdHJpbmcubG93ZXJjYXNlZCgpLmNvbnRhaW5zKCIuZ2d1ZiIpIGVsc2UgewogICAgICAgICAgICBkb3dubG9hZEVycm9yID0gIkdHVUbjg5XjgqHjgqTjg6vjga5VUkzjgpLlhaXlipvjgZfjgabjgY/jgaDjgZXjgYQiOyByZXR1cm4KICAgICAgICB9CiAgICAgICAgZG93bmxvYWRFcnJvciA9IG5pbDsgZG93bmxvYWRQcm9ncmVzcyA9IDAKICAgICAgICBwZW5kaW5nTmFtZSA9IHVybC5kZWxldGluZ1BhdGhFeHRlbnNpb24oKS5sYXN0UGF0aENvbXBvbmVudAogICAgICAgIHBlbmRpbmdTb3VyY2UgPSB1cmxTdHJpbmcKICAgICAgICBkb3dubG9hZGluZ05hbWUgPSBwZW5kaW5nTmFtZQogICAgICAgIGxldCBjb25maWcgPSBVUkxTZXNzaW9uQ29uZmlndXJhdGlvbi5kZWZhdWx0CiAgICAgICAgc2Vzc2lvbiA9IFVSTFNlc3Npb24oY29uZmlndXJhdGlvbjogY29uZmlnLCBkZWxlZ2F0ZTogc2VsZiwgZGVsZWdhdGVRdWV1ZTogLm1haW4pCiAgICAgICAgc2Vzc2lvbj8uZG93bmxvYWRUYXNrKHdpdGg6IHVybCkucmVzdW1lKCkKICAgIH0KICAgIGZ1bmMgY2FuY2VsRG93bmxvYWQoKSB7IHNlc3Npb24/LmludmFsaWRhdGVBbmRDYW5jZWwoKTsgc2Vzc2lvbiA9IG5pbDsgZG93bmxvYWRpbmdOYW1lID0gbmlsIH0KICAgIHByaXZhdGUgZnVuYyBzYXZlSW5kZXgoKSB7CiAgICAgICAgaWYgbGV0IGRhdGEgPSB0cnk/IEpTT05FbmNvZGVyKCkuZW5jb2RlKG1vZGVscykgeyBVc2VyRGVmYXVsdHMuc3RhbmRhcmQuc2V0KGRhdGEsIGZvcktleTogImtwLm1vZGVsSW5kZXgiKSB9CiAgICB9CiAgICBmdW5jIHJlc3RvcmVJbmRleCgpIHsKICAgICAgICBpZiBsZXQgZGF0YSA9IFVzZXJEZWZhdWx0cy5zdGFuZGFyZC5kYXRhKGZvcktleTogImtwLm1vZGVsSW5kZXgiKSwgbGV0IHNhdmVkID0gdHJ5PyBKU09ORGVjb2RlcigpLmRlY29kZShbTW9kZWxFbnRyeV0uc2VsZiwgZnJvbTogZGF0YSkgeyBtb2RlbHMgPSBzYXZlZCB9CiAgICAgICAgc2NhbigpCiAgICB9Cn0KZXh0ZW5zaW9uIE1vZGVsTWFuYWdlcjogVVJMU2Vzc2lvbkRvd25sb2FkRGVsZWdhdGUgewogICAgbm9uaXNvbGF0ZWQgZnVuYyB1cmxTZXNzaW9uKF8gc2Vzc2lvbjogVVJMU2Vzc2lvbiwgZG93bmxvYWRUYXNrOiBVUkxTZXNzaW9uRG93bmxvYWRUYXNrLCBkaWRXcml0ZURhdGEgYnl0ZXNXcml0dGVuOiBJbnQ2NCwgdG90YWxCeXRlc1dyaXR0ZW46IEludDY0LCB0b3RhbEJ5dGVzRXhwZWN0ZWRUb1dyaXRlOiBJbnQ2NCkgewogICAgICAgIGxldCBwID0gdG90YWxCeXRlc0V4cGVjdGVkVG9Xcml0ZSA+IDAgPyBEb3VibGUodG90YWxCeXRlc1dyaXR0ZW4pIC8gRG91YmxlKHRvdGFsQnl0ZXNFeHBlY3RlZFRvV3JpdGUpIDogMAogICAgICAgIFRhc2sgeyBATWFpbkFjdG9yIGluIHNlbGYuZG93bmxvYWRQcm9ncmVzcyA9IHAgfQogICAgfQogICAgbm9uaXNvbGF0ZWQgZnVuYyB1cmxTZXNzaW9uKF8gc2Vzc2lvbjogVVJMU2Vzc2lvbiwgZG93bmxvYWRUYXNrOiBVUkxTZXNzaW9uRG93bmxvYWRUYXNrLCBkaWRGaW5pc2hEb3dubG9hZGluZ1RvIGxvY2F0aW9uOiBVUkwpIHsKICAgICAgICBUYXNrIHsgQE1haW5BY3RvciBpbgogICAgICAgICAgICBsZXQgZmlsZU5hbWUgPSAoc2VsZi5wZW5kaW5nU291cmNlIGFzIE5TU3RyaW5nKS5sYXN0UGF0aENvbXBvbmVudC5pc0VtcHR5ID8gIm1vZGVsLmdndWYiIDogVVJMKHN0cmluZzogc2VsZi5wZW5kaW5nU291cmNlKT8ubGFzdFBhdGhDb21wb25lbnQgPz8gIm1vZGVsLmdndWYiCiAgICAgICAgICAgIGxldCBkZXN0ID0gU2VsZi5tb2RlbHNEaXJlY3RvcnkuYXBwZW5kaW5nUGF0aENvbXBvbmVudChmaWxlTmFtZSkKICAgICAgICAgICAgZG8gewogICAgICAgICAgICAgICAgaWYgRmlsZU1hbmFnZXIuZGVmYXVsdC5maWxlRXhpc3RzKGF0UGF0aDogZGVzdC5wYXRoKSB7IHRyeSBGaWxlTWFuYWdlci5kZWZhdWx0LnJlbW92ZUl0ZW0oYXQ6IGRlc3QpIH0KICAgICAgICAgICAgICAgIHRyeSBGaWxlTWFuYWdlci5kZWZhdWx0Lm1vdmVJdGVtKGF0OiBsb2NhdGlvbiwgdG86IGRlc3QpCiAgICAgICAgICAgICAgICBsZXQgc2l6ZSA9ICh0cnk/IGRlc3QucmVzb3VyY2VWYWx1ZXMoZm9yS2V5czogWy5maWxlU2l6ZUtleV0pKT8uZmlsZVNpemUgPz8gMAogICAgICAgICAgICAgICAgbGV0IGVudHJ5ID0gTW9kZWxFbnRyeShuYW1lOiBzZWxmLnBlbmRpbmdOYW1lLCBmaWxlTmFtZTogZmlsZU5hbWUsIHNpemVCeXRlczogSW50NjQoc2l6ZSksIHNvdXJjZVVSTDogc2VsZi5wZW5kaW5nU291cmNlKQogICAgICAgICAgICAgICAgc2VsZi5tb2RlbHMuYXBwZW5kKGVudHJ5KTsgc2VsZi5zYXZlSW5kZXgoKQogICAgICAgICAgICB9IGNhdGNoIHsgc2VsZi5kb3dubG9hZEVycm9yID0gZXJyb3IubG9jYWxpemVkRGVzY3JpcHRpb24gfQogICAgICAgICAgICBzZWxmLmRvd25sb2FkaW5nTmFtZSA9IG5pbDsgc2VsZi5zZXNzaW9uID0gbmlsCiAgICAgICAgfQogICAgfQogICAgbm9uaXNvbGF0ZWQgZnVuYyB1cmxTZXNzaW9uKF8gc2Vzc2lvbjogVVJMU2Vzc2lvbiwgdGFzazogVVJMU2Vzc2lvblRhc2ssIGRpZENvbXBsZXRlV2l0aEVycm9yIGVycm9yOiBFcnJvcj8pIHsKICAgICAgICBpZiBsZXQgZXJyb3IgeyBUYXNrIHsgQE1haW5BY3RvciBpbiBzZWxmLmRvd25sb2FkRXJyb3IgPSBlcnJvci5sb2NhbGl6ZWREZXNjcmlwdGlvbjsgc2VsZi5kb3dubG9hZGluZ05hbWUgPSBuaWwgfSB9CiAgICB9Cn0K
+import Foundation
+/// Downloads GGUF files from Hugging Face / direct URLs, with progress.
+@MainActor
+final class ModelManager: NSObject, ObservableObject {
+    static let shared = ModelManager()
+    @Published var models: [ModelEntry] = []
+    @Published var downloadingName: String?
+    @Published var downloadProgress: Double = 0
+    @Published var downloadError: String?
+    private var session: URLSession?
+    private var pendingName = ""
+    private var pendingSource = ""
+    private var completion: ((Result<ModelEntry, Error>) -> Void)?
+
+    static var modelsDirectory: URL {
+        let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("Models", isDirectory: true)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        return dir
+    }
+    private override init() { super.init(); restoreIndex() }
+    func scan() {
+        let files = (try? FileManager.default.contentsOfDirectory(at: Self.modelsDirectory, includingPropertiesForKeys: [.fileSizeKey])) ?? []
+        var found: [ModelEntry] = []
+        for f in files where f.pathExtension.lowercased() == "gguf" {
+            let size = (try? f.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0
+            if let existing = models.first(where: { $0.fileName == f.lastPathComponent }) {
+                var e = existing; e.sizeBytes = Int64(size); found.append(e)
+            } else {
+                found.append(ModelEntry(name: f.deletingPathExtension().lastPathComponent, fileName: f.lastPathComponent, sizeBytes: Int64(size)))
+            }
+        }
+        models = found.sorted { $0.addedAt < $1.addedAt }
+        saveIndex()
+    }
+    func delete(_ entry: ModelEntry) {
+        try? FileManager.default.removeItem(at: entry.fileURL)
+        models.removeAll { $0.id == entry.id }; saveIndex()
+    }
+    func download(from urlString: String) {
+        guard let url = URL(string: urlString.trimmingCharacters(in: .whitespaces)), urlString.lowercased().contains(".gguf") else {
+            downloadError = "GGUFファイルのURLを入力してください"; return
+        }
+        downloadError = nil; downloadProgress = 0
+        pendingName = url.deletingPathExtension().lastPathComponent
+        pendingSource = urlString
+        downloadingName = pendingName
+        let config = URLSessionConfiguration.default
+        session = URLSession(configuration: config, delegate: self, delegateQueue: .main)
+        session?.downloadTask(with: url).resume()
+    }
+    func cancelDownload() { session?.invalidateAndCancel(); session = nil; downloadingName = nil }
+    private func saveIndex() {
+        if let data = try? JSONEncoder().encode(models) { UserDefaults.standard.set(data, forKey: "kp.modelIndex") }
+    }
+    func restoreIndex() {
+        if let data = UserDefaults.standard.data(forKey: "kp.modelIndex"), let saved = try? JSONDecoder().decode([ModelEntry].self, from: data) { models = saved }
+        scan()
+    }
+}
+extension ModelManager: URLSessionDownloadDelegate {
+    nonisolated func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {
+        let p = totalBytesExpectedToWrite > 0 ? Double(totalBytesWritten) / Double(totalBytesExpectedToWrite) : 0
+        Task { @MainActor in self.downloadProgress = p }
+    }
+    nonisolated func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
+        Task { @MainActor in
+            let fileName = (self.pendingSource as NSString).lastPathComponent.isEmpty ? "model.gguf" : URL(string: self.pendingSource)?.lastPathComponent ?? "model.gguf"
+            let dest = Self.modelsDirectory.appendingPathComponent(fileName)
+            do {
+                if FileManager.default.fileExists(atPath: dest.path) { try FileManager.default.removeItem(at: dest) }
+                try FileManager.default.moveItem(at: location, to: dest)
+                let size = (try? dest.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0
+                let entry = ModelEntry(name: self.pendingName, fileName: fileName, sizeBytes: Int64(size), sourceURL: self.pendingSource)
+                self.models.append(entry); self.saveIndex()
+            } catch { self.downloadError = error.localizedDescription }
+            self.downloadingName = nil; self.session = nil
+        }
+    }
+    nonisolated func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
+        if let error { Task { @MainActor in self.downloadError = error.localizedDescription; self.downloadingName = nil } }
+    }
+}
