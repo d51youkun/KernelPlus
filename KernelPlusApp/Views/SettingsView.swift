@@ -1,1 +1,55 @@
-aW1wb3J0IFN3aWZ0VUkKc3RydWN0IFNldHRpbmdzVmlldzogVmlldyB7CiAgICBARW52aXJvbm1lbnRPYmplY3QgdmFyIHZtOiBDaGF0Vmlld01vZGVsCiAgICBARW52aXJvbm1lbnQoXC5kaXNtaXNzKSBwcml2YXRlIHZhciBkaXNtaXNzCiAgICB2YXIgYm9keTogc29tZSBWaWV3IHsKICAgICAgICBOYXZpZ2F0aW9uU3RhY2sgewogICAgICAgICAgICBGb3JtIHsKICAgICAgICAgICAgICAgIFNlY3Rpb24oIueUn+aIkOODkeODqeODoeODvOOCv+ODvCIpIHsKICAgICAgICAgICAgICAgICAgICBzbGlkZXIoIlRlbXBlcmF0dXJlIiwgdmFsdWU6ICR2bS5zZXR0aW5ncy5wYXJhbXMudGVtcGVyYXR1cmUsIHJhbmdlOiAwLi4uMiwgc3RlcDogMC4wNSkKICAgICAgICAgICAgICAgICAgICBzbGlkZXIoIlRvcCBQIiwgdmFsdWU6ICR2bS5zZXR0aW5ncy5wYXJhbXMudG9wUCwgcmFuZ2U6IDAuLi4xLCBzdGVwOiAwLjAxKQogICAgICAgICAgICAgICAgICAgIFN0ZXBwZXIoIlRvcCBLOiBcKHZtLnNldHRpbmdzLnBhcmFtcy50b3BLKSIsIHZhbHVlOiAkdm0uc2V0dGluZ3MucGFyYW1zLnRvcEssIGluOiAxLi4uMTAwKQogICAgICAgICAgICAgICAgICAgIFN0ZXBwZXIoIuOCs+ODs+ODhuOCreOCueODiDogXCh2bS5zZXR0aW5ncy5wYXJhbXMuY29udGV4dFNpemUpIiwgdmFsdWU6ICR2bS5zZXR0aW5ncy5wYXJhbXMuY29udGV4dFNpemUsIGluOiA1MTIuLi4xNjM4NCwgc3RlcDogNTEyKQogICAgICAgICAgICAgICAgICAgIFN0ZXBwZXIoIuacgOWkp+ODiOODvOOCr+ODszogXCh2bS5zZXR0aW5ncy5wYXJhbXMubWF4VG9rZW5zKSIsIHZhbHVlOiAkdm0uc2V0dGluZ3MucGFyYW1zLm1heFRva2VucywgaW46IDY0Li4uNDA5Niwgc3RlcDogNjQpCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICBTZWN0aW9uKCLml6Llrprjga7jgrfjgrnjg4bjg6Djg5fjg63jg7Pjg5fjg4giKSB7CiAgICAgICAgICAgICAgICAgICAgVGV4dEVkaXRvcih0ZXh0OiAkdm0uc2V0dGluZ3MuZGVmYXVsdFN5c3RlbVByb21wdCkuZnJhbWUobWluSGVpZ2h0OiA4MCkKICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIFNlY3Rpb24geyBUZXh0KCLjg5Hjg6njg6Hjg7zjgr/jg7zjga/mrKHlm57jg6Ljg4fjg6voqq3jgb/ovrzjgb/mmYLjgYvjgonlj43mmKDjgZXjgozjgb7jgZkiKS5mb250KC5mb290bm90ZSkuZm9yZWdyb3VuZFN0eWxlKC5zZWNvbmRhcnkpIH0KICAgICAgICAgICAgfQogICAgICAgICAgICAubmF2aWdhdGlvblRpdGxlKCLoqK3lrpoiKQogICAgICAgICAgICAudG9vbGJhciB7IFRvb2xiYXJJdGVtKHBsYWNlbWVudDogLmNvbmZpcm1hdGlvbkFjdGlvbikgeyBCdXR0b24oIuWujOS6hiIpIHsgdm0uc2F2ZVNldHRpbmdzKCk7IGRpc21pc3MoKSB9IH0gfQogICAgICAgIH0KICAgIH0KICAgIHByaXZhdGUgZnVuYyBzbGlkZXIoXyBsYWJlbDogU3RyaW5nLCB2YWx1ZTogQmluZGluZzxEb3VibGU+LCByYW5nZTogQ2xvc2VkUmFuZ2U8RG91YmxlPiwgc3RlcDogRG91YmxlKSAtPiBzb21lIFZpZXcgewogICAgICAgIFZTdGFjayhhbGlnbm1lbnQ6IC5sZWFkaW5nKSB7CiAgICAgICAgICAgIEhTdGFjayB7IFRleHQobGFiZWwpOyBTcGFjZXIoKTsgVGV4dChTdHJpbmcoZm9ybWF0OiAiJS4yZiIsIHZhbHVlLndyYXBwZWRWYWx1ZSkpLmZvcmVncm91bmRTdHlsZSguc2Vjb25kYXJ5KSB9CiAgICAgICAgICAgIFNsaWRlcih2YWx1ZTogdmFsdWUsIGluOiByYW5nZSwgc3RlcDogc3RlcCkKICAgICAgICB9CiAgICB9Cn0Kc3RydWN0IENvbnZlcnNhdGlvblNldHRpbmdzVmlldzogVmlldyB7CiAgICBARW52aXJvbm1lbnRPYmplY3QgdmFyIHZtOiBDaGF0Vmlld01vZGVsCiAgICBARW52aXJvbm1lbnQoXC5kaXNtaXNzKSBwcml2YXRlIHZhciBkaXNtaXNzCiAgICB2YXIgYm9keTogc29tZSBWaWV3IHsKICAgICAgICBOYXZpZ2F0aW9uU3RhY2sgewogICAgICAgICAgICBGb3JtIHsKICAgICAgICAgICAgICAgIFNlY3Rpb24oIuOBk+OBruS8muipseOBruOCt+OCueODhuODoOODl+ODreODs+ODl+ODiCIpIHsKICAgICAgICAgICAgICAgICAgICBpZiBsZXQgY29udiA9IHZtLnNlbGVjdGVkIHsKICAgICAgICAgICAgICAgICAgICAgICAgVGV4dEVkaXRvcih0ZXh0OiBCaW5kaW5nKGdldDogeyBjb252LnN5c3RlbVByb21wdCB9LCBzZXQ6IHsgdiBpbiB2bS51cGRhdGVTZWxlY3RlZCB7ICQwLnN5c3RlbVByb21wdCA9IHYgfSB9KSkuZnJhbWUobWluSGVpZ2h0OiAxMjApCiAgICAgICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgU2VjdGlvbigi44GT44Gu5Lya6Kmx44Gu44Oi44OH44OrIikgewogICAgICAgICAgICAgICAgICAgIGlmIGxldCBjb252ID0gdm0uc2VsZWN0ZWQgewogICAgICAgICAgICAgICAgICAgICAgICBQaWNrZXIoIuODouODh+ODqyIsIHNlbGVjdGlvbjogQmluZGluZyhnZXQ6IHsgY29udi5tb2RlbElkIH0sIHNldDogeyBpZCBpbiB2bS51cGRhdGVTZWxlY3RlZCB7ICQwLm1vZGVsSWQgPSBpZCB9IH0pKSB7CiAgICAgICAgICAgICAgICAgICAgICAgICAgICBUZXh0KCLml6Llrprjga7jg6Ljg4fjg6siKS50YWcoVVVJRD8ubm9uZSkKICAgICAgICAgICAgICAgICAgICAgICAgICAgIEZvckVhY2godm0ubW9kZWxNYW5hZ2VyLm1vZGVscykgeyBtIGluIFRleHQobS5uYW1lKS50YWcoT3B0aW9uYWwobS5pZCkpIH0KICAgICAgICAgICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgfQogICAgICAgICAgICAubmF2aWdhdGlvblRpdGxlKCLkvJroqbHjga7oqK3lrpoiKQogICAgICAgICAgICAudG9vbGJhciB7IFRvb2xiYXJJdGVtKHBsYWNlbWVudDogLmNvbmZpcm1hdGlvbkFjdGlvbikgeyBCdXR0b24oIuWujOS6hiIpIHsgZGlzbWlzcygpIH0gfSB9CiAgICAgICAgfQogICAgfQp9Cg==
+import SwiftUI
+struct SettingsView: View {
+    @EnvironmentObject var vm: ChatViewModel
+    @Environment(\.dismiss) private var dismiss
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("生成パラメーター") {
+                    slider("Temperature", value: $vm.settings.params.temperature, range: 0...2, step: 0.05)
+                    slider("Top P", value: $vm.settings.params.topP, range: 0...1, step: 0.01)
+                    Stepper("Top K: \(vm.settings.params.topK)", value: $vm.settings.params.topK, in: 1...100)
+                    Stepper("コンテキスト: \(vm.settings.params.contextSize)", value: $vm.settings.params.contextSize, in: 512...16384, step: 512)
+                    Stepper("最大トークン: \(vm.settings.params.maxTokens)", value: $vm.settings.params.maxTokens, in: 64...4096, step: 64)
+                }
+                Section("既定のシステムプロンプト") {
+                    TextEditor(text: $vm.settings.defaultSystemPrompt).frame(minHeight: 80)
+                }
+                Section { Text("パラメーターは次回モデル読み込み時から反映されます").font(.footnote).foregroundStyle(.secondary) }
+            }
+            .navigationTitle("設定")
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("完了") { vm.saveSettings(); dismiss() } } }
+        }
+    }
+    private func slider(_ label: String, value: Binding<Double>, range: ClosedRange<Double>, step: Double) -> some View {
+        VStack(alignment: .leading) {
+            HStack { Text(label); Spacer(); Text(String(format: "%.2f", value.wrappedValue)).foregroundStyle(.secondary) }
+            Slider(value: value, in: range, step: step)
+        }
+    }
+}
+struct ConversationSettingsView: View {
+    @EnvironmentObject var vm: ChatViewModel
+    @Environment(\.dismiss) private var dismiss
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("この会話のシステムプロンプト") {
+                    if let conv = vm.selected {
+                        TextEditor(text: Binding(get: { conv.systemPrompt }, set: { v in vm.updateSelected { $0.systemPrompt = v } })).frame(minHeight: 120)
+                    }
+                }
+                Section("この会話のモデル") {
+                    if let conv = vm.selected {
+                        Picker("モデル", selection: Binding(get: { conv.modelId }, set: { id in vm.updateSelected { $0.modelId = id } })) {
+                            Text("既定のモデル").tag(UUID?.none)
+                            ForEach(vm.modelManager.models) { m in Text(m.name).tag(Optional(m.id)) }
+                        }
+                    }
+                }
+            }
+            .navigationTitle("会話の設定")
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("完了") { dismiss() } } }
+        }
+    }
+}
