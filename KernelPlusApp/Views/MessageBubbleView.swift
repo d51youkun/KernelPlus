@@ -1,1 +1,19 @@
-aW1wb3J0IFN3aWZ0VUkKc3RydWN0IE1lc3NhZ2VCdWJibGVWaWV3OiBWaWV3IHsKICAgIGxldCBtZXNzYWdlOiBNZXNzYWdlCiAgICB2YXIgYm9keTogc29tZSBWaWV3IHsKICAgICAgICBIU3RhY2soYWxpZ25tZW50OiAudG9wLCBzcGFjaW5nOiA4KSB7CiAgICAgICAgICAgIGlmIG1lc3NhZ2Uucm9sZSA9PSAudXNlciB7IFNwYWNlcihtaW5MZW5ndGg6IDYwKSB9CiAgICAgICAgICAgIFZTdGFjayhhbGlnbm1lbnQ6IC5sZWFkaW5nLCBzcGFjaW5nOiA0KSB7CiAgICAgICAgICAgICAgICBUZXh0KG1lc3NhZ2Uucm9sZSA9PSAudXNlciA/ICLjgYLjgarjgZ8iIDogIktlcm5lbFBsdXMiKS5mb250KC5jYXB0aW9uKS5mb3JlZ3JvdW5kU3R5bGUoLnNlY29uZGFyeSkKICAgICAgICAgICAgICAgIC8vIExpZ2h0d2VpZ2h0IE1hcmtkb3duIHJlbmRlcmluZyB2aWEgQXR0cmlidXRlZFN0cmluZwogICAgICAgICAgICAgICAgVGV4dCgodHJ5PyBBdHRyaWJ1dGVkU3RyaW5nKG1hcmtkb3duOiBtZXNzYWdlLmNvbnRlbnQuaXNFbXB0eSA/ICLigKYiIDogbWVzc2FnZS5jb250ZW50KSkgPz8gQXR0cmlidXRlZFN0cmluZyhtZXNzYWdlLmNvbnRlbnQpKQogICAgICAgICAgICAgICAgICAgIC50ZXh0U2VsZWN0aW9uKC5lbmFibGVkKQogICAgICAgICAgICB9CiAgICAgICAgICAgIC5wYWRkaW5nKDEwKQogICAgICAgICAgICAuYmFja2dyb3VuZChtZXNzYWdlLnJvbGUgPT0gLnVzZXIgPyBDb2xvci5hY2NlbnRDb2xvci5vcGFjaXR5KDAuMTUpIDogQ29sb3Iuc2Vjb25kYXJ5Lm9wYWNpdHkoMC4xMCkpCiAgICAgICAgICAgIC5jbGlwU2hhcGUoUm91bmRlZFJlY3RhbmdsZShjb3JuZXJSYWRpdXM6IDEyKSkKICAgICAgICAgICAgaWYgbWVzc2FnZS5yb2xlICE9IC51c2VyIHsgU3BhY2VyKG1pbkxlbmd0aDogNjApIH0KICAgICAgICB9CiAgICB9Cn0K
+import SwiftUI
+struct MessageBubbleView: View {
+    let message: Message
+    var body: some View {
+        HStack(alignment: .top, spacing: 8) {
+            if message.role == .user { Spacer(minLength: 60) }
+            VStack(alignment: .leading, spacing: 4) {
+                Text(message.role == .user ? "あなた" : "KernelPlus").font(.caption).foregroundStyle(.secondary)
+                // Lightweight Markdown rendering via AttributedString
+                Text((try? AttributedString(markdown: message.content.isEmpty ? "…" : message.content)) ?? AttributedString(message.content))
+                    .textSelection(.enabled)
+            }
+            .padding(10)
+            .background(message.role == .user ? Color.accentColor.opacity(0.15) : Color.secondary.opacity(0.10))
+            .clipShape(RoundedRectangle(cornerRadius: 12))
+            if message.role != .user { Spacer(minLength: 60) }
+        }
+    }
+}
