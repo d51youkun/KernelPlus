@@ -6,6 +6,7 @@ struct ContentView: View {
     var body: some View {
         NavigationSplitView {
             SidebarView(showModels: $showModels, showSettings: $showSettings)
+                .navigationSplitViewColumnWidth(min: 260, ideal: 300, max: 360)
         } detail: {
             ChatView()
         }
