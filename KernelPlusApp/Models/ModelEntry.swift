@@ -1,1 +1,20 @@
-aW1wb3J0IEZvdW5kYXRpb24Kc3RydWN0IE1vZGVsRW50cnk6IElkZW50aWZpYWJsZSwgQ29kYWJsZSwgRXF1YXRhYmxlIHsKICAgIHZhciBpZDogVVVJRCA9IFVVSUQoKQogICAgdmFyIG5hbWU6IFN0cmluZwogICAgdmFyIGZpbGVOYW1lOiBTdHJpbmcKICAgIHZhciBzaXplQnl0ZXM6IEludDY0ID0gMAogICAgdmFyIHNvdXJjZVVSTDogU3RyaW5nID0gIiIKICAgIHZhciBhZGRlZEF0OiBEYXRlID0gRGF0ZSgpCiAgICB2YXIgZmlsZVVSTDogVVJMIHsgTW9kZWxNYW5hZ2VyLm1vZGVsc0RpcmVjdG9yeS5hcHBlbmRpbmdQYXRoQ29tcG9uZW50KGZpbGVOYW1lKSB9CiAgICB2YXIgc2l6ZVRleHQ6IFN0cmluZyB7IEJ5dGVDb3VudEZvcm1hdHRlci5zdHJpbmcoZnJvbUJ5dGVDb3VudDogc2l6ZUJ5dGVzLCBjb3VudFN0eWxlOiAuZmlsZSkgfQp9CnN0cnVjdCBQcmVzZXRNb2RlbDogSWRlbnRpZmlhYmxlIHsKICAgIHZhciBpZDogU3RyaW5nIHsgdXJsIH0KICAgIGxldCBuYW1lOiBTdHJpbmc7IGxldCB1cmw6IFN0cmluZzsgbGV0IG5vdGU6IFN0cmluZwogICAgc3RhdGljIGxldCBhbGw6IFtQcmVzZXRNb2RlbF0gPSBbCiAgICAgICAgLmluaXQobmFtZTogIlF3ZW4yLjUgM0IgSW5zdHJ1Y3QgKFE0X0tfTSkiLCB1cmw6ICJodHRwczovL2h1Z2dpbmdmYWNlLmNvL1F3ZW4vUXdlbjIuNS0zQi1JbnN0cnVjdC1HR1VGL3Jlc29sdmUvbWFpbi9xd2VuMi41LTNiLWluc3RydWN0LXE0X2tfbS5nZ3VmIiwgbm90ZTogIuaXpeacrOiqnuOBjOW+l+aEj+ODu+e0hDJHQiIpLAogICAgICAgIC5pbml0KG5hbWU6ICJRd2VuMi41IDEuNUIgSW5zdHJ1Y3QgKFE0X0tfTSkiLCB1cmw6ICJodHRwczovL2h1Z2dpbmdmYWNlLmNvL1F3ZW4vUXdlbjIuNS0xLjVCLUluc3RydWN0LUdHVUYvcmVzb2x2ZS9tYWluL3F3ZW4yLjUtMS41Yi1pbnN0cnVjdC1xNF9rX20uZ2d1ZiIsIG5vdGU6ICLou73ph4/jg7vntIQxR0IiKSwKICAgICAgICAuaW5pdChuYW1lOiAiTGxhbWEgMy4yIDNCIEluc3RydWN0IChRNF9LX00pIiwgdXJsOiAiaHR0cHM6Ly9odWdnaW5nZmFjZS5jby9iYXJ0b3dza2kvTGxhbWEtMy4yLTNCLUluc3RydWN0LUdHVUYvcmVzb2x2ZS9tYWluL0xsYW1hLTMuMi0zQi1JbnN0cnVjdC1RNF9LX00uZ2d1ZiIsIG5vdGU6ICJNZXRh6KO944O757SEMkdCIiksCiAgICBdCn0K
+import Foundation
+struct ModelEntry: Identifiable, Codable, Equatable {
+    var id: UUID = UUID()
+    var name: String
+    var fileName: String
+    var sizeBytes: Int64 = 0
+    var sourceURL: String = ""
+    var addedAt: Date = Date()
+    var fileURL: URL { ModelManager.modelsDirectory.appendingPathComponent(fileName) }
+    var sizeText: String { ByteCountFormatter.string(fromByteCount: sizeBytes, countStyle: .file) }
+}
+struct PresetModel: Identifiable {
+    var id: String { url }
+    let name: String; let url: String; let note: String
+    static let all: [PresetModel] = [
+        .init(name: "Qwen2.5 3B Instruct (Q4_K_M)", url: "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/resolve/main/qwen2.5-3b-instruct-q4_k_m.gguf", note: "日本語が得意・約2GB"),
+        .init(name: "Qwen2.5 1.5B Instruct (Q4_K_M)", url: "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf", note: "軽量・約1GB"),
+        .init(name: "Llama 3.2 3B Instruct (Q4_K_M)", url: "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_K_M.gguf", note: "Meta製・約2GB"),
+    ]
+}
