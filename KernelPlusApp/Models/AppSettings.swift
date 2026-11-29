@@ -1,1 +1,13 @@
-aW1wb3J0IEZvdW5kYXRpb24Kc3RydWN0IEdlbmVyYXRpb25QYXJhbXM6IENvZGFibGUsIEVxdWF0YWJsZSB7CiAgICB2YXIgdGVtcGVyYXR1cmU6IERvdWJsZSA9IDAuNwogICAgdmFyIHRvcFA6IERvdWJsZSA9IDAuOTUKICAgIHZhciB0b3BLOiBJbnQgPSA0MAogICAgdmFyIGNvbnRleHRTaXplOiBJbnQgPSA0MDk2CiAgICB2YXIgbWF4VG9rZW5zOiBJbnQgPSAxMDI0Cn0Kc3RydWN0IEFwcFNldHRpbmdzOiBDb2RhYmxlLCBFcXVhdGFibGUgewogICAgdmFyIHBhcmFtcyA9IEdlbmVyYXRpb25QYXJhbXMoKQogICAgdmFyIGRlZmF1bHRTeXN0ZW1Qcm9tcHQ6IFN0cmluZyA9ICLjgYLjgarjgZ/jga/opqrliIfjgapBSeOCouOCt+OCueOCv+ODs+ODiOOBp+OBmeOAgiIKICAgIHZhciBhY3RpdmVNb2RlbElkOiBVVUlEPyA9IG5pbAp9Cg==
+import Foundation
+struct GenerationParams: Codable, Equatable {
+    var temperature: Double = 0.7
+    var topP: Double = 0.95
+    var topK: Int = 40
+    var contextSize: Int = 4096
+    var maxTokens: Int = 1024
+}
+struct AppSettings: Codable, Equatable {
+    var params = GenerationParams()
+    var defaultSystemPrompt: String = "あなたは親切なAIアシスタントです。"
+    var activeModelId: UUID? = nil
+}
