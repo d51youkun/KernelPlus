@@ -6,6 +6,7 @@ import SwiftUI
 /// Conforms to Equatable so SwiftUI can skip re-rendering rows whose
 /// inputs did not change (used via .equatable() in the message list).
 struct MessageBubbleView: View {
+    @EnvironmentObject var vm: ChatViewModel
     let message: Message
     var streaming: Bool = false
     var streamingSuffix: String = ""
@@ -20,6 +21,10 @@ struct MessageBubbleView: View {
                     .padding(.horizontal, 14).padding(.vertical, 9)
                     .background(Color.primary.opacity(0.07), in: RoundedRectangle(cornerRadius: 18))
                     .textSelection(.enabled)
+                    .contextMenu {
+                        Button { UIPasteboard.general.string = message.content } label: { Label("コピー", systemImage: "doc.on.doc") }
+                        Button { vm.editingMessage = message } label: { Label("編集して再送信", systemImage: "pencil") }
+                    }
             }
         } else {
             HStack(alignment: .top, spacing: 10) {
@@ -38,6 +43,11 @@ struct MessageBubbleView: View {
                 }
                 .textSelection(.enabled)
                 .frame(maxWidth: .infinity, alignment: .leading)
+                .contextMenu {
+                    Button { UIPasteboard.general.string = displayContent } label: { Label("コピー", systemImage: "doc.on.doc") }
+                    Button { TTSService.shared.speak(displayContent) } label: { Label("読み上げ", systemImage: "speaker.wave.2") }
+                    Button { TTSService.shared.stop() } label: { Label("読み上げを停止", systemImage: "stop.circle") }
+                }
             }
         }
     }
