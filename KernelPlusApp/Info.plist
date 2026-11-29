@@ -3,6 +3,9 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDisplayName</key><string>KernelPlus</string>
+	<key>CFBundleExecutable</key><string>KernelPlus</string>
+	<key>UIDeviceFamily</key>
+	<array><integer>2</integer></array>
 	<key>CFBundleName</key><string>KernelPlus</string>
 	<key>CFBundleIdentifier</key><string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleShortVersionString</key><string>$(MARKETING_VERSION)</string>
