@@ -1,1 +1,70 @@
-aW1wb3J0IEZvdW5kYXRpb24KLy8vIFdyYXBzIExsYW1hQnJpZGdlIGFuZCBzdHJlYW1zIHRva2Vucy4gQ2FuY2VsbGF0aW9uOiBjYW5jZWxsaW5nIHRoZQovLy8gY29uc3VtaW5nIFRhc2sgKG9yIGNhbGxpbmcgY2FuY2VsKCkpIHN0b3BzIGdlbmVyYXRpb24gaW1tZWRpYXRlbHkuCkBNYWluQWN0b3IKZmluYWwgY2xhc3MgTGxhbWFTZXJ2aWNlOiBPYnNlcnZhYmxlT2JqZWN0IHsKICAgIHN0YXRpYyBsZXQgc2hhcmVkID0gTGxhbWFTZXJ2aWNlKCkKICAgIEBQdWJsaXNoZWQgdmFyIGlzTG9hZGVkID0gZmFsc2UKICAgIEBQdWJsaXNoZWQgdmFyIGlzR2VuZXJhdGluZyA9IGZhbHNlCiAgICBAUHVibGlzaGVkIHZhciBsb2FkZWRNb2RlbElkOiBVVUlEPwogICAgQFB1Ymxpc2hlZCB2YXIgdG9rZW5zUGVyU2Vjb25kOiBEb3VibGUgPSAwCiAgICBAUHVibGlzaGVkIHZhciBnZW5lcmF0ZWRUb2tlbnM6IEludCA9IDAKICAgIHByaXZhdGUgbGV0IGJyaWRnZSA9IExsYW1hQnJpZGdlKCkKICAgIHByaXZhdGUgaW5pdCgpIHsgTGxhbWFCcmlkZ2UuaW5pdGlhbGl6ZUJhY2tlbmQoKSB9CgogICAgZnVuYyBjb25maWd1cmUoXyBwOiBHZW5lcmF0aW9uUGFyYW1zKSB7CiAgICAgICAgYnJpZGdlLnRlbXBlcmF0dXJlID0gRmxvYXQocC50ZW1wZXJhdHVyZSkKICAgICAgICBicmlkZ2UudG9wUCA9IEZsb2F0KHAudG9wUCkKICAgICAgICBicmlkZ2UudG9wSyA9IEludDMyKHAudG9wSykKICAgICAgICBicmlkZ2UuY29udGV4dExlbmd0aCA9IEludDMyKHAuY29udGV4dFNpemUpCiAgICAgICAgYnJpZGdlLm1heE5ld1Rva2VucyA9IEludDMyKHAubWF4VG9rZW5zKQogICAgICAgIGJyaWRnZS5uR3B1TGF5ZXJzID0gOTkKICAgIH0KICAgIGZ1bmMgbG9hZE1vZGVsKF8gZW50cnk6IE1vZGVsRW50cnksIHBhcmFtczogR2VuZXJhdGlvblBhcmFtcykgYXN5bmMgdGhyb3dzIHsKICAgICAgICBpZiBsb2FkZWRNb2RlbElkID09IGVudHJ5LmlkLCBicmlkZ2UuaXNNb2RlbExvYWRlZCB7IHJldHVybiB9CiAgICAgICAgY29uZmlndXJlKHBhcmFtcykKICAgICAgICBsZXQgcGF0aCA9IGVudHJ5LmZpbGVVUkwucGF0aAogICAgICAgIGxldCBiID0gYnJpZGdlCiAgICAgICAgdHJ5IGF3YWl0IFRhc2suZGV0YWNoZWQocHJpb3JpdHk6IC51c2VySW5pdGlhdGVkKSB7CiAgICAgICAgICAgIHRyeSBiLmxvYWRNb2RlbChmcm9tUGF0aDogcGF0aCkKICAgICAgICB9LnZhbHVlCiAgICAgICAgaXNMb2FkZWQgPSB0cnVlOyBsb2FkZWRNb2RlbElkID0gZW50cnkuaWQKICAgIH0KICAgIGZ1bmMgdW5sb2FkKCkgeyBicmlkZ2UudW5sb2FkTW9kZWwoKTsgaXNMb2FkZWQgPSBmYWxzZTsgbG9hZGVkTW9kZWxJZCA9IG5pbCB9CiAgICBmdW5jIGNhbmNlbCgpIHsgYnJpZGdlLmNhbmNlbEdlbmVyYXRpb24oKSB9CgogICAgZnVuYyBnZW5lcmF0ZShtZXNzYWdlczogW1tTdHJpbmc6IFN0cmluZ11dKSAtPiBBc3luY1Rocm93aW5nU3RyZWFtPFN0cmluZywgRXJyb3I+IHsKICAgICAgICBpc0dlbmVyYXRpbmcgPSB0cnVlOyBnZW5lcmF0ZWRUb2tlbnMgPSAwOyB0b2tlbnNQZXJTZWNvbmQgPSAwCiAgICAgICAgbGV0IHN0YXJ0ID0gRGF0ZSgpCiAgICAgICAgcmV0dXJuIEFzeW5jVGhyb3dpbmdTdHJlYW0geyBjb250aW51YXRpb24gaW4KICAgICAgICAgICAgY29udGludWF0aW9uLm9uVGVybWluYXRpb24gPSB7IFt3ZWFrIHNlbGZdIF8gaW4KICAgICAgICAgICAgICAgIHNlbGY/LmJyaWRnZS5jYW5jZWxHZW5lcmF0aW9uKCkKICAgICAgICAgICAgfQogICAgICAgICAgICBicmlkZ2UuZ2VuZXJhdGUoZnJvbU1lc3NhZ2VzOiBtZXNzYWdlcykgeyBwaWVjZSwgaXNEb25lLCBlcnJvciBpbgogICAgICAgICAgICAgICAgaWYgbGV0IGVycm9yIHsgY29udGludWF0aW9uLmZpbmlzaCh0aHJvd2luZzogZXJyb3IpOyByZXR1cm4gfQogICAgICAgICAgICAgICAgaWYgaXNEb25lIHsgY29udGludWF0aW9uLmZpbmlzaCgpOyByZXR1cm4gfQogICAgICAgICAgICAgICAgaWYgbGV0IHBpZWNlIHsKICAgICAgICAgICAgICAgICAgICBjb250aW51YXRpb24ueWllbGQocGllY2UpCiAgICAgICAgICAgICAgICAgICAgVGFzayB7IEBNYWluQWN0b3IgaW4KICAgICAgICAgICAgICAgICAgICAgICAgc2VsZi5nZW5lcmF0ZWRUb2tlbnMgKz0gMQogICAgICAgICAgICAgICAgICAgICAgICBsZXQgZWxhcHNlZCA9IERhdGUoKS50aW1lSW50ZXJ2YWxTaW5jZShzdGFydCkKICAgICAgICAgICAgICAgICAgICAgICAgaWYgZWxhcHNlZCA+IDAuMiB7IHNlbGYudG9rZW5zUGVyU2Vjb25kID0gRG91YmxlKHNlbGYuZ2VuZXJhdGVkVG9rZW5zKSAvIGVsYXBzZWQgfQogICAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgfQogICAgICAgICAgICBUYXNrIHsgQE1haW5BY3RvciBpbgogICAgICAgICAgICAgICAgLy8gaXNHZW5lcmF0aW5nIGlzIGNsZWFyZWQgYnkgdGhlIHZpZXcgbW9kZWwgd2hlbiB0aGUgc3RyZWFtIGVuZHM7CiAgICAgICAgICAgICAgICAvLyBhbHNvIGNsZWFyIGhlcmUgYWZ0ZXIgYSBzYWZldHkgZGVsYXkgaXMgdW5uZWNlc3NhcnkuCiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICB9CiAgICBmdW5jIGdlbmVyYXRpb25GaW5pc2hlZCgpIHsgaXNHZW5lcmF0aW5nID0gZmFsc2UgfQogICAgdmFyIG1vZGVsRGVzY3JpcHRpb246IFN0cmluZz8geyBicmlkZ2UubW9kZWxEZXNjcmlwdGlvbiB9CiAgICAvLy8gUmVzaWRlbnQgbWVtb3J5IG9mIHRoaXMgcHJvY2VzcywgaW4gTUIuCiAgICBzdGF0aWMgdmFyIG1lbW9yeVVzYWdlTUI6IERvdWJsZSB7CiAgICAgICAgdmFyIGluZm8gPSBtYWNoX3Rhc2tfYmFzaWNfaW5mbygpCiAgICAgICAgdmFyIGNvdW50ID0gbWFjaF9tc2dfdHlwZV9udW1iZXJfdChNZW1vcnlMYXlvdXQ8bWFjaF90YXNrX2Jhc2ljX2luZm8+LnNpemUgLyBNZW1vcnlMYXlvdXQ8bmF0dXJhbF90Pi5zaXplKQogICAgICAgIGxldCBrciA9IHdpdGhVbnNhZmVNdXRhYmxlUG9pbnRlcih0bzogJmluZm8pIHsgJDAud2l0aE1lbW9yeVJlYm91bmQodG86IGludGVnZXJfdC5zZWxmLCBjYXBhY2l0eTogSW50KGNvdW50KSkgeyB0YXNrX2luZm8obWFjaF90YXNrX3NlbGZfLCB0YXNrX2ZsYXZvcl90KE1BQ0hfVEFTS19CQVNJQ19JTkZPKSwgJDAsICZjb3VudCkgfSB9CiAgICAgICAgcmV0dXJuIGtyID09IEtFUk5fU1VDQ0VTUyA/IERvdWJsZShpbmZvLnJlc2lkZW50X3NpemUpIC8gMV8wNDhfNTc2IDogMAogICAgfQp9Cg==
+import Foundation
+/// Wraps LlamaBridge and streams tokens. Cancellation: cancelling the
+/// consuming Task (or calling cancel()) stops generation immediately.
+@MainActor
+final class LlamaService: ObservableObject {
+    static let shared = LlamaService()
+    @Published var isLoaded = false
+    @Published var isGenerating = false
+    @Published var loadedModelId: UUID?
+    @Published var tokensPerSecond: Double = 0
+    @Published var generatedTokens: Int = 0
+    private let bridge = LlamaBridge()
+    private init() { LlamaBridge.initializeBackend() }
+
+    func configure(_ p: GenerationParams) {
+        bridge.temperature = Float(p.temperature)
+        bridge.topP = Float(p.topP)
+        bridge.topK = Int32(p.topK)
+        bridge.contextLength = Int32(p.contextSize)
+        bridge.maxNewTokens = Int32(p.maxTokens)
+        bridge.nGpuLayers = 99
+    }
+    func loadModel(_ entry: ModelEntry, params: GenerationParams) async throws {
+        if loadedModelId == entry.id, bridge.isModelLoaded { return }
+        configure(params)
+        let path = entry.fileURL.path
+        let b = bridge
+        try await Task.detached(priority: .userInitiated) {
+            try b.loadModel(fromPath: path)
+        }.value
+        isLoaded = true; loadedModelId = entry.id
+    }
+    func unload() { bridge.unloadModel(); isLoaded = false; loadedModelId = nil }
+    func cancel() { bridge.cancelGeneration() }
+
+    func generate(messages: [[String: String]]) -> AsyncThrowingStream<String, Error> {
+        isGenerating = true; generatedTokens = 0; tokensPerSecond = 0
+        let start = Date()
+        return AsyncThrowingStream { continuation in
+            continuation.onTermination = { [weak self] _ in
+                self?.bridge.cancelGeneration()
+            }
+            bridge.generate(fromMessages: messages) { piece, isDone, error in
+                if let error { continuation.finish(throwing: error); return }
+                if isDone { continuation.finish(); return }
+                if let piece {
+                    continuation.yield(piece)
+                    Task { @MainActor in
+                        self.generatedTokens += 1
+                        let elapsed = Date().timeIntervalSince(start)
+                        if elapsed > 0.2 { self.tokensPerSecond = Double(self.generatedTokens) / elapsed }
+                    }
+                }
+            }
+            Task { @MainActor in
+                // isGenerating is cleared by the view model when the stream ends;
+                // also clear here after a safety delay is unnecessary.
+            }
+        }
+    }
+    func generationFinished() { isGenerating = false }
+    var modelDescription: String? { bridge.modelDescription }
+    /// Resident memory of this process, in MB.
+    static var memoryUsageMB: Double {
+        var info = mach_task_basic_info()
+        var count = mach_msg_type_number_t(MemoryLayout<mach_task_basic_info>.size / MemoryLayout<natural_t>.size)
+        let kr = withUnsafeMutablePointer(to: &info) { $0.withMemoryRebound(to: integer_t.self, capacity: Int(count)) { task_info(mach_task_self_, task_flavor_t(MACH_TASK_BASIC_INFO), $0, &count) } }
+        return kr == KERN_SUCCESS ? Double(info.resident_size) / 1_048_576 : 0
+    }
+}
