@@ -1,6 +1,8 @@
 import Foundation
 /// Wraps LlamaBridge and streams tokens. Cancellation: cancelling the
 /// consuming Task (or calling cancel()) stops generation immediately.
+/// Token statistics are published at most ~4x/sec: updating @Published
+/// properties per token was a major source of UI lag.
 @MainActor
 final class LlamaService: ObservableObject {
     static let shared = LlamaService()
@@ -36,6 +38,10 @@ final class LlamaService: ObservableObject {
     func generate(messages: [[String: String]]) -> AsyncThrowingStream<String, Error> {
         isGenerating = true; generatedTokens = 0; tokensPerSecond = 0
         let start = Date()
+        // Counters live off the main actor (the bridge invokes its callback
+        // serially); stats are published throttled to ~4x/sec.
+        final class Stats: @unchecked Sendable { var count = 0; var lastPublish = Date.distantPast }
+        let stats = Stats()
         return AsyncThrowingStream { continuation in
             continuation.onTermination = { [weak self] _ in
                 self?.bridge.cancelGeneration()
@@ -45,16 +51,18 @@ final class LlamaService: ObservableObject {
                 if isDone { continuation.finish(); return }
                 if let piece {
                     continuation.yield(piece)
-                    Task { @MainActor in
-                        self.generatedTokens += 1
-                        let elapsed = Date().timeIntervalSince(start)
-                        if elapsed > 0.2 { self.tokensPerSecond = Double(self.generatedTokens) / elapsed }
+                    stats.count += 1
+                    let now = Date()
+                    if now.timeIntervalSince(stats.lastPublish) > 0.25 {
+                        stats.lastPublish = now
+                        let c = stats.count, s = start
+                        Task { @MainActor in
+                            self.generatedTokens = c
+                            let elapsed = Date().timeIntervalSince(s)
+                            if elapsed > 0.2 { self.tokensPerSecond = Double(c) / elapsed }
+                        }
                     }
                 }
-            }
-            Task { @MainActor in
-                // isGenerating is cleared by the view model when the stream ends;
-                // also clear here after a safety delay is unnecessary.
             }
         }
     }
