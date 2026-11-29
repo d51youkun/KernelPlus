@@ -100,14 +100,20 @@ struct ChatView: View {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 20) {
                     ForEach(visible) { msg in
+                        let isStreamingMsg = vm.isGenerating && msg.id == visible.last?.id && msg.role == .assistant
                         MessageBubbleView(message: msg,
-                                          streaming: vm.isGenerating && msg.id == visible.last?.id && msg.role == .assistant)
+                                          streaming: isStreamingMsg,
+                                          streamingSuffix: isStreamingMsg ? vm.streamingText : "")
+                            .equatable()
                             .id(msg.id)
                     }
                 }
                 .frame(maxWidth: 760)
                 .frame(maxWidth: .infinity)
                 .padding(.horizontal, 20).padding(.vertical, 16)
+            }
+            .onChange(of: vm.streamingText) { _, _ in
+                if let last = visible.last { proxy.scrollTo(last.id, anchor: .bottom) }
             }
             .onChange(of: visible.last?.content) { _, _ in
                 if let last = visible.last { proxy.scrollTo(last.id, anchor: .bottom) }
@@ -121,18 +127,27 @@ struct ChatView: View {
                          onSend: { vm.send(input); input = "" },
                          onStop: { vm.cancelGeneration() },
                          onMic: { speech.toggle { text in input = text } })
-            HStack(spacing: 6) {
-                if vm.isGenerating || vm.llama.generatedTokens > 0 {
-                    Text(String(format: "%.1f tok/s ・ %d tokens ・ RAM %.0f MB", vm.llama.tokensPerSecond, vm.llama.generatedTokens, LlamaService.memoryUsageMB))
-                } else {
-                    Text("KernelPlus はこの iPad 上でローカルに動作します")
-                }
-            }
-            .font(.caption2).foregroundStyle(.secondary)
+            GenerationStatsView(llama: vm.llama, isGenerating: vm.isGenerating)
         }
         .frame(maxWidth: 780)
         .frame(maxWidth: .infinity)
         .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 6)
+    }
+}
+/// Isolated stats line: observes LlamaService directly so its ~4 Hz
+/// tok/s updates re-render only this tiny view, not the whole chat.
+private struct GenerationStatsView: View {
+    @ObservedObject var llama: LlamaService
+    let isGenerating: Bool
+    var body: some View {
+        Group {
+            if isGenerating || llama.generatedTokens > 0 {
+                Text(String(format: "%.1f tok/s ・ %d tokens ・ RAM %.0f MB", llama.tokensPerSecond, llama.generatedTokens, LlamaService.memoryUsageMB))
+            } else {
+                Text("KernelPlus はこの iPad 上でローカルに動作します")
+            }
+        }
+        .font(.caption2).foregroundStyle(.secondary)
     }
 }
 struct ExportItem: Identifiable { let url: URL; var id: String { url.path } }
