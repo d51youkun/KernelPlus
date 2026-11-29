@@ -1,1 +1,129 @@
-Ly8gS2VybmVsUGx1cyDigJQgbGxhbWEuY3BwIEMgQVBJIHdyYXBwZXIgKE9iamVjdGl2ZS1DKyspCiNpbXBvcnQgIkxsYW1hQnJpZGdlLmgiCiNpbmNsdWRlIDxsbGFtYS5oPgojaW5jbHVkZSA8YXRvbWljPgojaW5jbHVkZSA8c3RyaW5nPgojaW5jbHVkZSA8dmVjdG9yPgoKc3RhdGljIE5TRXJyb3JEb21haW4gY29uc3QgS1BFcnJvckRvbWFpbiA9IEAiY29tLmtlcm5lbHBsdXMuTGxhbWFFcnJvciI7CgpAaW1wbGVtZW50YXRpb24gTGxhbWFCcmlkZ2UgewogICAgbGxhbWFfbW9kZWwgKl9tb2RlbDsKICAgIGxsYW1hX2NvbnRleHQgKl9jdHg7CiAgICBkaXNwYXRjaF9xdWV1ZV90IF9xdWV1ZTsKICAgIHN0ZDo6YXRvbWljPGJvb2w+IF9jYW5jZWw7CiAgICBpbnQzMl90IF9jb250ZXh0TGVuZ3RoLCBfbkdwdUxheWVycywgX3RvcEssIF9tYXhOZXdUb2tlbnM7CiAgICBmbG9hdCBfdGVtcGVyYXR1cmUsIF90b3BQOwp9CisgKHZvaWQpaW5pdGlhbGl6ZUJhY2tlbmQgeyBsbGFtYV9iYWNrZW5kX2luaXQoKTsgfQorICh2b2lkKWZyZWVCYWNrZW5kIHsgbGxhbWFfYmFja2VuZF9mcmVlKCk7IH0KLSAoaW5zdGFuY2V0eXBlKWluaXQgewogICAgaWYgKHNlbGYgPSBbc3VwZXIgaW5pdF0pIHsKICAgICAgICBfbW9kZWwgPSBudWxscHRyOyBfY3R4ID0gbnVsbHB0cjsKICAgICAgICBfcXVldWUgPSBkaXNwYXRjaF9xdWV1ZV9jcmVhdGUoImNvbS5rZXJuZWxwbHVzLmxsYW1hIiwgRElTUEFUQ0hfUVVFVUVfU0VSSUFMKTsKICAgICAgICBfY2FuY2VsID0gZmFsc2U7CiAgICAgICAgX2NvbnRleHRMZW5ndGggPSA0MDk2OyBfbkdwdUxheWVycyA9IDk5OwogICAgICAgIF90ZW1wZXJhdHVyZSA9IDAuN2Y7IF90b3BLID0gNDA7IF90b3BQID0gMC45NWY7IF9tYXhOZXdUb2tlbnMgPSAxMDI0OwogICAgfQogICAgcmV0dXJuIHNlbGY7Cn0KLSAodm9pZClkZWFsbG9jIHsgW3NlbGYgdW5sb2FkTW9kZWxdOyB9Ci0gKEJPT0wpaXNNb2RlbExvYWRlZCB7IHJldHVybiBfbW9kZWwgIT0gbnVsbHB0cjsgfQotIChpbnQzMl90KWNvbnRleHRMZW5ndGggeyByZXR1cm4gX2NvbnRleHRMZW5ndGg7IH0gLSAodm9pZClzZXRDb250ZXh0TGVuZ3RoOihpbnQzMl90KXYgeyBfY29udGV4dExlbmd0aCA9IHY7IH0KLSAoaW50MzJfdCluR3B1TGF5ZXJzIHsgcmV0dXJuIF9uR3B1TGF5ZXJzOyB9IC0gKHZvaWQpc2V0TkdwdUxheWVyczooaW50MzJfdCl2IHsgX25HcHVMYXllcnMgPSB2OyB9Ci0gKGZsb2F0KXRlbXBlcmF0dXJlIHsgcmV0dXJuIF90ZW1wZXJhdHVyZTsgfSAtICh2b2lkKXNldFRlbXBlcmF0dXJlOihmbG9hdCl2IHsgX3RlbXBlcmF0dXJlID0gdjsgfQotIChpbnQzMl90KXRvcEsgeyByZXR1cm4gX3RvcEs7IH0gLSAodm9pZClzZXRUb3BLOihpbnQzMl90KXYgeyBfdG9wSyA9IHY7IH0KLSAoZmxvYXQpdG9wUCB7IHJldHVybiBfdG9wUDsgfSAtICh2b2lkKXNldFRvcFA6KGZsb2F0KXYgeyBfdG9wUCA9IHY7IH0KLSAoaW50MzJfdCltYXhOZXdUb2tlbnMgeyByZXR1cm4gX21heE5ld1Rva2VuczsgfSAtICh2b2lkKXNldE1heE5ld1Rva2VuczooaW50MzJfdCl2IHsgX21heE5ld1Rva2VucyA9IHY7IH0KLSAobnVsbGFibGUgTlNTdHJpbmcgKiltb2RlbERlc2NyaXB0aW9uIHsKICAgIGlmICghX21vZGVsKSByZXR1cm4gbmlsOwogICAgY2hhciBidWZbMjU2XSA9IHswfTsgbGxhbWFfbW9kZWxfZGVzYyhfbW9kZWwsIGJ1Ziwgc2l6ZW9mKGJ1ZikpOwogICAgcmV0dXJuIFtOU1N0cmluZyBzdHJpbmdXaXRoVVRGOFN0cmluZzpidWZdOwp9Ci0gKEJPT0wpbG9hZE1vZGVsRnJvbVBhdGg6KE5TU3RyaW5nICopcGF0aCBlcnJvcjooTlNFcnJvciAqKillcnJvciB7CiAgICBbc2VsZiB1bmxvYWRNb2RlbF07CiAgICBsbGFtYV9tb2RlbF9wYXJhbXMgbXAgPSBsbGFtYV9tb2RlbF9kZWZhdWx0X3BhcmFtcygpOwogICAgbXAubl9ncHVfbGF5ZXJzID0gX25HcHVMYXllcnM7CiAgICBfbW9kZWwgPSBsbGFtYV9tb2RlbF9sb2FkX2Zyb21fZmlsZShwYXRoLlVURjhTdHJpbmcsIG1wKTsKICAgIGlmICghX21vZGVsKSB7CiAgICAgICAgaWYgKGVycm9yKSAqZXJyb3IgPSBbTlNFcnJvciBlcnJvcldpdGhEb21haW46S1BFcnJvckRvbWFpbiBjb2RlOjEwMCB1c2VySW5mbzpAe05TTG9jYWxpemVkRGVzY3JpcHRpb25LZXk6IFtOU1N0cmluZyBzdHJpbmdXaXRoRm9ybWF0OkAi44Oi44OH44Or44Gu6Kqt44G/6L6844G/44Gr5aSx5pWX44GX44G+44GX44GfOiAlQCIsIHBhdGgubGFzdFBhdGhDb21wb25lbnRdfV07CiAgICAgICAgcmV0dXJuIE5POwogICAgfQogICAgbGxhbWFfY29udGV4dF9wYXJhbXMgY3AgPSBsbGFtYV9jb250ZXh0X2RlZmF1bHRfcGFyYW1zKCk7CiAgICBjcC5uX2N0eCA9ICh1aW50MzJfdClfY29udGV4dExlbmd0aDsgY3Aubl9iYXRjaCA9IDUxMjsKICAgIF9jdHggPSBsbGFtYV9uZXdfY29udGV4dF93aXRoX21vZGVsKF9tb2RlbCwgY3ApOwogICAgaWYgKCFfY3R4KSB7CiAgICAgICAgbGxhbWFfbW9kZWxfZnJlZShfbW9kZWwpOyBfbW9kZWwgPSBudWxscHRyOwogICAgICAgIGlmIChlcnJvcikgKmVycm9yID0gW05TRXJyb3IgZXJyb3JXaXRoRG9tYWluOktQRXJyb3JEb21haW4gY29kZToxMDEgdXNlckluZm86QHtOU0xvY2FsaXplZERlc2NyaXB0aW9uS2V5OiBAIuOCs+ODs+ODhuOCreOCueODiOOBruWIneacn+WMluOBq+WkseaVl+OBl+OBvuOBl+OBnyJ9XTsKICAgICAgICByZXR1cm4gTk87CiAgICB9CiAgICByZXR1cm4gWUVTOwp9Ci0gKHZvaWQpdW5sb2FkTW9kZWwgewogICAgX2NhbmNlbCA9IHRydWU7CiAgICBpZiAoX3F1ZXVlKSBkaXNwYXRjaF9zeW5jKF9xdWV1ZSwgXnt9KTsKICAgIF9jYW5jZWwgPSBmYWxzZTsKICAgIGlmIChfY3R4KSB7IGxsYW1hX2ZyZWUoX2N0eCk7IF9jdHggPSBudWxscHRyOyB9CiAgICBpZiAoX21vZGVsKSB7IGxsYW1hX21vZGVsX2ZyZWUoX21vZGVsKTsgX21vZGVsID0gbnVsbHB0cjsgfQp9Ci0gKHZvaWQpY2FuY2VsR2VuZXJhdGlvbiB7IF9jYW5jZWwgPSB0cnVlOyB9Ci0gKHZvaWQpZ2VuZXJhdGVGcm9tTWVzc2FnZXM6KE5TQXJyYXk8TlNEaWN0aW9uYXJ5PE5TU3RyaW5nICosIE5TU3RyaW5nICo+ICo+ICopbWVzc2FnZXMgdG9rZW5DYWxsYmFjazooTGxhbWFUb2tlbkNhbGxiYWNrKWNhbGxiYWNrIHsKICAgIGlmICghX21vZGVsIHx8ICFfY3R4KSB7CiAgICAgICAgY2FsbGJhY2sobmlsLCBZRVMsIFtOU0Vycm9yIGVycm9yV2l0aERvbWFpbjpLUEVycm9yRG9tYWluIGNvZGU6MTA0IHVzZXJJbmZvOkB7TlNMb2NhbGl6ZWREZXNjcmlwdGlvbktleTogQCLjg6Ljg4fjg6vjgYzoqq3jgb/ovrzjgb7jgozjgabjgYTjgb7jgZvjgpMifV0pOwogICAgICAgIHJldHVybjsKICAgIH0KICAgIF9jYW5jZWwgPSBmYWxzZTsKICAgIGRpc3BhdGNoX2FzeW5jKF9xdWV1ZSwgXnsgW3NlbGYgcnVuR2VuZXJhdGlvbjptZXNzYWdlcyBjYWxsYmFjazpjYWxsYmFja107IH0pOwp9Ci0gKHZvaWQpcnVuR2VuZXJhdGlvbjooTlNBcnJheTxOU0RpY3Rpb25hcnk8TlNTdHJpbmcgKiwgTlNTdHJpbmcgKj4gKj4gKiltZXNzYWdlcyBjYWxsYmFjazooTGxhbWFUb2tlbkNhbGxiYWNrKWNhbGxiYWNrIHsKICAgIGNvbnN0IHN0cnVjdCBsbGFtYV92b2NhYiAqdm9jYWIgPSBsbGFtYV9tb2RlbF9nZXRfdm9jYWIoX21vZGVsKTsKICAgIHN0ZDo6dmVjdG9yPHN0ZDo6c3RyaW5nPiByb2xlcywgY29udGVudHM7CiAgICBzdGQ6OnZlY3RvcjxsbGFtYV9jaGF0X21lc3NhZ2U+IGNoYXQ7CiAgICBmb3IgKE5TRGljdGlvbmFyeSAqbSBpbiBtZXNzYWdlcykgewogICAgICAgIHJvbGVzLnB1c2hfYmFjayhzdGQ6OnN0cmluZyhbbVtAInJvbGUiXSBVVEY4U3RyaW5nXSA/OiAiIikpOwogICAgICAgIGNvbnRlbnRzLnB1c2hfYmFjayhzdGQ6OnN0cmluZyhbbVtAImNvbnRlbnQiXSBVVEY4U3RyaW5nXSA/OiAiIikpOwogICAgfQogICAgZm9yIChzaXplX3QgaSA9IDA7IGkgPCByb2xlcy5zaXplKCk7IGkrKykgY2hhdC5wdXNoX2JhY2soe3JvbGVzW2ldLmNfc3RyKCksIGNvbnRlbnRzW2ldLmNfc3RyKCl9KTsKICAgIHN0ZDo6c3RyaW5nIHByb21wdDsKICAgIGNvbnN0IGNoYXIgKnRtcGwgPSBsbGFtYV9tb2RlbF9jaGF0X3RlbXBsYXRlKF9tb2RlbCwgbnVsbHB0cik7CiAgICBpbnQzMl90IGNhcCA9IDgxOTI7IHN0ZDo6dmVjdG9yPGNoYXI+IGJ1ZihjYXApOwogICAgaW50MzJfdCBuZWVkZWQgPSB0bXBsID8gbGxhbWFfY2hhdF9hcHBseV90ZW1wbGF0ZSh0bXBsLCBjaGF0LmRhdGEoKSwgY2hhdC5zaXplKCksIHRydWUsIGJ1Zi5kYXRhKCksIGNhcCkgOiAtMTsKICAgIGlmIChuZWVkZWQgPiBjYXApIHsgYnVmLnJlc2l6ZShuZWVkZWQgKyAxKTsgbmVlZGVkID0gbGxhbWFfY2hhdF9hcHBseV90ZW1wbGF0ZSh0bXBsLCBjaGF0LmRhdGEoKSwgY2hhdC5zaXplKCksIHRydWUsIGJ1Zi5kYXRhKCksIG5lZWRlZCk7IH0KICAgIGlmIChuZWVkZWQgPiAwKSBwcm9tcHQuYXNzaWduKGJ1Zi5kYXRhKCksIChzaXplX3QpbmVlZGVkKTsKICAgIGVsc2UgeyAvLyBDaGF0TUwgZmFsbGJhY2sgKHNwZWMgZGVmYXVsdCkKICAgICAgICBmb3IgKHNpemVfdCBpID0gMDsgaSA8IHJvbGVzLnNpemUoKTsgaSsrKSBwcm9tcHQgKz0gIjx8aW1fc3RhcnR8PiIgKyByb2xlc1tpXSArICJcbiIgKyBjb250ZW50c1tpXSArICI8fGltX2VuZHw+XG4iOwogICAgICAgIHByb21wdCArPSAiPHxpbV9zdGFydHw+YXNzaXN0YW50XG4iOwogICAgfQogICAgaW50MzJfdCBuQ3R4ID0gKGludDMyX3QpbGxhbWFfbl9jdHgoX2N0eCk7CiAgICBzdGQ6OnZlY3RvcjxsbGFtYV90b2tlbj4gdG9rZW5zKG5DdHgpOwogICAgaW50MzJfdCBuID0gbGxhbWFfdG9rZW5pemUodm9jYWIsIHByb21wdC5jX3N0cigpLCAoaW50MzJfdClwcm9tcHQuc2l6ZSgpLCB0b2tlbnMuZGF0YSgpLCAoaW50MzJfdCl0b2tlbnMuc2l6ZSgpLCB0cnVlLCB0cnVlKTsKICAgIGlmIChuIDwgMCkgeyBjYWxsYmFjayhuaWwsIFlFUywgW05TRXJyb3IgZXJyb3JXaXRoRG9tYWluOktQRXJyb3JEb21haW4gY29kZToxMDIgdXNlckluZm86QHtOU0xvY2FsaXplZERlc2NyaXB0aW9uS2V5OiBAIuODiOODvOOCr+ODiuOCpOOCuuOBq+WkseaVl+OBl+OBvuOBl+OBnyJ9XSk7IHJldHVybjsgfQogICAgdG9rZW5zLnJlc2l6ZShuKTsKICAgIGxsYW1hX21lbW9yeV9jbGVhcihsbGFtYV9nZXRfbWVtb3J5KF9jdHgpLCB0cnVlKTsKICAgIGxsYW1hX2JhdGNoIGJhdGNoID0gbGxhbWFfYmF0Y2hfZ2V0X29uZSh0b2tlbnMuZGF0YSgpLCBuKTsKICAgIGlmIChsbGFtYV9kZWNvZGUoX2N0eCwgYmF0Y2gpICE9IDApIHsgY2FsbGJhY2sobmlsLCBZRVMsIFtOU0Vycm9yIGVycm9yV2l0aERvbWFpbjpLUEVycm9yRG9tYWluIGNvZGU6MTAzIHVzZXJJbmZvOkB7TlNMb2NhbGl6ZWREZXNjcmlwdGlvbktleTogQCLjg5fjg63jg7Pjg5fjg4jjga7jg4fjgrPjg7zjg4njgavlpLHmlZfjgZfjgb7jgZfjgZ8ifV0pOyByZXR1cm47IH0KICAgIGxsYW1hX3NhbXBsZXIgKnNtcGwgPSBsbGFtYV9zYW1wbGVyX2NoYWluX2luaXQobGxhbWFfc2FtcGxlcl9jaGFpbl9kZWZhdWx0X3BhcmFtcygpKTsKICAgIGxsYW1hX3NhbXBsZXJfY2hhaW5fYWRkKHNtcGwsIGxsYW1hX3NhbXBsZXJfaW5pdF90b3BfayhfdG9wSykpOwogICAgbGxhbWFfc2FtcGxlcl9jaGFpbl9hZGQoc21wbCwgbGxhbWFfc2FtcGxlcl9pbml0X3RvcF9wKF90b3BQLCAxKSk7CiAgICBsbGFtYV9zYW1wbGVyX2NoYWluX2FkZChzbXBsLCBsbGFtYV9zYW1wbGVyX2luaXRfdGVtcChfdGVtcGVyYXR1cmUpKTsKICAgIGxsYW1hX3NhbXBsZXJfY2hhaW5fYWRkKHNtcGwsIGxsYW1hX3NhbXBsZXJfaW5pdF9kaXN0KExMQU1BX0RFRkFVTFRfU0VFRCkpOwogICAgaW50MzJfdCBuQ3VyID0gbiwgcmVtYWluaW5nID0gX21heE5ld1Rva2VuczsKICAgIHN0ZDo6c3RyaW5nIHBlbmRpbmc7CiAgICB3aGlsZSAobkN1ciA8IG5DdHggJiYgcmVtYWluaW5nID4gMCAmJiAhX2NhbmNlbC5sb2FkKCkpIHsKICAgICAgICBsbGFtYV90b2tlbiB0b2sgPSBsbGFtYV9zYW1wbGVyX3NhbXBsZShzbXBsLCBfY3R4LCAtMSk7CiAgICAgICAgaWYgKGxsYW1hX3ZvY2FiX2lzX2VvZyh2b2NhYiwgdG9rKSkgYnJlYWs7CiAgICAgICAgY2hhciBwaWVjZVsyNTZdID0gezB9OwogICAgICAgIGludDMyX3QgbGVuID0gbGxhbWFfdG9rZW5fdG9fcGllY2Uodm9jYWIsIHRvaywgcGllY2UsIChpbnQzMl90KXNpemVvZihwaWVjZSkgLSAxLCAwLCBmYWxzZSk7CiAgICAgICAgaWYgKGxlbiA8IDApIHsgc3RkOjp2ZWN0b3I8Y2hhcj4gYmlnKC1sZW4gKyAxLCAwKTsgbGVuID0gbGxhbWFfdG9rZW5fdG9fcGllY2Uodm9jYWIsIHRvaywgYmlnLmRhdGEoKSwgKGludDMyX3QpYmlnLnNpemUoKSAtIDEsIDAsIGZhbHNlKTsgaWYgKGxlbiA+IDApIHBlbmRpbmcuYXBwZW5kKGJpZy5kYXRhKCksIChzaXplX3QpbGVuKTsgfQogICAgICAgIGVsc2UgaWYgKGxlbiA+IDApIHBlbmRpbmcuYXBwZW5kKHBpZWNlLCAoc2l6ZV90KWxlbik7CiAgICAgICAgTlNTdHJpbmcgKnMgPSBbTlNTdHJpbmcgc3RyaW5nV2l0aFVURjhTdHJpbmc6cGVuZGluZy5jX3N0cigpXTsKICAgICAgICBpZiAocykgeyBjYWxsYmFjayhzLCBOTywgbmlsKTsgcGVuZGluZy5jbGVhcigpOyB9CiAgICAgICAgYmF0Y2ggPSBsbGFtYV9iYXRjaF9nZXRfb25lKCZ0b2ssIDEpOwogICAgICAgIGlmIChsbGFtYV9kZWNvZGUoX2N0eCwgYmF0Y2gpICE9IDApIGJyZWFrOwogICAgICAgIG5DdXIrKzsgcmVtYWluaW5nLS07CiAgICB9CiAgICBpZiAoIXBlbmRpbmcuZW1wdHkoKSkgeyBOU1N0cmluZyAqcyA9IFtOU1N0cmluZyBzdHJpbmdXaXRoVVRGOFN0cmluZzpwZW5kaW5nLmNfc3RyKCldOyBpZiAocykgY2FsbGJhY2socywgTk8sIG5pbCk7IH0KICAgIGxsYW1hX3NhbXBsZXJfZnJlZShzbXBsKTsKICAgIGNhbGxiYWNrKG5pbCwgWUVTLCBuaWwpOwp9CkBlbmQK
+// KernelPlus — llama.cpp C API wrapper (Objective-C++)
+#import "LlamaBridge.h"
+#include <llama.h>
+#include <atomic>
+#include <string>
+#include <vector>
+
+static NSErrorDomain const KPErrorDomain = @"com.kernelplus.LlamaError";
+
+@implementation LlamaBridge {
+    llama_model *_model;
+    llama_context *_ctx;
+    dispatch_queue_t _queue;
+    std::atomic<bool> _cancel;
+    int32_t _contextLength, _nGpuLayers, _topK, _maxNewTokens;
+    float _temperature, _topP;
+}
++ (void)initializeBackend { llama_backend_init(); }
++ (void)freeBackend { llama_backend_free(); }
+- (instancetype)init {
+    if (self = [super init]) {
+        _model = nullptr; _ctx = nullptr;
+        _queue = dispatch_queue_create("com.kernelplus.llama", DISPATCH_QUEUE_SERIAL);
+        _cancel = false;
+        _contextLength = 4096; _nGpuLayers = 99;
+        _temperature = 0.7f; _topK = 40; _topP = 0.95f; _maxNewTokens = 1024;
+    }
+    return self;
+}
+- (void)dealloc { [self unloadModel]; }
+- (BOOL)isModelLoaded { return _model != nullptr; }
+- (int32_t)contextLength { return _contextLength; } - (void)setContextLength:(int32_t)v { _contextLength = v; }
+- (int32_t)nGpuLayers { return _nGpuLayers; } - (void)setNGpuLayers:(int32_t)v { _nGpuLayers = v; }
+- (float)temperature { return _temperature; } - (void)setTemperature:(float)v { _temperature = v; }
+- (int32_t)topK { return _topK; } - (void)setTopK:(int32_t)v { _topK = v; }
+- (float)topP { return _topP; } - (void)setTopP:(float)v { _topP = v; }
+- (int32_t)maxNewTokens { return _maxNewTokens; } - (void)setMaxNewTokens:(int32_t)v { _maxNewTokens = v; }
+- (nullable NSString *)modelDescription {
+    if (!_model) return nil;
+    char buf[256] = {0}; llama_model_desc(_model, buf, sizeof(buf));
+    return [NSString stringWithUTF8String:buf];
+}
+- (BOOL)loadModelFromPath:(NSString *)path error:(NSError **)error {
+    [self unloadModel];
+    llama_model_params mp = llama_model_default_params();
+    mp.n_gpu_layers = _nGpuLayers;
+    _model = llama_model_load_from_file(path.UTF8String, mp);
+    if (!_model) {
+        if (error) *error = [NSError errorWithDomain:KPErrorDomain code:100 userInfo:@{NSLocalizedDescriptionKey: [NSString stringWithFormat:@"モデルの読み込みに失敗しました: %@", path.lastPathComponent]}];
+        return NO;
+    }
+    llama_context_params cp = llama_context_default_params();
+    cp.n_ctx = (uint32_t)_contextLength; cp.n_batch = 512;
+    _ctx = llama_new_context_with_model(_model, cp);
+    if (!_ctx) {
+        llama_model_free(_model); _model = nullptr;
+        if (error) *error = [NSError errorWithDomain:KPErrorDomain code:101 userInfo:@{NSLocalizedDescriptionKey: @"コンテキストの初期化に失敗しました"}];
+        return NO;
+    }
+    return YES;
+}
+- (void)unloadModel {
+    _cancel = true;
+    if (_queue) dispatch_sync(_queue, ^{});
+    _cancel = false;
+    if (_ctx) { llama_free(_ctx); _ctx = nullptr; }
+    if (_model) { llama_model_free(_model); _model = nullptr; }
+}
+- (void)cancelGeneration { _cancel = true; }
+- (void)generateFromMessages:(NSArray<NSDictionary<NSString *, NSString *> *> *)messages tokenCallback:(LlamaTokenCallback)callback {
+    if (!_model || !_ctx) {
+        callback(nil, YES, [NSError errorWithDomain:KPErrorDomain code:104 userInfo:@{NSLocalizedDescriptionKey: @"モデルが読み込まれていません"}]);
+        return;
+    }
+    _cancel = false;
+    dispatch_async(_queue, ^{ [self runGeneration:messages callback:callback]; });
+}
+- (void)runGeneration:(NSArray<NSDictionary<NSString *, NSString *> *> *)messages callback:(LlamaTokenCallback)callback {
+    const struct llama_vocab *vocab = llama_model_get_vocab(_model);
+    std::vector<std::string> roles, contents;
+    std::vector<llama_chat_message> chat;
+    for (NSDictionary *m in messages) {
+        roles.push_back(std::string([m[@"role"] UTF8String] ?: ""));
+        contents.push_back(std::string([m[@"content"] UTF8String] ?: ""));
+    }
+    for (size_t i = 0; i < roles.size(); i++) chat.push_back({roles[i].c_str(), contents[i].c_str()});
+    std::string prompt;
+    const char *tmpl = llama_model_chat_template(_model, nullptr);
+    int32_t cap = 8192; std::vector<char> buf(cap);
+    int32_t needed = tmpl ? llama_chat_apply_template(tmpl, chat.data(), chat.size(), true, buf.data(), cap) : -1;
+    if (needed > cap) { buf.resize(needed + 1); needed = llama_chat_apply_template(tmpl, chat.data(), chat.size(), true, buf.data(), needed); }
+    if (needed > 0) prompt.assign(buf.data(), (size_t)needed);
+    else { // ChatML fallback (spec default)
+        for (size_t i = 0; i < roles.size(); i++) prompt += "<|im_start|>" + roles[i] + "\n" + contents[i] + "<|im_end|>\n";
+        prompt += "<|im_start|>assistant\n";
+    }
+    int32_t nCtx = (int32_t)llama_n_ctx(_ctx);
+    std::vector<llama_token> tokens(nCtx);
+    int32_t n = llama_tokenize(vocab, prompt.c_str(), (int32_t)prompt.size(), tokens.data(), (int32_t)tokens.size(), true, true);
+    if (n < 0) { callback(nil, YES, [NSError errorWithDomain:KPErrorDomain code:102 userInfo:@{NSLocalizedDescriptionKey: @"トークナイズに失敗しました"}]); return; }
+    tokens.resize(n);
+    llama_memory_clear(llama_get_memory(_ctx), true);
+    llama_batch batch = llama_batch_get_one(tokens.data(), n);
+    if (llama_decode(_ctx, batch) != 0) { callback(nil, YES, [NSError errorWithDomain:KPErrorDomain code:103 userInfo:@{NSLocalizedDescriptionKey: @"プロンプトのデコードに失敗しました"}]); return; }
+    llama_sampler *smpl = llama_sampler_chain_init(llama_sampler_chain_default_params());
+    llama_sampler_chain_add(smpl, llama_sampler_init_top_k(_topK));
+    llama_sampler_chain_add(smpl, llama_sampler_init_top_p(_topP, 1));
+    llama_sampler_chain_add(smpl, llama_sampler_init_temp(_temperature));
+    llama_sampler_chain_add(smpl, llama_sampler_init_dist(LLAMA_DEFAULT_SEED));
+    int32_t nCur = n, remaining = _maxNewTokens;
+    std::string pending;
+    while (nCur < nCtx && remaining > 0 && !_cancel.load()) {
+        llama_token tok = llama_sampler_sample(smpl, _ctx, -1);
+        if (llama_vocab_is_eog(vocab, tok)) break;
+        char piece[256] = {0};
+        int32_t len = llama_token_to_piece(vocab, tok, piece, (int32_t)sizeof(piece) - 1, 0, false);
+        if (len < 0) { std::vector<char> big(-len + 1, 0); len = llama_token_to_piece(vocab, tok, big.data(), (int32_t)big.size() - 1, 0, false); if (len > 0) pending.append(big.data(), (size_t)len); }
+        else if (len > 0) pending.append(piece, (size_t)len);
+        NSString *s = [NSString stringWithUTF8String:pending.c_str()];
+        if (s) { callback(s, NO, nil); pending.clear(); }
+        batch = llama_batch_get_one(&tok, 1);
+        if (llama_decode(_ctx, batch) != 0) break;
+        nCur++; remaining--;
+    }
+    if (!pending.empty()) { NSString *s = [NSString stringWithUTF8String:pending.c_str()]; if (s) callback(s, NO, nil); }
+    llama_sampler_free(smpl);
+    callback(nil, YES, nil);
+}
+@end
