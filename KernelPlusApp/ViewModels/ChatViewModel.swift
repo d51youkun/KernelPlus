@@ -6,6 +6,12 @@ final class ChatViewModel: ObservableObject {
     @Published var settings = AppSettings()
     @Published var isGenerating = false
     @Published var statusText: String?
+    /// Text of the assistant reply currently being generated. Kept OUT of
+    /// the conversations array while streaming: mutating @Published
+    /// conversations per flush re-rendered the sidebar and every message
+    /// row, which made all UI interaction feel sluggish. The text is
+    /// committed into the conversation once, when generation ends.
+    @Published var streamingText: String = ""
     private var generationTask: Task<Void, Never>?
     let llama = LlamaService.shared
     let modelManager = ModelManager.shared
@@ -70,33 +76,36 @@ final class ChatViewModel: ObservableObject {
                 var payload: [[String: String]] = [["role": "system", "content": current.systemPrompt]]
                 for m in current.messages.dropLast() where m.role != .system { payload.append(["role": m.role.rawValue, "content": m.content]) }
                 let stream = llama.generate(messages: payload)
-                // Buffer pieces and flush to the UI at ~20 Hz instead of
-                // re-rendering (and re-saving) on every single token.
-                // (A nested helper func here would be nonisolated and could
-                // not call MainActor methods, so flushing goes through the
-                // instance method appendStreamingChunk.)
+                // Buffer pieces and flush into streamingText at ~20 Hz.
+                // Only streamingText is published during generation; the
+                // conversations array is touched once at the end.
+                streamingText = ""
                 var buffer = ""
                 var lastFlush = Date.distantPast
                 for try await piece in stream {
                     if Task.isCancelled { break }
                     buffer += piece
                     if buffer.count >= 24 || Date().timeIntervalSince(lastFlush) > 0.05 {
-                        appendStreamingChunk(buffer); buffer = ""; lastFlush = Date()
+                        streamingText += buffer; buffer = ""; lastFlush = Date()
                     }
                 }
-                if !buffer.isEmpty { appendStreamingChunk(buffer) }
-                updateSelected { $0.updatedAt = Date() }
+                if !buffer.isEmpty { streamingText += buffer }
+                commitStreaming()
             } catch {
+                commitStreaming()
                 statusText = "エラー: \(error.localizedDescription)"
             }
             llama.generationFinished(); isGenerating = false
         }
     }
-    /// Appends one buffered chunk to the streaming assistant message
-    /// without persisting (persistence happens once, at the end).
-    private func appendStreamingChunk(_ chunk: String) {
-        mutateSelected { c in
-            if let last = c.messages.indices.last, c.messages[last].role == .assistant { c.messages[last].content += chunk }
+    /// Moves the streamed text into the last assistant message and
+    /// persists (updateSelected saves). Called once per generation.
+    private func commitStreaming() {
+        let text = streamingText
+        streamingText = ""
+        if text.isEmpty { updateSelected { $0.updatedAt = Date() }; return }
+        updateSelected { c in
+            if let last = c.messages.indices.last, c.messages[last].role == .assistant { c.messages[last].content += text }
         }
     }
     func cancelGeneration() {
