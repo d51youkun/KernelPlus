@@ -1,271 +1,272 @@
 import Foundation
 @MainActor
 final class ChatViewModel: ObservableObject {
-@Published var conversations: [Conversation] = []
-@Published var selectedId: UUID?
-@Published var settings = AppSettings()
-@Published var isGenerating = false
-@Published var statusText: String?
-/// Text of the assistant reply currently being generated. Kept OUT of
-/// the conversations array while streaming: mutating @Published
-/// conversations per flush re-rendered the sidebar and every message
-/// row, which made all UI interaction feel sluggish. The text is
-/// committed into the conversation once, when generation ends.
-@Published var streamingText: String = ""
-/// User message currently being edited in the edit-and-resend sheet.
-@Published var editingMessage: Message?
-/// Pinned / archived conversation ids (kept outside the Codable
-/// model so older saved data keeps decoding).
-@Published var pinnedIDs: [UUID] = []
-@Published var archivedIDs: [UUID] = []
-/// Temporary chats (ChatGPT-style): held in memory only, never
-/// written to disk, gone on relaunch.
-private var transientIDs: Set<UUID> = []
-private var generationTask: Task<Void, Never>?
-let llama = LlamaService.shared
-let modelManager = ModelManager.shared
-let memory = MemoryStore.shared
+    @Published var conversations: [Conversation] = []
+    @Published var selectedId: UUID?
+    @Published var settings = AppSettings()
+    @Published var isGenerating = false
+    @Published var statusText: String?
+    /// Text of the assistant reply currently being generated. Kept OUT of
+    /// the conversations array while streaming: mutating @Published
+    /// conversations per flush re-rendered the sidebar and every message
+    /// row, which made all UI interaction feel sluggish. The text is
+    /// committed into the conversation once, when generation ends.
+    @Published var streamingText: String = ""
+    /// User message currently being edited in the edit-and-resend sheet.
+    @Published var editingMessage: Message?
+    /// Pinned / archived conversation ids (kept outside the Codable
+    /// model so older saved data keeps decoding).
+    @Published var pinnedIDs: [UUID] = []
+    @Published var archivedIDs: [UUID] = []
+    /// Temporary chats (ChatGPT-style): held in memory only, never
+    /// written to disk, gone on relaunch.
+    private var transientIDs: Set<UUID> = []
+    private var generationTask: Task<Void, Never>?
+    let llama = LlamaService.shared
+    let modelManager = ModelManager.shared
+    let memory = MemoryStore.shared
 
-var selected: Conversation? { conversations.first { $0.id == selectedId}}
-init() { load(); if conversations.isEmpty { newConversation()}}
+    var selected: Conversation? { conversations.first { $0.id == selectedId } }
+    init() { load(); if conversations.isEmpty { newConversation() } }
 
-// MARK: conversations
-func newConversation() {
-var c = Conversation()
-c.systemPrompt = settings.defaultSystemPrompt
-c.modelId = settings.activeModelId
-conversations.insert(c, at: 0); selectedId = c.id; save()
-}
-func newTemporaryConversation() {
-var c = Conversation()
-c.title = "一時チャット"
-c.systemPrompt = settings.defaultSystemPrompt
-c.modelId = settings.activeModelId
-transientIDs.insert(c.id)
-conversations.insert(c, at: 0); selectedId = c.id; save()
-}
-func isTransient(_ c: Conversation) -> Bool { transientIDs.contains(c.id)}
-func deleteConversation(_ c: Conversation) {
-conversations.removeAll { $0.id == c.id}
-transientIDs.remove(c.id)
-pinnedIDs.removeAll { $0 == c.id}; archivedIDs.removeAll { $0 == c.id}
-if selectedId == c.id { selectedId = conversations.first?.id}
-save()
-}
-func select(_ c: Conversation) { selectedId = c.id}
-func updateSelected(_ mutate: (inout Conversation) -> Void) {
-guard let idx = conversations.firstIndex(where: { $0.id == selectedId}) else { return}
-mutate(&conversations[idx]); conversations[idx].updatedAt = Date(); save()
-}
-func mutateConversation(_ id: UUID, _ mutate: (inout Conversation) -> Void) {
-guard let idx = conversations.firstIndex(where: { $0.id == id}) else { return}
-mutate(&conversations[idx]); conversations[idx].updatedAt = Date(); save()
-}
-func renameConversation(_ c: Conversation, to title: String) {
-let t = title.trimmingCharacters(in:.whitespacesAndNewlines)
-guard!t.isEmpty else { return}
-mutateConversation(c.id) { $0.title = t}
-}
-/// Mutates the selected conversation WITHOUT persisting. Used by the
-/// streaming loop: saving JSON of all conversations per token was the
-/// main cause of generation lag. Call save() once when finished.
-func mutateSelected(_ mutate: (inout Conversation) -> Void) {
-guard let idx = conversations.firstIndex(where: { $0.id == selectedId}) else { return}
-mutate(&conversations[idx])
-}
-func persist() { save()}
+    // MARK: conversations
+    func newConversation() {
+        var c = Conversation()
+        c.systemPrompt = settings.defaultSystemPrompt
+        c.modelId = settings.activeModelId
+        conversations.insert(c, at: 0); selectedId = c.id; save()
+    }
+    func newTemporaryConversation() {
+        var c = Conversation()
+        c.title = "一時チャット"
+        c.systemPrompt = settings.defaultSystemPrompt
+        c.modelId = settings.activeModelId
+        transientIDs.insert(c.id)
+        conversations.insert(c, at: 0); selectedId = c.id; save()
+    }
+    func isTransient(_ c: Conversation) -> Bool { transientIDs.contains(c.id) }
+    func deleteConversation(_ c: Conversation) {
+        conversations.removeAll { $0.id == c.id }
+        transientIDs.remove(c.id)
+        pinnedIDs.removeAll { $0 == c.id }; archivedIDs.removeAll { $0 == c.id }
+        if selectedId == c.id { selectedId = conversations.first?.id }
+        save()
+    }
+    func select(_ c: Conversation) { selectedId = c.id }
+    func updateSelected(_ mutate: (inout Conversation) -> Void) {
+        guard let idx = conversations.firstIndex(where: { $0.id == selectedId }) else { return }
+        mutate(&conversations[idx]); conversations[idx].updatedAt = Date(); save()
+    }
+    func mutateConversation(_ id: UUID, _ mutate: (inout Conversation) -> Void) {
+        guard let idx = conversations.firstIndex(where: { $0.id == id }) else { return }
+        mutate(&conversations[idx]); conversations[idx].updatedAt = Date(); save()
+    }
+    func renameConversation(_ c: Conversation, to title: String) {
+        let t = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !t.isEmpty else { return }
+        mutateConversation(c.id) { $0.title = t }
+    }
+    /// Mutates the selected conversation WITHOUT persisting. Used by the
+    /// streaming loop: saving JSON of all conversations per token was the
+    /// main cause of generation lag. Call save() once when finished.
+    func mutateSelected(_ mutate: (inout Conversation) -> Void) {
+        guard let idx = conversations.firstIndex(where: { $0.id == selectedId }) else { return }
+        mutate(&conversations[idx])
+    }
+    func persist() { save() }
 
-// MARK: pin / archive
-func isPinned(_ c: Conversation) -> Bool { pinnedIDs.contains(c.id)}
-func isArchived(_ c: Conversation) -> Bool { archivedIDs.contains(c.id)}
-func togglePin(_ c: Conversation) {
-if pinnedIDs.contains(c.id) { pinnedIDs.removeAll { $0 == c.id}} else { pinnedIDs.append(c.id)}
-save()
-}
-func toggleArchive(_ c: Conversation) {
-if archivedIDs.contains(c.id) { archivedIDs.removeAll { $0 == c.id}} else { archivedIDs.append(c.id)}
-save()
-}
-/// Groups for the sidebar: pinned first, then by date. Archived
-/// conversations are hidden unless showArchived is on.
-func displayGroups(showArchived: Bool) -> [(String, [Conversation])] {
-let visible = conversations.filter { showArchived ||!archivedIDs.contains($0.id)}
-var result: [(String, [Conversation])] = []
-let pinned = visible.filter { pinnedIDs.contains($0.id)}.sorted { $0.updatedAt > $1.updatedAt}
-if!pinned.isEmpty { result.append(("ピン留め", pinned))}
-let rest = visible.filter {!pinnedIDs.contains($0.id)}.sorted { $0.updatedAt > $1.updatedAt}
-let cal = Calendar.current
-for c in rest {
-let label = cal.isDateInToday(c.updatedAt)? "今日": cal.isDateInYesterday(c.updatedAt)? "昨日": "それ以前"
-if let i = result.firstIndex(where: { $0.0 == label}) { result[i].1.append(c)} else { result.append((label, [c]))}
-}
-return result
-}
-var groupedByDate: [(String, [Conversation])] { displayGroups(showArchived: false)}
-func activeModel(for conversation: Conversation) -> ModelEntry? {
-if let id = conversation.modelId, let m = modelManager.models.first(where: { $0.id == id}) { return m}
-if let id = settings.activeModelId, let m = modelManager.models.first(where: { $0.id == id}) { return m}
-return modelManager.models.first
-}
+    // MARK: pin / archive
+    func isPinned(_ c: Conversation) -> Bool { pinnedIDs.contains(c.id) }
+    func isArchived(_ c: Conversation) -> Bool { archivedIDs.contains(c.id) }
+    func togglePin(_ c: Conversation) {
+        if pinnedIDs.contains(c.id) { pinnedIDs.removeAll { $0 == c.id } } else { pinnedIDs.append(c.id) }
+        save()
+    }
+    func toggleArchive(_ c: Conversation) {
+        if archivedIDs.contains(c.id) { archivedIDs.removeAll { $0 == c.id } } else { archivedIDs.append(c.id) }
+        save()
+    }
+    /// Groups for the sidebar: pinned first, then by date. Archived
+    /// conversations are hidden unless showArchived is on.
+    func displayGroups(showArchived: Bool) -> [(String, [Conversation])] {
+        let visible = conversations.filter { showArchived || !archivedIDs.contains($0.id) }
+        var result: [(String, [Conversation])] = []
+        let pinned = visible.filter { pinnedIDs.contains($0.id) }.sorted { $0.updatedAt > $1.updatedAt }
+        if !pinned.isEmpty { result.append(("ピン留め", pinned)) }
+        let rest = visible.filter { !pinnedIDs.contains($0.id) }.sorted { $0.updatedAt > $1.updatedAt }
+        let cal = Calendar.current
+        for c in rest {
+            let label = cal.isDateInToday(c.updatedAt) ? "今日" : cal.isDateInYesterday(c.updatedAt) ? "昨日" : "それ以前"
+            if let i = result.firstIndex(where: { $0.0 == label }) { result[i].1.append(c) } else { result.append((label, [c])) }
+        }
+        return result
+    }
+    var groupedByDate: [(String, [Conversation])] { displayGroups(showArchived: false) }
+    func activeModel(for conversation: Conversation) -> ModelEntry? {
+        if let id = conversation.modelId, let m = modelManager.models.first(where: { $0.id == id }) { return m }
+        if let id = settings.activeModelId, let m = modelManager.models.first(where: { $0.id == id }) { return m }
+        return modelManager.models.first
+    }
 
-// MARK: generation
-func send(_ text: String) {
-let trimmed = text.trimmingCharacters(in:.whitespacesAndNewlines)
-guard!trimmed.isEmpty,!isGenerating, selected!= nil else { return}
-// "覚えて：…" saves straight into long-term memory, no model needed.
-for prefix in ["覚えて：", "覚えて:", "覚えて "] where trimmed.hasPrefix(prefix) {
-let fact = String(trimmed.dropFirst(prefix.count)).trimmingCharacters(in:.whitespacesAndNewlines)
-if!fact.isEmpty {
-memory.add(fact)
-updateSelected {
-$0.messages.append(Message(role:.user, content: trimmed))
-$0.messages.append(Message(role:.assistant, content: "メモリに保存しました：\(fact)"))
-}
-return
-}
-}
-guard activeModel(for: selected!)!= nil else { statusText = "先にモデルをダウンロードしてください（左下のモデル管理から）"; return}
-updateSelected { $0.messages.append(Message(role:.user, content: trimmed))}
-if selected?.title == "新しい会話" { let t = String(trimmed.prefix(30)); updateSelected { $0.title = t}}
-updateSelected { $0.messages.append(Message(role:.assistant, content: ""))}
-startGeneration()
-}
-/// Regenerates the last assistant reply (ChatGPT-style).
-func regenerate() {
-guard!isGenerating, let conv = selected else { return}
-guard conv.messages.contains(where: { $0.role ==.user}) else { return}
-updateSelected { c in
-while c.messages.last?.role ==.assistant { c.messages.removeLast()}
-c.messages.append(Message(role:.assistant, content: ""))
-}
-startGeneration()
-}
-/// Truncates the conversation at the given user message, replaces its
-/// text, and generates a fresh reply (edit & resend).
-func editAndResend(messageId: UUID, newText: String) {
-let trimmed = newText.trimmingCharacters(in:.whitespacesAndNewlines)
-guard!trimmed.isEmpty,!isGenerating, let conv = selected else { return}
-guard let idx = conv.messages.firstIndex(where: { $0.id == messageId && $0.role ==.user}) else { return}
-updateSelected { c in
-c.messages = Array(c.messages[..<idx])
-c.messages.append(Message(role:.user, content: trimmed))
-c.messages.append(Message(role:.assistant, content: ""))
-}
-startGeneration()
-}
-private func startGeneration() {
-guard let conv = selected, let model = activeModel(for: conv) else { statusText = "先にモデルをダウンロードしてください（左下のモデル管理から）"; return}
-isGenerating = true; statusText = "モデル読み込み中…"
-generationTask = Task {
-do {
-try await llama.loadModel(model, params: settings.params)
-statusText = nil
-guard let current = selected else { return}
-var systemContent = current.systemPrompt
-if settings.useMemory { systemContent += memory.promptBlock}
-if settings.webSearch, let q = current.messages.last(where: { $0.role ==.user})?.content,
-let results = await WebSearchService.search(q) {
-systemContent += "\n\n\n" + results
-}
-var payload: [[String: String]] = [["role": "system", "content": systemContent]]
-for m in current.messages.dropLast() where m.role!=.system { payload.append(["role": m.role.rawValue, "content": m.content])}
-let stream = llama.generate(messages: payload)
-// Buffer pieces and flush into streamingText at ~20 Hz.
-streamingText = ""
-var buffer = ""
-var lastFlush = Date.distantPast
-for try await piece in stream {
-if Task.isCancelled { break}
-buffer += piece
-if buffer.count >= 24 || Date().timeIntervalSince(lastFlush) > 0.05 {
-streamingText += buffer; buffer = ""; lastFlush = Date()
-}
-}
-if!buffer.isEmpty { streamingText += buffer}
-commitStreaming()
-} catch {
-commitStreaming()
-statusText = "エラー: \(error.localizedDescription)"
-}
-llama.generationFinished(); isGenerating = false
-}
-}
-/// Moves the streamed text into the last assistant message and
-/// persists (updateSelected saves). Called once per generation.
-private func commitStreaming() {
-let text = streamingText
-streamingText = ""
-if text.isEmpty { updateSelected { $0.updatedAt = Date()}; return}
-updateSelected { c in
-if let last = c.messages.indices.last, c.messages[last].role ==.assistant { c.messages[last].content += text}
-}
-}
-func cancelGeneration() {
-generationTask?.cancel(); llama.cancel(); isGenerating = false; llama.generationFinished()
-}
+    // MARK: generation
+    func send(_ text: String) {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty, !isGenerating, selected != nil else { return }
+        // A message starting with the remember-prefix saves straight
+        // into long-term memory, no model needed.
+        for prefix in ["覚えて：", "覚えて:", "覚えて "] where trimmed.hasPrefix(prefix) {
+            let fact = String(trimmed.dropFirst(prefix.count)).trimmingCharacters(in: .whitespacesAndNewlines)
+            if !fact.isEmpty {
+                memory.add(fact)
+                updateSelected {
+                    $0.messages.append(Message(role: .user, content: trimmed))
+                    $0.messages.append(Message(role: .assistant, content: "メモリに保存しました：" + fact))
+                }
+                return
+            }
+        }
+        guard let conv = selected, activeModel(for: conv) != nil else { statusText = "先にモデルをダウンロードしてください（左下のモデル管理から）"; return }
+        updateSelected { $0.messages.append(Message(role: .user, content: trimmed)) }
+        if selected?.title == "新しい会話" { let t = String(trimmed.prefix(30)); updateSelected { $0.title = t } }
+        updateSelected { $0.messages.append(Message(role: .assistant, content: "")) }
+        startGeneration()
+    }
+    /// Regenerates the last assistant reply (ChatGPT-style).
+    func regenerate() {
+        guard !isGenerating, let conv = selected else { return }
+        guard conv.messages.contains(where: { $0.role == .user }) else { return }
+        updateSelected { c in
+            while c.messages.last?.role == .assistant { c.messages.removeLast() }
+            c.messages.append(Message(role: .assistant, content: ""))
+        }
+        startGeneration()
+    }
+    /// Truncates the conversation at the given user message, replaces its
+    /// text, and generates a fresh reply (edit & resend).
+    func editAndResend(messageId: UUID, newText: String) {
+        let trimmed = newText.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty, !isGenerating, let conv = selected else { return }
+        guard let idx = conv.messages.firstIndex(where: { $0.id == messageId && $0.role == .user }) else { return }
+        updateSelected { c in
+            c.messages = Array(c.messages[..<idx])
+            c.messages.append(Message(role: .user, content: trimmed))
+            c.messages.append(Message(role: .assistant, content: ""))
+        }
+        startGeneration()
+    }
+    private func startGeneration() {
+        guard let conv = selected, let model = activeModel(for: conv) else { statusText = "先にモデルをダウンロードしてください（左下のモデル管理から）"; return }
+        isGenerating = true; statusText = "モデル読み込み中…"
+        generationTask = Task {
+            do {
+                try await llama.loadModel(model, params: settings.params)
+                statusText = nil
+                guard let current = selected else { return }
+                var systemContent = current.systemPrompt
+                if settings.useMemory { systemContent += memory.promptBlock }
+                if settings.webSearch, let q = current.messages.last(where: { $0.role == .user })?.content,
+                   let results = await WebSearchService.search(q) {
+                    systemContent += "\n\n[Web search results - reference]\n" + results
+                }
+                var payload: [[String: String]] = [["role": "system", "content": systemContent]]
+                for m in current.messages.dropLast() where m.role != .system { payload.append(["role": m.role.rawValue, "content": m.content]) }
+                let stream = llama.generate(messages: payload)
+                // Buffer pieces and flush into streamingText at ~20 Hz.
+                streamingText = ""
+                var buffer = ""
+                var lastFlush = Date.distantPast
+                for try await piece in stream {
+                    if Task.isCancelled { break }
+                    buffer += piece
+                    if buffer.count >= 24 || Date().timeIntervalSince(lastFlush) > 0.05 {
+                        streamingText += buffer; buffer = ""; lastFlush = Date()
+                    }
+                }
+                if !buffer.isEmpty { streamingText += buffer }
+                commitStreaming()
+            } catch {
+                commitStreaming()
+                statusText = "エラー: " + error.localizedDescription
+            }
+            llama.generationFinished(); isGenerating = false
+        }
+    }
+    /// Moves the streamed text into the last assistant message and
+    /// persists (updateSelected saves). Called once per generation.
+    private func commitStreaming() {
+        let text = streamingText
+        streamingText = ""
+        if text.isEmpty { updateSelected { $0.updatedAt = Date() }; return }
+        updateSelected { c in
+            if let last = c.messages.indices.last, c.messages[last].role == .assistant { c.messages[last].content += text }
+        }
+    }
+    func cancelGeneration() {
+        generationTask?.cancel(); llama.cancel(); isGenerating = false; llama.generationFinished()
+    }
 
-// MARK: memory extraction
-/// Asks the model to pull durable facts about the user out of the
-/// current conversation and stores them in long-term memory.
-func extractMemories() {
-guard!isGenerating, let conv = selected, let model = activeModel(for: conv) else { return}
-let history = conv.messages.filter { $0.role!=.system}.suffix(20)
-.map { ($0.role ==.user? "ユーザー": "AI") + ": " + $0.content}.joined(separator: "\n")
-guard history.count > 20 else { statusText = "会話が短いため、抽出できるメモリがありません"; return}
-isGenerating = true; statusText = "メモリを抽出中…"
-generationTask = Task {
-do {
-try await llama.loadModel(model, params: settings.params)
-let payload: [[String: String]] = [
-["role": "system", "content": "あなたは記憶抽出器です。会話から、ユーザーについての長期的に役立つ事実（名前、好み、環境、継続中のプロジェクトなど）だけを抽出し、1行に1つ「- 」で始めて列挙してください。事実がなければ「なし」とだけ答えてください。"],
-["role": "user", "content": history]
-]
-var out = ""
-for try await piece in llama.generate(messages: payload) { out += piece; if Task.isCancelled { break}}
-var added = 0
-for line in out.components(separatedBy:.newlines) {
-var t = line.trimmingCharacters(in:.whitespaces)
-if t.hasPrefix("- ") { t = String(t.dropFirst(2))}
-if t.hasPrefix("・") { t = String(t.dropFirst())}
-t = t.trimmingCharacters(in:.whitespaces)
-if t.count >= 2 && t.count <= 100 && t!= "なし" {
-let before = memory.items.count
-memory.add(t)
-if memory.items.count > before { added += 1}
-}
-}
-statusText = added > 0? "メモリに \(added) 件追加しました": "新しいメモリはありませんでした"
-} catch {
-statusText = "抽出エラー: \(error.localizedDescription)"
-}
-llama.generationFinished(); isGenerating = false
-}
-}
+    // MARK: memory extraction
+    /// Asks the model to pull durable facts about the user out of the
+    /// current conversation and stores them in long-term memory.
+    func extractMemories() {
+        guard !isGenerating, let conv = selected, let model = activeModel(for: conv) else { return }
+        let history = conv.messages.filter { $0.role != .system }.suffix(20)
+            .map { ($0.role == .user ? "ユーザー" : "AI") + ": " + $0.content }.joined(separator: "\n")
+        guard history.count > 20 else { statusText = "会話が短いため、抽出できるメモリがありません"; return }
+        isGenerating = true; statusText = "メモリを抽出中…"
+        generationTask = Task {
+            do {
+                try await llama.loadModel(model, params: settings.params)
+                let payload: [[String: String]] = [
+                    ["role": "system", "content": "あなたは記憶抽出器です。会話から、ユーザーについての長期的に役立つ事実（名前、好み、環境、継続中のプロジェクトなど）だけを抽出し、1行に1つ「- 」で始めて列挙してください。事実がなければ「なし」とだけ答えてください。"],
+                    ["role": "user", "content": history]
+                ]
+                var out = ""
+                for try await piece in llama.generate(messages: payload) { out += piece; if Task.isCancelled { break } }
+                var added = 0
+                for line in out.components(separatedBy: .newlines) {
+                    var t = line.trimmingCharacters(in: .whitespaces)
+                    if t.hasPrefix("- ") { t = String(t.dropFirst(2)) }
+                    if t.hasPrefix("・") { t = String(t.dropFirst()) }
+                    t = t.trimmingCharacters(in: .whitespaces)
+                    if t.count >= 2 && t.count <= 100 && t != "なし" {
+                        let before = memory.items.count
+                        memory.add(t)
+                        if memory.items.count > before { added += 1 }
+                    }
+                }
+                statusText = added > 0 ? "メモリに \(added) 件追加しました" : "新しいメモリはありませんでした"
+            } catch {
+                statusText = "抽出エラー: " + error.localizedDescription
+            }
+            llama.generationFinished(); isGenerating = false
+        }
+    }
 
-// MARK: export
-func exportMarkdown(_ conversation: Conversation) -> URL? {
-var md = "# \(conversation.title)\n\n"
-for m in conversation.messages where m.role!=.system {
-md += "## \(m.role ==.user? "あなた": "KernelPlus")\n\n\(m.content)\n\n"
-}
-let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(conversation.title).md")
-do { try md.write(to: url, atomically: true, encoding:.utf8); return url} catch { return nil}
-}
+    // MARK: export
+    func exportMarkdown(_ conversation: Conversation) -> URL? {
+        var md = "# \(conversation.title)\n\n"
+        for m in conversation.messages where m.role != .system {
+            md += "## \(m.role == .user ? "あなた" : "KernelPlus")\n\n\(m.content)\n\n"
+        }
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(conversation.title).md")
+        do { try md.write(to: url, atomically: true, encoding: .utf8); return url } catch { return nil }
+    }
 
-// MARK: persistence (UserDefaults + JSON)
-private func save() {
-// Temporary chats are never written to disk.
-let toStore = conversations.filter {!transientIDs.contains($0.id)}
-if let data = try? JSONEncoder().encode(toStore) { UserDefaults.standard.set(data, forKey: "kp.conversations")}
-if let data = try? JSONEncoder().encode(settings) { UserDefaults.standard.set(data, forKey: "kp.settings")}
-UserDefaults.standard.set(pinnedIDs.map(\.uuidString), forKey: "kp.pinned")
-UserDefaults.standard.set(archivedIDs.map(\.uuidString), forKey: "kp.archived")
-}
-func saveSettings() { save()}
-private func load() {
-if let data = UserDefaults.standard.data(forKey: "kp.conversations"), let saved = try? JSONDecoder().decode([Conversation].self, from: data) { conversations = saved; selectedId = saved.first?.id}
-if let data = UserDefaults.standard.data(forKey: "kp.settings"), let saved = try? JSONDecoder().decode(AppSettings.self, from: data) { settings = saved}
-pinnedIDs = (UserDefaults.standard.stringArray(forKey: "kp.pinned")?? []).compactMap(UUID.init(uuidString:))
-archivedIDs = (UserDefaults.standard.stringArray(forKey: "kp.archived")?? []).compactMap(UUID.init(uuidString:))
-}
+    // MARK: persistence (UserDefaults + JSON)
+    private func save() {
+        // Temporary chats are never written to disk.
+        let toStore = conversations.filter { !transientIDs.contains($0.id) }
+        if let data = try? JSONEncoder().encode(toStore) { UserDefaults.standard.set(data, forKey: "kp.conversations") }
+        if let data = try? JSONEncoder().encode(settings) { UserDefaults.standard.set(data, forKey: "kp.settings") }
+        UserDefaults.standard.set(pinnedIDs.map(\.uuidString), forKey: "kp.pinned")
+        UserDefaults.standard.set(archivedIDs.map(\.uuidString), forKey: "kp.archived")
+    }
+    func saveSettings() { save() }
+    private func load() {
+        if let data = UserDefaults.standard.data(forKey: "kp.conversations"), let saved = try? JSONDecoder().decode([Conversation].self, from: data) { conversations = saved; selectedId = saved.first?.id }
+        if let data = UserDefaults.standard.data(forKey: "kp.settings"), let saved = try? JSONDecoder().decode(AppSettings.self, from: data) { settings = saved }
+        pinnedIDs = (UserDefaults.standard.stringArray(forKey: "kp.pinned") ?? []).compactMap { UUID(uuidString: $0) }
+        archivedIDs = (UserDefaults.standard.stringArray(forKey: "kp.archived") ?? []).compactMap { UUID(uuidString: $0) }
+    }
 }
