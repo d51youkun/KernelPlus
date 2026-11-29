@@ -1,8 +1,10 @@
 import SwiftUI
+import UniformTypeIdentifiers
 struct ModelManagerView: View {
     @EnvironmentObject var vm: ChatViewModel
     @ObservedObject private var manager = ModelManager.shared
     @State private var urlText = ""
+    @State private var showImporter = false
     @Environment(\.dismiss) private var dismiss
     var body: some View {
         NavigationStack {
@@ -19,6 +21,12 @@ struct ModelManagerView: View {
                 Section("URLからダウンロード") {
                     TextField("https://…/model.gguf", text: $urlText).autocorrectionDisabled().textInputAutocapitalization(.never)
                     Button("ダウンロード") { manager.download(from: urlText); urlText = "" }.disabled(urlText.isEmpty || manager.downloadingName != nil)
+                }
+                Section("ファイルから追加") {
+                    Button { showImporter = true } label: {
+                        Label("GGUFファイルをインポート", systemImage: "square.and.arrow.down")
+                    }
+                    Text("「ファイル」アプリや共有ストレージにある .gguf を取り込めます").font(.caption).foregroundStyle(.secondary)
                 }
                 Section("おすすめ（Hugging Face）") {
                     ForEach(PresetModel.all) { preset in
@@ -43,6 +51,15 @@ struct ModelManagerView: View {
             }
             .navigationTitle("モデル管理")
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("完了") { dismiss() } } }
+            .fileImporter(isPresented: $showImporter,
+                          allowedContentTypes: [UTType(filenameExtension: "gguf") ?? .data],
+                          allowsMultipleSelection: false) { result in
+                if case .success(let urls) = result, let url = urls.first {
+                    manager.importModel(from: url)
+                } else if case .failure(let error) = result {
+                    manager.downloadError = error.localizedDescription
+                }
+            }
         }
     }
 }
