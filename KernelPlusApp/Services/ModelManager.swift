@@ -12,7 +12,7 @@ final class ModelManager: NSObject, ObservableObject {
     private var pendingSource = ""
     private var completion: ((Result<ModelEntry, Error>) -> Void)?
 
-    static var modelsDirectory: URL {
+    nonisolated static var modelsDirectory: URL {
         let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("Models", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir
