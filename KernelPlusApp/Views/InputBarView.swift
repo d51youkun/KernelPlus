@@ -1,13 +1,17 @@
 import SwiftUI
 /// ChatGPT-style floating composer: one rounded capsule containing the
 /// text field, a mic button, and a black circular send/stop button.
+///
+/// The text state lives HERE, not in ChatView: when the text was a
+/// @State of ChatView, every keystroke re-evaluated the whole chat
+/// screen (message list included), which made typing feel drastically
+/// slow. Now a keystroke re-renders only this small capsule.
 struct InputBarView: View {
-    @Binding var text: String
     let isGenerating: Bool
-    let isRecording: Bool
-    var onSend: () -> Void
+    var onSend: (String) -> Void
     var onStop: () -> Void
-    var onMic: () -> Void
+    @State private var text = ""
+    @StateObject private var speech = SpeechRecognitionService()
 
     private var canSend: Bool { !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
 
@@ -17,10 +21,10 @@ struct InputBarView: View {
                 .lineLimit(1...8)
                 .padding(.leading, 10)
                 .padding(.vertical, 8)
-            Button(action: onMic) {
-                Image(systemName: isRecording ? "mic.fill" : "mic")
+            Button { speech.toggle { recognized in text = recognized } } label: {
+                Image(systemName: speech.isRecording ? "mic.fill" : "mic")
                     .font(.system(size: 17))
-                    .foregroundStyle(isRecording ? .red : .secondary)
+                    .foregroundStyle(speech.isRecording ? .red : .secondary)
                     .frame(width: 34, height: 34)
             }
             .accessibilityLabel("音声入力")
@@ -35,7 +39,11 @@ struct InputBarView: View {
                 }
                 .accessibilityLabel("生成を停止")
             } else {
-                Button(action: onSend) {
+                Button {
+                    let current = text
+                    text = ""
+                    onSend(current)
+                } label: {
                     ZStack {
                         Circle().fill(canSend ? Color.primary : Color.primary.opacity(0.25)).frame(width: 34, height: 34)
                         Image(systemName: "arrow.up")
