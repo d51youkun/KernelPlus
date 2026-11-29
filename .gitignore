@@ -1,1 +1,6 @@
-RnJhbWV3b3Jrcy8KKi5pcGEKYnVpbGQvCkRlcml2ZWREYXRhLwp4Y3VzZXJkYXRhLwouRFNfU3RvcmUK
+Frameworks/
+*.ipa
+build/
+DerivedData/
+xcuserdata/
+.DS_Store
