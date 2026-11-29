@@ -1,1 +1,23 @@
-aW1wb3J0IFN3aWZ0VUkKc3RydWN0IElucHV0QmFyVmlldzogVmlldyB7CiAgICBAQmluZGluZyB2YXIgdGV4dDogU3RyaW5nCiAgICBsZXQgaXNHZW5lcmF0aW5nOiBCb29sCiAgICBsZXQgaXNSZWNvcmRpbmc6IEJvb2wKICAgIHZhciBvblNlbmQ6ICgpIC0+IFZvaWQKICAgIHZhciBvblN0b3A6ICgpIC0+IFZvaWQKICAgIHZhciBvbk1pYzogKCkgLT4gVm9pZAogICAgdmFyIGJvZHk6IHNvbWUgVmlldyB7CiAgICAgICAgSFN0YWNrKGFsaWdubWVudDogLmJvdHRvbSwgc3BhY2luZzogOCkgewogICAgICAgICAgICBCdXR0b24oYWN0aW9uOiBvbk1pYykgeyBJbWFnZShzeXN0ZW1OYW1lOiBpc1JlY29yZGluZyA/ICJtaWMuZmlsbCIgOiAibWljIikuZm9yZWdyb3VuZFN0eWxlKGlzUmVjb3JkaW5nID8gLnJlZCA6IC5wcmltYXJ5KSB9CiAgICAgICAgICAgIFRleHRGaWVsZCgi44Oh44OD44K744O844K444KS5YWl5YqbIiwgdGV4dDogJHRleHQsIGF4aXM6IC52ZXJ0aWNhbCkubGluZUxpbWl0KDEuLi42KS50ZXh0RmllbGRTdHlsZSgucm91bmRlZEJvcmRlcikKICAgICAgICAgICAgaWYgaXNHZW5lcmF0aW5nIHsKICAgICAgICAgICAgICAgIEJ1dHRvbihhY3Rpb246IG9uU3RvcCkgeyBJbWFnZShzeXN0ZW1OYW1lOiAic3RvcC5jaXJjbGUuZmlsbCIpLmZvbnQoLnRpdGxlMikuZm9yZWdyb3VuZFN0eWxlKC5yZWQpIH0KICAgICAgICAgICAgICAgICAgICAuYWNjZXNzaWJpbGl0eUxhYmVsKCLnlJ/miJDjgpLlgZzmraIiKQogICAgICAgICAgICB9IGVsc2UgewogICAgICAgICAgICAgICAgQnV0dG9uKGFjdGlvbjogb25TZW5kKSB7IEltYWdlKHN5c3RlbU5hbWU6ICJhcnJvdy51cC5jaXJjbGUuZmlsbCIpLmZvbnQoLnRpdGxlMikgfQogICAgICAgICAgICAgICAgICAgIC5kaXNhYmxlZCh0ZXh0LnRyaW1taW5nQ2hhcmFjdGVycyhpbjogLndoaXRlc3BhY2VzQW5kTmV3bGluZXMpLmlzRW1wdHkpCiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICAgICAgLnBhZGRpbmcoOCkKICAgIH0KfQo=
+import SwiftUI
+struct InputBarView: View {
+    @Binding var text: String
+    let isGenerating: Bool
+    let isRecording: Bool
+    var onSend: () -> Void
+    var onStop: () -> Void
+    var onMic: () -> Void
+    var body: some View {
+        HStack(alignment: .bottom, spacing: 8) {
+            Button(action: onMic) { Image(systemName: isRecording ? "mic.fill" : "mic").foregroundStyle(isRecording ? .red : .primary) }
+            TextField("メッセージを入力", text: $text, axis: .vertical).lineLimit(1...6).textFieldStyle(.roundedBorder)
+            if isGenerating {
+                Button(action: onStop) { Image(systemName: "stop.circle.fill").font(.title2).foregroundStyle(.red) }
+                    .accessibilityLabel("生成を停止")
+            } else {
+                Button(action: onSend) { Image(systemName: "arrow.up.circle.fill").font(.title2) }
+                    .disabled(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            }
+        }
+        .padding(8)
+    }
+}
