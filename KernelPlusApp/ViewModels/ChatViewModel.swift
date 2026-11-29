@@ -30,6 +30,14 @@ final class ChatViewModel: ObservableObject {
         guard let idx = conversations.firstIndex(where: { $0.id == selectedId }) else { return }
         mutate(&conversations[idx]); conversations[idx].updatedAt = Date(); save()
     }
+    /// Mutates the selected conversation WITHOUT persisting. Used by the
+    /// streaming loop: saving JSON of all conversations per token was the
+    /// main cause of generation lag. Call save() once when finished.
+    func mutateSelected(_ mutate: (inout Conversation) -> Void) {
+        guard let idx = conversations.firstIndex(where: { $0.id == selectedId }) else { return }
+        mutate(&conversations[idx])
+    }
+    func persist() { save() }
     var groupedByDate: [(String, [Conversation])] {
         let cal = Calendar.current
         var groups: [(String, [Conversation])] = []
@@ -62,12 +70,25 @@ final class ChatViewModel: ObservableObject {
                 var payload: [[String: String]] = [["role": "system", "content": current.systemPrompt]]
                 for m in current.messages.dropLast() where m.role != .system { payload.append(["role": m.role.rawValue, "content": m.content]) }
                 let stream = llama.generate(messages: payload)
+                // Buffer pieces and flush to the UI at ~20 Hz instead of
+                // re-rendering (and re-saving) on every single token.
+                var buffer = ""
+                var lastFlush = Date.distantPast
+                func flush() {
+                    guard !buffer.isEmpty else { return }
+                    let chunk = buffer; buffer = ""
+                    mutateSelected { c in
+                        if let last = c.messages.indices.last, c.messages[last].role == .assistant { c.messages[last].content += chunk }
+                    }
+                    lastFlush = Date()
+                }
                 for try await piece in stream {
                     if Task.isCancelled { break }
-                    updateSelected { c in
-                        if let last = c.messages.indices.last, c.messages[last].role == .assistant { c.messages[last].content += piece }
-                    }
+                    buffer += piece
+                    if buffer.count >= 24 || Date().timeIntervalSince(lastFlush) > 0.05 { flush() }
                 }
+                flush()
+                updateSelected { $0.updatedAt = Date() }
             } catch {
                 statusText = "エラー: \(error.localizedDescription)"
             }
