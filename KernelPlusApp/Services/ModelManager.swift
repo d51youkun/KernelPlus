@@ -8,9 +8,12 @@ final class ModelManager: NSObject, ObservableObject {
     @Published var downloadProgress: Double = 0
     @Published var downloadError: String?
     private var session: URLSession?
-    private var pendingName = ""
-    private var pendingSource = ""
-    private var completion: ((Result<ModelEntry, Error>) -> Void)?
+    /// Pending-download info shared with the URLSession delegate. The
+    /// delegate runs off the main actor and must read these synchronously,
+    /// so they live in a lock-free box written before the task starts
+    /// (single download at a time, so no concurrent writes).
+    private final class PendingBox: @unchecked Sendable { var name = ""; var source = "" }
+    private let pending = PendingBox()
 
     nonisolated static var modelsDirectory: URL {
         let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("Models", isDirectory: true)
@@ -41,14 +44,33 @@ final class ModelManager: NSObject, ObservableObject {
             downloadError = "GGUFファイルのURLを入力してください"; return
         }
         downloadError = nil; downloadProgress = 0
-        pendingName = url.deletingPathExtension().lastPathComponent
-        pendingSource = urlString
-        downloadingName = pendingName
+        pending.name = url.deletingPathExtension().lastPathComponent
+        pending.source = urlString
+        downloadingName = pending.name
         let config = URLSessionConfiguration.default
         session = URLSession(configuration: config, delegate: self, delegateQueue: .main)
         session?.downloadTask(with: url).resume()
     }
     func cancelDownload() { session?.invalidateAndCancel(); session = nil; downloadingName = nil }
+    /// Imports a GGUF file picked by the user (Files app / shared storage)
+    /// by copying it into the Models directory.
+    func importModel(from url: URL) {
+        downloadError = nil
+        let scoped = url.startAccessingSecurityScopedResource()
+        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        let fileName = url.lastPathComponent
+        guard fileName.lowercased().hasSuffix(".gguf") else { downloadError = "GGUFファイルを選んでください"; return }
+        let dest = Self.modelsDirectory.appendingPathComponent(fileName)
+        do {
+            if FileManager.default.fileExists(atPath: dest.path) { try FileManager.default.removeItem(at: dest) }
+            try FileManager.default.copyItem(at: url, to: dest)
+            let size = (try? dest.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0
+            if !models.contains(where: { $0.fileName == fileName }) {
+                models.append(ModelEntry(name: url.deletingPathExtension().lastPathComponent, fileName: fileName, sizeBytes: Int64(size), sourceURL: "import"))
+            }
+            saveIndex(); scan()
+        } catch { downloadError = error.localizedDescription }
+    }
     private func saveIndex() {
         if let data = try? JSONEncoder().encode(models) { UserDefaults.standard.set(data, forKey: "kp.modelIndex") }
     }
@@ -63,16 +85,26 @@ extension ModelManager: URLSessionDownloadDelegate {
         Task { @MainActor in self.downloadProgress = p }
     }
     nonisolated func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
+        // CRITICAL: the temp file at `location` is deleted as soon as this
+        // delegate method returns, so the move MUST happen synchronously
+        // here. Deferring it into a Task (the old code) raced the deletion
+        // and downloads failed at 99-100% with "couldn't be moved".
+        let source = pending.source
+        let name = pending.name
+        let fileName = URL(string: source)?.lastPathComponent ?? "model.gguf"
+        let dest = Self.modelsDirectory.appendingPathComponent(fileName)
+        var newEntry: ModelEntry?
+        var moveError: Error?
+        do {
+            if FileManager.default.fileExists(atPath: dest.path) { try FileManager.default.removeItem(at: dest) }
+            try FileManager.default.moveItem(at: location, to: dest)
+            let size = (try? dest.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0
+            newEntry = ModelEntry(name: name, fileName: fileName, sizeBytes: Int64(size), sourceURL: source)
+        } catch { moveError = error }
+        let entry = newEntry, failure = moveError
         Task { @MainActor in
-            let fileName = (self.pendingSource as NSString).lastPathComponent.isEmpty ? "model.gguf" : URL(string: self.pendingSource)?.lastPathComponent ?? "model.gguf"
-            let dest = Self.modelsDirectory.appendingPathComponent(fileName)
-            do {
-                if FileManager.default.fileExists(atPath: dest.path) { try FileManager.default.removeItem(at: dest) }
-                try FileManager.default.moveItem(at: location, to: dest)
-                let size = (try? dest.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0
-                let entry = ModelEntry(name: self.pendingName, fileName: fileName, sizeBytes: Int64(size), sourceURL: self.pendingSource)
-                self.models.append(entry); self.saveIndex()
-            } catch { self.downloadError = error.localizedDescription }
+            if let entry { self.models.append(entry); self.saveIndex() }
+            if let failure { self.downloadError = failure.localizedDescription }
             self.downloadingName = nil; self.session = nil
         }
     }
