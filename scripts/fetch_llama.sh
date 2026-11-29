@@ -1,1 +1,17 @@
-IyEvdXNyL2Jpbi9lbnYgYmFzaAojIERvd25sb2FkcyB0aGUgcGlubmVkIGxsYW1hLmNwcCBwcmVidWlsdCB4Y2ZyYW1ld29yayAoZ2dtbC1vcmcgb2ZmaWNpYWwgcmVsZWFzZSkuCnNldCAtZXVvIHBpcGVmYWlsClJPT1Q9IiQoY2QgIiQoZGlybmFtZSAiJDAiKS8uLiIgJiYgcHdkKSIKVkVSU0lPTj0iYjEwNTQ5IgpVUkw9Imh0dHBzOi8vZ2l0aHViLmNvbS9nZ21sLW9yZy9sbGFtYS5jcHAvcmVsZWFzZXMvZG93bmxvYWQvJHtWRVJTSU9OfS9sbGFtYS0ke1ZFUlNJT059LXhjZnJhbWV3b3JrLnppcCIKU0hBMjU2PSI2MzY3MDlkNGE3YjQ5YWM3ZjJlZDZkYzhhNGRlM2YyNzhjMjU3Y2FjNzI0OGZlNDBkNmE1MTNmNjcxZTRiZmY0IgpERVNUPSIkUk9PVC9GcmFtZXdvcmtzL2xsYW1hLnhjZnJhbWV3b3JrIgppZiBbIC1kICIkREVTVCIgXTsgdGhlbiBlY2hvICJsbGFtYS54Y2ZyYW1ld29yayBhbHJlYWR5IHByZXNlbnQiOyBleGl0IDA7IGZpClRNUD0iJChta3RlbXAgLWQpIjsgdHJhcCAncm0gLXJmICIkVE1QIicgRVhJVAplY2hvICJEb3dubG9hZGluZyAkVVJMIgpjdXJsIC1mTCAtbyAiJFRNUC9sbGFtYS56aXAiICIkVVJMIgplY2hvICIkU0hBMjU2ICAkVE1QL2xsYW1hLnppcCIgfCBzaGFzdW0gLWEgMjU2IC1jIC0KdW56aXAgLXEgIiRUTVAvbGxhbWEuemlwIiAtZCAiJFRNUC9leHRyYWN0ZWQiCm1rZGlyIC1wICIkUk9PVC9GcmFtZXdvcmtzIgpjcCAtUiAiJFRNUC9leHRyYWN0ZWQvYnVpbGQtYXBwbGUvbGxhbWEueGNmcmFtZXdvcmsiICIkREVTVCIKZWNobyAiUmVhZHk6ICRERVNUIgo=
+#!/usr/bin/env bash
+# Downloads the pinned llama.cpp prebuilt xcframework (ggml-org official release).
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+VERSION="b10549"
+URL="https://github.com/ggml-org/llama.cpp/releases/download/${VERSION}/llama-${VERSION}-xcframework.zip"
+SHA256="636709d4a7b49ac7f2ed6dc8a4de3f278c257cac7248fe40d6a513f671e4bff4"
+DEST="$ROOT/Frameworks/llama.xcframework"
+if [ -d "$DEST" ]; then echo "llama.xcframework already present"; exit 0; fi
+TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
+echo "Downloading $URL"
+curl -fL -o "$TMP/llama.zip" "$URL"
+echo "$SHA256  $TMP/llama.zip" | shasum -a 256 -c -
+unzip -q "$TMP/llama.zip" -d "$TMP/extracted"
+mkdir -p "$ROOT/Frameworks"
+cp -R "$TMP/extracted/build-apple/llama.xcframework" "$DEST"
+echo "Ready: $DEST"
