@@ -1,47 +1,47 @@
 import SwiftUI
+/// ChatGPT-for-iPad style chat screen: model picker in the top bar,
+/// a centered reading column, a greeting + suggestion chips when the
+/// conversation is empty, and a floating composer at the bottom.
 struct ChatView: View {
     @EnvironmentObject var vm: ChatViewModel
     @StateObject private var speech = SpeechRecognitionService()
     @State private var input = ""
     @State private var showConvSettings = false
     @State private var exportURL: URL?
+
+    private let suggestions: [(title: String, prompt: String)] = [
+        ("アイデアを出す", "面白いアプリのアイデアを5つ提案して"),
+        ("文章を書く", "友人への丁寧なお礼のメールを書いて"),
+        ("要約する", "長い文章を貼るので、要点を3行で要約して"),
+        ("計画を立てる", "京都への2泊3日の旅行プランを立てて"),
+    ]
+
     var body: some View {
         VStack(spacing: 0) {
             if let conv = vm.selected {
-                ScrollViewReader { proxy in
-                    ScrollView {
-                        LazyVStack(alignment: .leading, spacing: 12) {
-                            ForEach(conv.messages.filter { $0.role != .system }) { msg in
-                                MessageBubbleView(message: msg).id(msg.id)
-                            }
-                            if let s = vm.statusText { Text(s).font(.footnote).foregroundStyle(.secondary) }
-                        }
-                        .padding()
-                    }
-                    .onChange(of: conv.messages.last?.content) { _, _ in
-                        if let last = conv.messages.last { withAnimation { proxy.scrollTo(last.id, anchor: .bottom) } }
-                    }
+                let visible = conv.messages.filter { $0.role != .system }
+                if visible.isEmpty {
+                    emptyState
+                } else {
+                    messageList(conv: conv, visible: visible)
                 }
-                Divider()
-                statusBar(conv: conv)
-                InputBarView(text: $input, isGenerating: vm.isGenerating, isRecording: speech.isRecording,
-                             onSend: { vm.send(input); input = "" },
-                             onStop: { vm.cancelGeneration() },
-                             onMic: { speech.toggle { text in input = text } })
+                if let s = vm.statusText {
+                    Text(s).font(.footnote).foregroundStyle(.secondary)
+                        .padding(.horizontal).padding(.top, 4)
+                }
+                composer(conv: conv)
             } else {
-                ContentUnavailableView("会話がありません", systemImage: "bubble.left.and.bubble.right", description: Text("左上のボタンから新しい会話を作成してください"))
+                ContentUnavailableView("会話がありません", systemImage: "bubble.left.and.bubble.right", description: Text("サイドバーから新しいチャットを作成してください"))
             }
         }
-        .navigationTitle(vm.selected?.title ?? "KernelPlus")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            if let conv = vm.selected {
-                ToolbarItem(placement: .primaryAction) {
+            ToolbarItem(placement: .principal) {
+                if let conv = vm.selected { modelPicker(conv: conv) }
+            }
+            ToolbarItem(placement: .primaryAction) {
+                if let conv = vm.selected {
                     Menu {
-                        Picker("モデル", selection: Binding(get: { conv.modelId }, set: { id in vm.updateSelected { $0.modelId = id } })) {
-                            Text("既定のモデル").tag(UUID?.none)
-                            ForEach(vm.modelManager.models) { m in Text(m.name).tag(Optional(m.id)) }
-                        }
                         Button { showConvSettings = true } label: { Label("会話の設定", systemImage: "slider.horizontal.3") }
                         Button { exportURL = vm.exportMarkdown(conv) } label: { Label("Markdownで書き出し", systemImage: "square.and.arrow.up") }
                     } label: { Image(systemName: "ellipsis.circle") }
@@ -53,17 +53,86 @@ struct ChatView: View {
             ShareSheetView(url: item.url)
         }
     }
-    private func statusBar(conv: Conversation) -> some View {
-        HStack(spacing: 12) {
-            Text(vm.activeModel(for: conv)?.name ?? "モデル未選択").lineLimit(1)
-            Spacer()
-            if vm.isGenerating || vm.llama.generatedTokens > 0 {
-                Text(String(format: "%.1f tok/s", vm.llama.tokensPerSecond))
-                Text("\(vm.llama.generatedTokens) tokens")
+
+    private func modelPicker(conv: Conversation) -> some View {
+        Menu {
+            Picker("モデル", selection: Binding(get: { conv.modelId }, set: { id in vm.updateSelected { $0.modelId = id } })) {
+                Text("既定のモデル").tag(UUID?.none)
+                ForEach(vm.modelManager.models) { m in Text(m.name).tag(Optional(m.id)) }
             }
-            Text(String(format: "RAM %.0f MB", LlamaService.memoryUsageMB))
+        } label: {
+            HStack(spacing: 4) {
+                Text(vm.activeModel(for: conv)?.name ?? "モデル未選択")
+                    .font(.body.weight(.semibold)).foregroundStyle(.primary).lineLimit(1)
+                Image(systemName: "chevron.down").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+            }
         }
-        .font(.caption).foregroundStyle(.secondary).padding(.horizontal).padding(.vertical, 4)
+    }
+
+    private var emptyState: some View {
+        VStack(spacing: 22) {
+            Spacer()
+            ZStack {
+                Circle().fill(Color.primary).frame(width: 52, height: 52)
+                Image(systemName: "sparkles").font(.system(size: 24, weight: .semibold))
+                    .foregroundStyle(Color(uiColor: .systemBackground))
+            }
+            Text("何かお手伝いできますか？")
+                .font(.title2.weight(.semibold))
+            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
+                ForEach(suggestions, id: \.title) { s in
+                    Button { vm.send(s.prompt) } label: {
+                        HStack { Text(s.title); Spacer(); Image(systemName: "arrow.up.left").foregroundStyle(.secondary) }
+                            .padding(.horizontal, 14).padding(.vertical, 12)
+                            .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 14))
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .frame(maxWidth: 560)
+            Spacer()
+        }
+        .padding()
+    }
+
+    private func messageList(conv: Conversation, visible: [Message]) -> some View {
+        ScrollViewReader { proxy in
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 20) {
+                    ForEach(visible) { msg in
+                        MessageBubbleView(message: msg,
+                                          streaming: vm.isGenerating && msg.id == visible.last?.id && msg.role == .assistant)
+                            .id(msg.id)
+                    }
+                }
+                .frame(maxWidth: 760)
+                .frame(maxWidth: .infinity)
+                .padding(.horizontal, 20).padding(.vertical, 16)
+            }
+            .onChange(of: visible.last?.content) { _, _ in
+                if let last = visible.last { proxy.scrollTo(last.id, anchor: .bottom) }
+            }
+        }
+    }
+
+    private func composer(conv: Conversation) -> some View {
+        VStack(spacing: 6) {
+            InputBarView(text: $input, isGenerating: vm.isGenerating, isRecording: speech.isRecording,
+                         onSend: { vm.send(input); input = "" },
+                         onStop: { vm.cancelGeneration() },
+                         onMic: { speech.toggle { text in input = text } })
+            HStack(spacing: 6) {
+                if vm.isGenerating || vm.llama.generatedTokens > 0 {
+                    Text(String(format: "%.1f tok/s ・ %d tokens ・ RAM %.0f MB", vm.llama.tokensPerSecond, vm.llama.generatedTokens, LlamaService.memoryUsageMB))
+                } else {
+                    Text("KernelPlus はこの iPad 上でローカルに動作します")
+                }
+            }
+            .font(.caption2).foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: 780)
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 6)
     }
 }
 struct ExportItem: Identifiable { let url: URL; var id: String { url.path } }
