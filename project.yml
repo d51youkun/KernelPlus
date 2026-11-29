@@ -23,6 +23,7 @@ targets:
       - path: KernelPlusApp
     settings:
       base:
+        TARGETED_DEVICE_FAMILY: "2"
         PRODUCT_NAME: KernelPlus
         PRODUCT_BUNDLE_IDENTIFIER: com.kernelplus.app
         INFOPLIST_FILE: KernelPlusApp/Info.plist
