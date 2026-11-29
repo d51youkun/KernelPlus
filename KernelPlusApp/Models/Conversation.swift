@@ -1,1 +1,10 @@
-aW1wb3J0IEZvdW5kYXRpb24Kc3RydWN0IENvbnZlcnNhdGlvbjogSWRlbnRpZmlhYmxlLCBDb2RhYmxlLCBFcXVhdGFibGUgewogICAgdmFyIGlkOiBVVUlEID0gVVVJRCgpCiAgICB2YXIgdGl0bGU6IFN0cmluZyA9ICLmlrDjgZfjgYTkvJroqbEiCiAgICB2YXIgbWVzc2FnZXM6IFtNZXNzYWdlXSA9IFtdCiAgICB2YXIgc3lzdGVtUHJvbXB0OiBTdHJpbmcgPSAi44GC44Gq44Gf44Gv6Kaq5YiH44GqQUnjgqLjgrfjgrnjgr/jg7Pjg4jjgafjgZnjgIIiCiAgICB2YXIgbW9kZWxJZDogVVVJRD8gPSBuaWwKICAgIHZhciBjcmVhdGVkQXQ6IERhdGUgPSBEYXRlKCkKICAgIHZhciB1cGRhdGVkQXQ6IERhdGUgPSBEYXRlKCkKfQo=
+import Foundation
+struct Conversation: Identifiable, Codable, Equatable {
+    var id: UUID = UUID()
+    var title: String = "新しい会話"
+    var messages: [Message] = []
+    var systemPrompt: String = "あなたは親切なAIアシスタントです。"
+    var modelId: UUID? = nil
+    var createdAt: Date = Date()
+    var updatedAt: Date = Date()
+}
