@@ -2,9 +2,28 @@ import SwiftUI
 struct SettingsView: View {
     @EnvironmentObject var vm: ChatViewModel
     @Environment(\.dismiss) private var dismiss
+    @ObservedObject private var memory = MemoryStore.shared
+    @State private var newMemory = ""
     var body: some View {
         NavigationStack {
             Form {
+                Section {
+                    Toggle("メモリを使う", isOn: $vm.settings.useMemory)
+                    ForEach(memory.items, id: \.self) { item in Text(item).font(.subheadline) }
+                        .onDelete { memory.remove(at: $0) }
+                    HStack {
+                        TextField("覚えさせたいことを入力", text: $newMemory)
+                        Button("追加") { memory.add(newMemory); newMemory = "" }
+                            .disabled(newMemory.trimmingCharacters(in: .whitespaces).isEmpty)
+                    }
+                } header: { Text("メモリ") } footer: {
+                    Text("保存した事実は全ての会話の応答に反映されます。チャットで「覚えて：〜」と送っても保存できます。")
+                }
+                Section {
+                    Toggle("Web検索を使う", isOn: $vm.settings.webSearch)
+                } header: { Text("Web検索") } footer: {
+                    Text("送信時にDuckDuckGoで検索し、結果を応答の参考情報として渡します（通信が必要です）。")
+                }
                 Section("生成パラメーター") {
                     slider("Temperature", value: $vm.settings.params.temperature, range: 0...2, step: 0.05)
                     slider("Top P", value: $vm.settings.params.topP, range: 0...1, step: 0.01)
