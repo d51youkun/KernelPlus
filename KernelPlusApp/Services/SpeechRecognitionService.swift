@@ -1,1 +1,37 @@
-aW1wb3J0IEZvdW5kYXRpb24KaW1wb3J0IFNwZWVjaAppbXBvcnQgQVZGb3VuZGF0aW9uCkBNYWluQWN0b3IKZmluYWwgY2xhc3MgU3BlZWNoUmVjb2duaXRpb25TZXJ2aWNlOiBPYnNlcnZhYmxlT2JqZWN0IHsKICAgIEBQdWJsaXNoZWQgdmFyIGlzUmVjb3JkaW5nID0gZmFsc2UKICAgIEBQdWJsaXNoZWQgdmFyIHRyYW5zY3JpcHQgPSAiIgogICAgcHJpdmF0ZSBsZXQgcmVjb2duaXplciA9IFNGU3BlZWNoUmVjb2duaXplcihsb2NhbGU6IExvY2FsZShpZGVudGlmaWVyOiAiamEtSlAiKSkKICAgIHByaXZhdGUgbGV0IGF1ZGlvRW5naW5lID0gQVZBdWRpb0VuZ2luZSgpCiAgICBwcml2YXRlIHZhciByZXF1ZXN0OiBTRlNwZWVjaEF1ZGlvQnVmZmVyUmVjb2duaXRpb25SZXF1ZXN0PwogICAgcHJpdmF0ZSB2YXIgdGFzazogU0ZTcGVlY2hSZWNvZ25pdGlvblRhc2s/CiAgICBmdW5jIHRvZ2dsZShvblVwZGF0ZTogQGVzY2FwaW5nIChTdHJpbmcpIC0+IFZvaWQpIHsgaXNSZWNvcmRpbmcgPyBzdG9wKCkgOiBzdGFydChvblVwZGF0ZTogb25VcGRhdGUpIH0KICAgIGZ1bmMgc3RhcnQob25VcGRhdGU6IEBlc2NhcGluZyAoU3RyaW5nKSAtPiBWb2lkKSB7CiAgICAgICAgU0ZTcGVlY2hSZWNvZ25pemVyLnJlcXVlc3RBdXRob3JpemF0aW9uIHsgc3RhdHVzIGluCiAgICAgICAgICAgIEFWQXVkaW9TZXNzaW9uLnNoYXJlZEluc3RhbmNlKCkucmVxdWVzdFJlY29yZFBlcm1pc3Npb24geyBfIGluIH0KICAgICAgICAgICAgZ3VhcmQgc3RhdHVzID09IC5hdXRob3JpemVkIGVsc2UgeyByZXR1cm4gfQogICAgICAgICAgICBUYXNrIHsgQE1haW5BY3RvciBpbiBzZWxmLmJlZ2luKG9uVXBkYXRlOiBvblVwZGF0ZSkgfQogICAgICAgIH0KICAgIH0KICAgIHByaXZhdGUgZnVuYyBiZWdpbihvblVwZGF0ZTogQGVzY2FwaW5nIChTdHJpbmcpIC0+IFZvaWQpIHsKICAgICAgICB0cnk/IEFWQXVkaW9TZXNzaW9uLnNoYXJlZEluc3RhbmNlKCkuc2V0Q2F0ZWdvcnkoLnJlY29yZCwgbW9kZTogLm1lYXN1cmVtZW50LCBvcHRpb25zOiAuZHVja090aGVycykKICAgICAgICB0cnk/IEFWQXVkaW9TZXNzaW9uLnNoYXJlZEluc3RhbmNlKCkuc2V0QWN0aXZlKHRydWUsIG9wdGlvbnM6IC5ub3RpZnlPdGhlcnNPbkRlYWN0aXZhdGlvbikKICAgICAgICByZXF1ZXN0ID0gU0ZTcGVlY2hBdWRpb0J1ZmZlclJlY29nbml0aW9uUmVxdWVzdCgpCiAgICAgICAgZ3VhcmQgbGV0IHJlcXVlc3QsIGxldCByZWNvZ25pemVyLCByZWNvZ25pemVyLmlzQXZhaWxhYmxlIGVsc2UgeyByZXR1cm4gfQogICAgICAgIHJlcXVlc3Quc2hvdWxkUmVwb3J0UGFydGlhbFJlc3VsdHMgPSB0cnVlCiAgICAgICAgbGV0IGlucHV0ID0gYXVkaW9FbmdpbmUuaW5wdXROb2RlCiAgICAgICAgdGFzayA9IHJlY29nbml6ZXIucmVjb2duaXRpb25UYXNrKHdpdGg6IHJlcXVlc3QpIHsgcmVzdWx0LCBfIGluCiAgICAgICAgICAgIGlmIGxldCByZXN1bHQgeyBsZXQgdGV4dCA9IHJlc3VsdC5iZXN0VHJhbnNjcmlwdGlvbi5mb3JtYXR0ZWRTdHJpbmc7IFRhc2sgeyBATWFpbkFjdG9yIGluIHNlbGYudHJhbnNjcmlwdCA9IHRleHQ7IG9uVXBkYXRlKHRleHQpIH0gfQogICAgICAgIH0KICAgICAgICBpbnB1dC5pbnN0YWxsVGFwKG9uQnVzOiAwLCBidWZmZXJTaXplOiAxMDI0LCBmb3JtYXQ6IGlucHV0Lm91dHB1dEZvcm1hdChmb3JCdXM6IDApKSB7IGJ1ZmZlciwgXyBpbiByZXF1ZXN0LmFwcGVuZChidWZmZXIpIH0KICAgICAgICBhdWRpb0VuZ2luZS5wcmVwYXJlKCk7IHRyeT8gYXVkaW9FbmdpbmUuc3RhcnQoKTsgaXNSZWNvcmRpbmcgPSB0cnVlCiAgICB9CiAgICBmdW5jIHN0b3AoKSB7CiAgICAgICAgYXVkaW9FbmdpbmUuc3RvcCgpOyBhdWRpb0VuZ2luZS5pbnB1dE5vZGUucmVtb3ZlVGFwKG9uQnVzOiAwKQogICAgICAgIHJlcXVlc3Q/LmVuZEF1ZGlvKCk7IHRhc2s/LmNhbmNlbCgpOyBpc1JlY29yZGluZyA9IGZhbHNlCiAgICB9Cn0K
+import Foundation
+import Speech
+import AVFoundation
+@MainActor
+final class SpeechRecognitionService: ObservableObject {
+    @Published var isRecording = false
+    @Published var transcript = ""
+    private let recognizer = SFSpeechRecognizer(locale: Locale(identifier: "ja-JP"))
+    private let audioEngine = AVAudioEngine()
+    private var request: SFSpeechAudioBufferRecognitionRequest?
+    private var task: SFSpeechRecognitionTask?
+    func toggle(onUpdate: @escaping (String) -> Void) { isRecording ? stop() : start(onUpdate: onUpdate) }
+    func start(onUpdate: @escaping (String) -> Void) {
+        SFSpeechRecognizer.requestAuthorization { status in
+            AVAudioSession.sharedInstance().requestRecordPermission { _ in }
+            guard status == .authorized else { return }
+            Task { @MainActor in self.begin(onUpdate: onUpdate) }
+        }
+    }
+    private func begin(onUpdate: @escaping (String) -> Void) {
+        try? AVAudioSession.sharedInstance().setCategory(.record, mode: .measurement, options: .duckOthers)
+        try? AVAudioSession.sharedInstance().setActive(true, options: .notifyOthersOnDeactivation)
+        request = SFSpeechAudioBufferRecognitionRequest()
+        guard let request, let recognizer, recognizer.isAvailable else { return }
+        request.shouldReportPartialResults = true
+        let input = audioEngine.inputNode
+        task = recognizer.recognitionTask(with: request) { result, _ in
+            if let result { let text = result.bestTranscription.formattedString; Task { @MainActor in self.transcript = text; onUpdate(text) } }
+        }
+        input.installTap(onBus: 0, bufferSize: 1024, format: input.outputFormat(forBus: 0)) { buffer, _ in request.append(buffer) }
+        audioEngine.prepare(); try? audioEngine.start(); isRecording = true
+    }
+    func stop() {
+        audioEngine.stop(); audioEngine.inputNode.removeTap(onBus: 0)
+        request?.endAudio(); task?.cancel(); isRecording = false
+    }
+}
