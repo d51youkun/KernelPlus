@@ -4,6 +4,15 @@
 #include <atomic>
 #include <string>
 #include <vector>
+#include <sys/sysctl.h>
+
+// Performance-core count (M-series P-cores) for decode threads;
+// falls back to total logical cores when the sysctl is unavailable.
+static int32_t KPPerformanceCores(void) {
+    int v = 0; size_t sz = sizeof(v);
+    if (sysctlbyname("hw.perflevel0.physicalcpu", &v, &sz, NULL, 0) == 0 && v > 0) return (int32_t)v;
+    return (int32_t)[[NSProcessInfo processInfo] activeProcessorCount];
+}
 
 static NSErrorDomain const KPErrorDomain = @"com.kernelplus.LlamaError";
 
@@ -50,7 +59,12 @@ static NSErrorDomain const KPErrorDomain = @"com.kernelplus.LlamaError";
         return NO;
     }
     llama_context_params cp = llama_context_default_params();
-    cp.n_ctx = (uint32_t)_contextLength; cp.n_batch = 512;
+    cp.n_ctx = (uint32_t)_contextLength;
+    cp.n_batch = 2048; cp.n_ubatch = 512;
+    cp.n_threads = KPPerformanceCores();
+    cp.n_threads_batch = (int32_t)[[NSProcessInfo processInfo] activeProcessorCount];
+    cp.flash_attn_type = LLAMA_FLASH_ATTN_TYPE_ENABLED;
+    cp.offload_kqv = true;
     _ctx = llama_new_context_with_model(_model, cp);
     if (!_ctx) {
         llama_model_free(_model); _model = nullptr;
