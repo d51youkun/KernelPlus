@@ -21,8 +21,11 @@ struct AppSettings: Codable, Equatable {
     /// Developer mode: Coder models get a direct, code-first persona
     /// (no refusals/disclaimers) and lean on web search results.
     var devMode: Bool = true
+    /// Developer mode tool: automatically execute ```js blocks the
+    /// model writes and feed the output back (Codex-style loop).
+    var autoRunJS: Bool = true
 
-    enum CodingKeys: String, CodingKey { case params, defaultSystemPrompt, activeModelId, useMemory, webSearch, aiName, devMode }
+    enum CodingKeys: String, CodingKey { case params, defaultSystemPrompt, activeModelId, useMemory, webSearch, aiName, devMode, autoRunJS }
     init() {}
     // Custom decode so settings saved by older builds (without the
     // newer keys) keep working instead of resetting to defaults.
@@ -35,5 +38,6 @@ struct AppSettings: Codable, Equatable {
         webSearch = try c.decodeIfPresent(Bool.self, forKey: .webSearch) ?? false
         aiName = try c.decodeIfPresent(String.self, forKey: .aiName) ?? "KernelPlus"
         devMode = try c.decodeIfPresent(Bool.self, forKey: .devMode) ?? true
+        autoRunJS = try c.decodeIfPresent(Bool.self, forKey: .autoRunJS) ?? true
     }
 }
