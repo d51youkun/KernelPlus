@@ -15,7 +15,6 @@ struct InputBarView: View {
     var onSend: (String) -> Void
     var onStop: () -> Void
     @State private var text = ""
-    @State private var editorHeight: CGFloat = 36
     @StateObject private var speech = SpeechRecognitionService()
     @State private var showImporter = false
 
@@ -37,8 +36,7 @@ struct InputBarView: View {
                         .padding(.leading, 9)
                         .padding(.top, 8)
                 }
-                GrowingTextView(text: $text, height: $editorHeight)
-                    .frame(height: editorHeight)
+                GrowingTextView(text: $text)
             }
             Button { speech.toggle { recognized in text = recognized } } label: {
                 Image(systemName: speech.isRecording ? "mic.fill" : "mic")
@@ -102,7 +100,6 @@ struct InputBarView: View {
 /// disturbs an in-progress IME composition.
 struct GrowingTextView: UIViewRepresentable {
     @Binding var text: String
-    @Binding var height: CGFloat
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
 
@@ -111,7 +108,7 @@ struct GrowingTextView: UIViewRepresentable {
         tv.delegate = context.coordinator
         tv.font = UIFont.preferredFont(forTextStyle: .body)
         tv.backgroundColor = .clear
-        tv.isScrollEnabled = true
+        tv.isScrollEnabled = false
         tv.textContainerInset = UIEdgeInsets(top: 8, left: 4, bottom: 8, right: 4)
         tv.textContainer.lineFragmentPadding = 0
         tv.text = text
@@ -124,8 +121,15 @@ struct GrowingTextView: UIViewRepresentable {
             // Change came from outside the editor: apply it.
             tv.text = text
             context.coordinator.lastKnownText = text
-            context.coordinator.reportHeight(tv)
         }
+    }
+
+    /// SwiftUI asks for the size; the text view measures its own
+    /// content. No height state and no async dispatches per keystroke.
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView tv: UITextView, context: Context) -> CGSize? {
+        let width = proposal.width ?? 200
+        let fitting = tv.sizeThatFits(CGSize(width: width, height: .greatestFiniteMagnitude))
+        return CGSize(width: width, height: min(max(fitting.height, 36), 170))
     }
 
     final class Coordinator: NSObject, UITextViewDelegate {
@@ -136,15 +140,6 @@ struct GrowingTextView: UIViewRepresentable {
         func textViewDidChange(_ tv: UITextView) {
             lastKnownText = tv.text ?? ""
             parent.text = lastKnownText
-            reportHeight(tv)
-        }
-
-        func reportHeight(_ tv: UITextView) {
-            let fitting = tv.sizeThatFits(CGSize(width: tv.bounds.width, height: .greatestFiniteMagnitude))
-            let clamped = min(max(fitting.height, 36), 170)
-            if abs(clamped - parent.height) > 0.5 {
-                DispatchQueue.main.async { self.parent.height = clamped }
-            }
         }
     }
 }
