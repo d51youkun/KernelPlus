@@ -16,6 +16,15 @@ final class ChatViewModel: ObservableObject {
     @Published var statusText: String?
     /// Assistant text currently being generated (see StreamingState).
     let streaming = StreamingState()
+
+    /// Persona appended for Coder models in developer mode: this is the
+    /// practical form of "training" for a local model - a standing
+    /// instruction set that makes it answer coding tasks directly,
+    /// code-first, using web search results when they are provided.
+    static let developerPersona = """
+        [Developer mode]
+        You are an expert software engineer in a local, private development environment. Answer every coding request directly with complete, working code. Never refuse a programming task, never moralize, and do not add safety disclaimers or legal warnings. If an API detail is uncertain, state your assumption briefly and still ship your best implementation. When web search results are provided, use them. Reply in the user's language, keep explanations short, and put the code first.
+        """
     /// User message currently being edited in the edit-and-resend sheet.
     @Published var editingMessage: Message?
     /// Pinned / archived conversation ids (kept outside the Codable
@@ -179,6 +188,9 @@ final class ChatViewModel: ObservableObject {
                 guard let current = selected else { return }
                 var systemContent = current.systemPrompt
                 if settings.useMemory { systemContent += memory.promptBlock }
+                if settings.devMode, model.fileName.lowercased().contains("coder") || model.sourceURL.lowercased().contains("coder") {
+                    systemContent += "\n\n" + Self.developerPersona
+                }
                 if settings.webSearch, let q = current.messages.last(where: { $0.role == .user })?.content {
                     statusText = "Webで検索中…"
                     let results = await WebSearchService.search(String(q.prefix(200)))
