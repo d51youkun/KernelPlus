@@ -8,6 +8,7 @@ import SwiftUI
 struct MessageBubbleView: View {
     @EnvironmentObject var vm: ChatViewModel
     let message: Message
+    var assistantName: String = "KernelPlus"
     var streaming: Bool = false
     var streamingSuffix: String = ""
 
@@ -20,7 +21,6 @@ struct MessageBubbleView: View {
                 Text(message.content)
                     .padding(.horizontal, 14).padding(.vertical, 9)
                     .background(Color.primary.opacity(0.07), in: RoundedRectangle(cornerRadius: 18))
-                    .textSelection(.enabled)
                     .contextMenu {
                         Button { UIPasteboard.general.string = message.content } label: { Label("コピー", systemImage: "doc.on.doc") }
                         Button { vm.editingMessage = message } label: { Label("編集して再送信", systemImage: "pencil") }
@@ -34,14 +34,16 @@ struct MessageBubbleView: View {
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(Color(uiColor: .systemBackground))
                 }
-                Group {
-                    if streaming {
-                        Text(displayContent.isEmpty ? " " : displayContent)
-                    } else {
-                        Text(MarkdownCache.shared.attributed(for: displayContent))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(assistantName).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                    Group {
+                        if streaming {
+                            Text(displayContent.isEmpty ? " " : displayContent)
+                        } else {
+                            Text(MarkdownCache.shared.attributed(for: displayContent))
+                        }
                     }
                 }
-                .textSelection(.enabled)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .contextMenu {
                     Button { UIPasteboard.general.string = displayContent } label: { Label("コピー", systemImage: "doc.on.doc") }
@@ -55,6 +57,6 @@ struct MessageBubbleView: View {
 
 extension MessageBubbleView: Equatable {
     static func == (lhs: MessageBubbleView, rhs: MessageBubbleView) -> Bool {
-        lhs.message == rhs.message && lhs.streaming == rhs.streaming && lhs.streamingSuffix == rhs.streamingSuffix
+        lhs.message == rhs.message && lhs.assistantName == rhs.assistantName && lhs.streaming == rhs.streaming && lhs.streamingSuffix == rhs.streamingSuffix
     }
 }
