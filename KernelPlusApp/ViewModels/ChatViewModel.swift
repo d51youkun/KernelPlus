@@ -1,4 +1,12 @@
 import Foundation
+/// Streaming output lives in its own observable object: token updates
+/// then re-render ONLY the streaming row, never the sidebar or the
+/// message list (that coupling was the main source of UI heaviness
+/// during generation).
+final class StreamingState: ObservableObject {
+    @Published var text: String = ""
+}
+
 @MainActor
 final class ChatViewModel: ObservableObject {
     @Published var conversations: [Conversation] = []
@@ -6,12 +14,8 @@ final class ChatViewModel: ObservableObject {
     @Published var settings = AppSettings()
     @Published var isGenerating = false
     @Published var statusText: String?
-    /// Text of the assistant reply currently being generated. Kept OUT of
-    /// the conversations array while streaming: mutating @Published
-    /// conversations per flush re-rendered the sidebar and every message
-    /// row, which made all UI interaction feel sluggish. The text is
-    /// committed into the conversation once, when generation ends.
-    @Published var streamingText: String = ""
+    /// Assistant text currently being generated (see StreamingState).
+    let streaming = StreamingState()
     /// User message currently being edited in the edit-and-resend sheet.
     @Published var editingMessage: Message?
     /// Pinned / archived conversation ids (kept outside the Codable
@@ -108,6 +112,13 @@ final class ChatViewModel: ObservableObject {
         return modelManager.models.first
     }
 
+    /// Preloads the selected conversation's model in the background so
+    /// the first send does not pay the model-load cost.
+    func warmUp() {
+        guard let conv = selected, let model = activeModel(for: conv) else { return }
+        Task { try? await llama.loadModel(model, params: settings.params) }
+    }
+
     // MARK: generation
     func send(_ text: String) {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -171,18 +182,14 @@ final class ChatViewModel: ObservableObject {
                 var payload: [[String: String]] = [["role": "system", "content": systemContent]]
                 for m in current.messages.dropLast() where m.role != .system { payload.append(["role": m.role.rawValue, "content": m.content]) }
                 let stream = llama.generate(messages: payload)
-                // Buffer pieces and flush into streamingText at ~20 Hz.
-                streamingText = ""
-                var buffer = ""
-                var lastFlush = Date.distantPast
+                // Show every piece the moment it arrives: the streaming
+                // row is the only observer, so per-token updates are
+                // cheap and the answer appears as it is generated.
+                streaming.text = ""
                 for try await piece in stream {
                     if Task.isCancelled { break }
-                    buffer += piece
-                    if buffer.count >= 24 || Date().timeIntervalSince(lastFlush) > 0.05 {
-                        streamingText += buffer; buffer = ""; lastFlush = Date()
-                    }
+                    streaming.text += piece
                 }
-                if !buffer.isEmpty { streamingText += buffer }
                 commitStreaming()
             } catch {
                 commitStreaming()
@@ -194,8 +201,8 @@ final class ChatViewModel: ObservableObject {
     /// Moves the streamed text into the last assistant message and
     /// persists (updateSelected saves). Called once per generation.
     private func commitStreaming() {
-        let text = streamingText
-        streamingText = ""
+        let text = streaming.text
+        streaming.text = ""
         if text.isEmpty { updateSelected { $0.updatedAt = Date() }; return }
         updateSelected { c in
             if let last = c.messages.indices.last, c.messages[last].role == .assistant { c.messages[last].content += text }
@@ -247,7 +254,7 @@ final class ChatViewModel: ObservableObject {
     func exportMarkdown(_ conversation: Conversation) -> URL? {
         var md = "# \(conversation.title)\n\n"
         for m in conversation.messages where m.role != .system {
-            md += "## \(m.role == .user ? "あなた" : "KernelPlus")\n\n\(m.content)\n\n"
+            md += "## \(m.role == .user ? "あなた" : settings.aiName)\n\n\(m.content)\n\n"
         }
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(conversation.title).md")
         do { try md.write(to: url, atomically: true, encoding: .utf8); return url } catch { return nil }
