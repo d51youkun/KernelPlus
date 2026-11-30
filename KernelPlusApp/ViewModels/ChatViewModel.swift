@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 /// Streaming output lives in its own observable object: token updates
 /// then re-render ONLY the streaming row, never the sidebar or the
 /// message list (that coupling was the main source of UI heaviness
@@ -35,6 +36,23 @@ final class ChatViewModel: ObservableObject {
     /// written to disk, gone on relaunch.
     private var transientIDs: Set<UUID> = []
     private var generationTask: Task<Void, Never>?
+    private var generationBgTask: UIBackgroundTaskIdentifier = .invalid
+
+    /// Keeps generation running for a while after the user switches
+    /// apps (iOS grants a limited window; under LiveContainer this is
+    /// best-effort). Ended when generation finishes or is cancelled.
+    private func beginGenerationBackgroundTask() {
+        guard generationBgTask == .invalid else { return }
+        generationBgTask = UIApplication.shared.beginBackgroundTask(withName: "KernelPlus generation") { [weak self] in
+            Task { @MainActor [weak self] in self?.endGenerationBackgroundTask() }
+        }
+    }
+    private func endGenerationBackgroundTask() {
+        if generationBgTask != .invalid {
+            UIApplication.shared.endBackgroundTask(generationBgTask)
+            generationBgTask = .invalid
+        }
+    }
     let llama = LlamaService.shared
     let modelManager = ModelManager.shared
     let memory = MemoryStore.shared
@@ -181,9 +199,11 @@ final class ChatViewModel: ObservableObject {
     private func startGeneration() {
         guard let conv = selected, let model = activeModel(for: conv) else { statusText = "先にモデルをダウンロードしてください（左下のモデル管理から）"; return }
         isGenerating = true; statusText = "モデル読み込み中…"
+        beginGenerationBackgroundTask()
         generationTask = Task {
             await performGeneration(model: model, roundsLeft: 3)
             llama.generationFinished(); isGenerating = false
+            endGenerationBackgroundTask()
         }
     }
 
@@ -269,6 +289,7 @@ final class ChatViewModel: ObservableObject {
     }
     func cancelGeneration() {
         generationTask?.cancel(); llama.cancel(); isGenerating = false; llama.generationFinished()
+        endGenerationBackgroundTask()
     }
 
     // MARK: memory extraction
