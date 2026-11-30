@@ -62,6 +62,7 @@ struct ChatView: View {
                 }
             }
         }
+        .task(id: vm.selectedId) { vm.warmUp() }
         .sheet(isPresented: $showConvSettings) { ConversationSettingsView() }
         .sheet(item: Binding(get: { exportURL.map { ExportItem(url: $0) } }, set: { exportURL = $0?.url })) { item in
             ShareSheetView(url: item.url)
@@ -126,35 +127,80 @@ struct ChatView: View {
         .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 6)
     }
 }
-/// The scrolling message list as its own view: it re-renders on view
-/// model changes (new messages, streaming) but is completely decoupled
-/// from the composer, so typing never touches it.
+/// The scrolling message list. While generating, the in-progress
+/// reply is rendered by StreamingRowView (observing StreamingState
+/// only), so token updates never re-render this list or the sidebar.
 private struct MessageListView: View {
     @EnvironmentObject var vm: ChatViewModel
     let visible: [Message]
+    private let streamingRowId = "streaming-row"
+    private var rows: [Message] {
+        if vm.isGenerating, let last = visible.last, last.role == .assistant, last.content.isEmpty {
+            return Array(visible.dropLast())
+        }
+        return visible
+    }
     var body: some View {
         ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 20) {
-                    ForEach(visible) { msg in
-                        let isStreamingMsg = vm.isGenerating && msg.id == visible.last?.id && msg.role == .assistant
-                        MessageBubbleView(message: msg,
-                                          streaming: isStreamingMsg,
-                                          streamingSuffix: isStreamingMsg ? vm.streamingText : "")
+                    ForEach(rows) { msg in
+                        MessageBubbleView(message: msg, assistantName: vm.settings.aiName)
                             .equatable()
                             .id(msg.id)
+                    }
+                    if vm.isGenerating {
+                        StreamingRowView(streaming: vm.streaming, assistantName: vm.settings.aiName)
+                            .id(streamingRowId)
                     }
                 }
                 .frame(maxWidth: 760)
                 .frame(maxWidth: .infinity)
                 .padding(.horizontal, 20).padding(.vertical, 16)
             }
-            .onChange(of: vm.streamingText) { _, _ in
-                if let last = visible.last { proxy.scrollTo(last.id, anchor: .bottom) }
+            .background(StreamScrollWatcher(streaming: vm.streaming) {
+                if vm.isGenerating { proxy.scrollTo(streamingRowId, anchor: .bottom) }
+            })
+            .onChange(of: rows.last?.content) { _, _ in
+                if vm.isGenerating { proxy.scrollTo(streamingRowId, anchor: .bottom) }
+                else if let last = rows.last { proxy.scrollTo(last.id, anchor: .bottom) }
             }
-            .onChange(of: visible.last?.content) { _, _ in
-                if let last = visible.last { proxy.scrollTo(last.id, anchor: .bottom) }
+        }
+    }
+}
+
+/// Invisible watcher: scrolling follows the stream without the list
+/// itself observing the streaming text.
+private struct StreamScrollWatcher: View {
+    @ObservedObject var streaming: StreamingState
+    let onTick: () -> Void
+    var body: some View {
+        Color.clear.frame(width: 0, height: 0)
+            .onChange(of: streaming.text) { _, _ in onTick() }
+    }
+}
+
+/// The in-progress assistant reply: plain text, updated per token.
+private struct StreamingRowView: View {
+    @ObservedObject var streaming: StreamingState
+    let assistantName: String
+    var body: some View {
+        HStack(alignment: .top, spacing: 10) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 7).fill(Color.primary).frame(width: 28, height: 28)
+                Image(systemName: "sparkles")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(Color(uiColor: .systemBackground))
             }
+            VStack(alignment: .leading, spacing: 2) {
+                Text(assistantName).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                if streaming.text.isEmpty {
+                    Text("考え中…").foregroundStyle(.secondary)
+                } else {
+                    Text(streaming.text)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 }
