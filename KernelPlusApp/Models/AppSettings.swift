@@ -16,8 +16,10 @@ struct AppSettings: Codable, Equatable {
     /// Optional web search (DuckDuckGo) whose results are added to the
     /// prompt context for each generation.
     var webSearch: Bool = false
+    /// Display name of the assistant (user-renamable, ChatGPT-style).
+    var aiName: String = "KernelPlus"
 
-    enum CodingKeys: String, CodingKey { case params, defaultSystemPrompt, activeModelId, useMemory, webSearch }
+    enum CodingKeys: String, CodingKey { case params, defaultSystemPrompt, activeModelId, useMemory, webSearch, aiName }
     init() {}
     // Custom decode so settings saved by older builds (without the
     // newer keys) keep working instead of resetting to defaults.
@@ -28,5 +30,6 @@ struct AppSettings: Codable, Equatable {
         activeModelId = try c.decodeIfPresent(UUID.self, forKey: .activeModelId) ?? nil
         useMemory = try c.decodeIfPresent(Bool.self, forKey: .useMemory) ?? true
         webSearch = try c.decodeIfPresent(Bool.self, forKey: .webSearch) ?? false
+        aiName = try c.decodeIfPresent(String.self, forKey: .aiName) ?? "KernelPlus"
     }
 }
