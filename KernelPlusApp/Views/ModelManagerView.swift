@@ -4,6 +4,8 @@ struct ModelManagerView: View {
     @EnvironmentObject var vm: ChatViewModel
     @ObservedObject private var manager = ModelManager.shared
     @State private var urlText = ""
+    @State private var renaming: ModelEntry?
+    @State private var renameText = ""
     @State private var showImporter = false
     @Environment(\.dismiss) private var dismiss
     var body: some View {
@@ -46,8 +48,17 @@ struct ModelManagerView: View {
                         .contentShape(Rectangle())
                         .onTapGesture { vm.settings.activeModelId = model.id; vm.saveSettings() }
                         .swipeActions { Button(role: .destructive) { manager.delete(model) } label: { Label("削除", systemImage: "trash") } }
+                        .contextMenu {
+                            Button { renameText = model.name; renaming = model } label: { Label("名前を変更", systemImage: "pencil") }
+                            Button(role: .destructive) { manager.delete(model) } label: { Label("削除", systemImage: "trash") }
+                        }
                     }
                 }
+            }
+            .alert("モデルの名前を変更", isPresented: Binding(get: { renaming != nil }, set: { if !$0 { renaming = nil } })) {
+                TextField("モデル名", text: $renameText)
+                Button("キャンセル", role: .cancel) { renaming = nil }
+                Button("変更") { if let target = renaming { manager.rename(target, to: renameText) }; renaming = nil }
             }
             .navigationTitle("モデル管理")
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("完了") { dismiss() } } }
