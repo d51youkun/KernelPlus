@@ -112,13 +112,6 @@ final class ChatViewModel: ObservableObject {
         return modelManager.models.first
     }
 
-    /// Preloads the selected conversation's model in the background so
-    /// the first send does not pay the model-load cost.
-    func warmUp() {
-        guard let conv = selected, let model = activeModel(for: conv) else { return }
-        Task { try? await llama.loadModel(model, params: settings.params) }
-    }
-
     // MARK: generation
     func send(_ text: String) {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
