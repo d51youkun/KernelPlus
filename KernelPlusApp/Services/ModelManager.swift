@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 /// Downloads GGUF files from Hugging Face / direct URLs, with progress.
 @MainActor
 final class ModelManager: NSObject, ObservableObject {
@@ -8,6 +9,22 @@ final class ModelManager: NSObject, ObservableObject {
     @Published var downloadProgress: Double = 0
     @Published var downloadError: String?
     private var session: URLSession?
+    private var downloadBgTask: UIBackgroundTaskIdentifier = .invalid
+
+    /// Keeps a model download going for a while after the user
+    /// switches apps (iOS grants a limited window; best-effort).
+    private func beginDownloadBackgroundTask() {
+        guard downloadBgTask == .invalid else { return }
+        downloadBgTask = UIApplication.shared.beginBackgroundTask(withName: "KernelPlus model download") { [weak self] in
+            Task { @MainActor [weak self] in self?.endDownloadBackgroundTask() }
+        }
+    }
+    private func endDownloadBackgroundTask() {
+        if downloadBgTask != .invalid {
+            UIApplication.shared.endBackgroundTask(downloadBgTask)
+            downloadBgTask = .invalid
+        }
+    }
     /// Pending-download info shared with the URLSession delegate. The
     /// delegate runs off the main actor and must read these synchronously,
     /// so they live in a lock-free box written before the task starts
@@ -54,11 +71,12 @@ final class ModelManager: NSObject, ObservableObject {
         pending.name = url.deletingPathExtension().lastPathComponent
         pending.source = urlString
         downloadingName = pending.name
+        beginDownloadBackgroundTask()
         let config = URLSessionConfiguration.default
         session = URLSession(configuration: config, delegate: self, delegateQueue: .main)
         session?.downloadTask(with: url).resume()
     }
-    func cancelDownload() { session?.invalidateAndCancel(); session = nil; downloadingName = nil }
+    func cancelDownload() { session?.invalidateAndCancel(); session = nil; downloadingName = nil; endDownloadBackgroundTask() }
     /// Imports a GGUF file picked by the user (Files app / shared storage)
     /// by copying it into the Models directory.
     func importModel(from url: URL) {
@@ -113,9 +131,10 @@ extension ModelManager: URLSessionDownloadDelegate {
             if let entry { self.models.append(entry); self.saveIndex() }
             if let failure { self.downloadError = failure.localizedDescription }
             self.downloadingName = nil; self.session = nil
+            self.endDownloadBackgroundTask()
         }
     }
     nonisolated func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
-        if let error { Task { @MainActor in self.downloadError = error.localizedDescription; self.downloadingName = nil } }
+        if let error { Task { @MainActor in self.downloadError = error.localizedDescription; self.downloadingName = nil; self.endDownloadBackgroundTask() } }
     }
 }
