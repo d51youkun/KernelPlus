@@ -39,6 +39,13 @@ final class ModelManager: NSObject, ObservableObject {
         try? FileManager.default.removeItem(at: entry.fileURL)
         models.removeAll { $0.id == entry.id }; saveIndex()
     }
+    /// Changes only the display name; the file on disk keeps its name.
+    func rename(_ entry: ModelEntry, to newName: String) {
+        let trimmed = newName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty, let i = models.firstIndex(where: { $0.id == entry.id }) else { return }
+        models[i].name = trimmed
+        saveIndex()
+    }
     func download(from urlString: String) {
         guard let url = URL(string: urlString.trimmingCharacters(in: .whitespaces)), urlString.lowercased().contains(".gguf") else {
             downloadError = "GGUFファイルのURLを入力してください"; return
