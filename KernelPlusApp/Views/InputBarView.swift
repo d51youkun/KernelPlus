@@ -1,17 +1,21 @@
 import SwiftUI
 import UniformTypeIdentifiers
+
 /// ChatGPT-style floating composer: one rounded capsule containing the
-/// text field, a mic button, and a black circular send/stop button.
+/// text view, attach/mic buttons, and a black circular send/stop button.
 ///
-/// The text state lives HERE, not in ChatView: when the text was a
-/// @State of ChatView, every keystroke re-evaluated the whole chat
-/// screen (message list included), which made typing feel drastically
-/// slow. Now a keystroke re-renders only this small capsule.
+/// The text editor is a UITextView (see GrowingTextView), NOT a SwiftUI
+/// TextField: SwiftUI's multiline TextField (axis: .vertical) has a
+/// severe lag bug with Japanese IME composition — keystrokes and marked
+/// text took ~1 second to appear. UITextView handles composition
+/// natively and stays instant. The text state lives in this view, so
+/// keystrokes never re-render the chat screen.
 struct InputBarView: View {
     let isGenerating: Bool
     var onSend: (String) -> Void
     var onStop: () -> Void
     @State private var text = ""
+    @State private var editorHeight: CGFloat = 36
     @StateObject private var speech = SpeechRecognitionService()
     @State private var showImporter = false
 
@@ -26,10 +30,16 @@ struct InputBarView: View {
                     .frame(width: 32, height: 34)
             }
             .accessibilityLabel("テキストファイルを添付")
-            TextField("メッセージを入力…", text: $text, axis: .vertical)
-                .lineLimit(1...8)
-                .padding(.leading, 10)
-                .padding(.vertical, 8)
+            ZStack(alignment: .topLeading) {
+                if text.isEmpty {
+                    Text("メッセージを入力…")
+                        .foregroundStyle(.secondary)
+                        .padding(.leading, 9)
+                        .padding(.top, 8)
+                }
+                GrowingTextView(text: $text, height: $editorHeight)
+                    .frame(height: editorHeight)
+            }
             Button { speech.toggle { recognized in text = recognized } } label: {
                 Image(systemName: speech.isRecording ? "mic.fill" : "mic")
                     .font(.system(size: 17))
@@ -82,6 +92,59 @@ struct InputBarView: View {
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
         guard let data = try? Data(contentsOf: url), let content = String(data: data, encoding: .utf8) else { return }
         let clipped = String(content.prefix(8000))
-        text += (text.isEmpty ? "" : "\n") + "【添付ファイル: \(url.lastPathComponent)】\n" + clipped
+        text += (text.isEmpty ? "" : "\n") + "[添付ファイル: " + url.lastPathComponent + "]\n" + clipped
+    }
+}
+
+/// Self-sizing UITextView wrapper. External text changes (mic input,
+/// file attach, clearing after send) are applied only when they differ
+/// from what the editor itself last reported, so an update never
+/// disturbs an in-progress IME composition.
+struct GrowingTextView: UIViewRepresentable {
+    @Binding var text: String
+    @Binding var height: CGFloat
+
+    func makeCoordinator() -> Coordinator { Coordinator(self) }
+
+    func makeUIView(context: Context) -> UITextView {
+        let tv = UITextView()
+        tv.delegate = context.coordinator
+        tv.font = UIFont.preferredFont(forTextStyle: .body)
+        tv.backgroundColor = .clear
+        tv.isScrollEnabled = true
+        tv.textContainerInset = UIEdgeInsets(top: 8, left: 4, bottom: 8, right: 4)
+        tv.textContainer.lineFragmentPadding = 0
+        tv.text = text
+        context.coordinator.lastKnownText = text
+        return tv
+    }
+
+    func updateUIView(_ tv: UITextView, context: Context) {
+        if text != context.coordinator.lastKnownText {
+            // Change came from outside the editor: apply it.
+            tv.text = text
+            context.coordinator.lastKnownText = text
+            context.coordinator.reportHeight(tv)
+        }
+    }
+
+    final class Coordinator: NSObject, UITextViewDelegate {
+        let parent: GrowingTextView
+        var lastKnownText: String = ""
+        init(_ parent: GrowingTextView) { self.parent = parent }
+
+        func textViewDidChange(_ tv: UITextView) {
+            lastKnownText = tv.text ?? ""
+            parent.text = lastKnownText
+            reportHeight(tv)
+        }
+
+        func reportHeight(_ tv: UITextView) {
+            let fitting = tv.sizeThatFits(CGSize(width: tv.bounds.width, height: .greatestFiniteMagnitude))
+            let clamped = min(max(fitting.height, 36), 170)
+            if abs(clamped - parent.height) > 0.5 {
+                DispatchQueue.main.async { self.parent.height = clamped }
+            }
+        }
     }
 }
