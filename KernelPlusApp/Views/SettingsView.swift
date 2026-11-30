@@ -14,6 +14,7 @@ struct SettingsView: View {
                 }
                 Section {
                     Toggle("開発者モード", isOn: $vm.settings.devMode)
+                    Toggle("JavaScriptを自動実行", isOn: $vm.settings.autoRunJS)
                 } header: { Text("コード生成") } footer: {
                     Text("Coder系モデル使用時に、コード特化の指示（簡潔に・コード優先・Web検索結果を活用）を自動で追加します。")
                 }
