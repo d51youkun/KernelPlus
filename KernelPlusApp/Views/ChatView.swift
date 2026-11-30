@@ -62,7 +62,6 @@ struct ChatView: View {
                 }
             }
         }
-        .task(id: vm.selectedId) { vm.warmUp() }
         .sheet(isPresented: $showConvSettings) { ConversationSettingsView() }
         .sheet(item: Binding(get: { exportURL.map { ExportItem(url: $0) } }, set: { exportURL = $0?.url })) { item in
             ShareSheetView(url: item.url)
