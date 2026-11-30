@@ -21,6 +21,7 @@ static NSErrorDomain const KPErrorDomain = @"com.kernelplus.LlamaError";
     llama_context *_ctx;
     dispatch_queue_t _queue;
     std::atomic<bool> _cancel;
+    std::vector<llama_token> _kvTokens; // tokens currently represented in the KV cache
     int32_t _contextLength, _nGpuLayers, _topK, _maxNewTokens;
     float _temperature, _topP;
 }
@@ -65,6 +66,7 @@ static NSErrorDomain const KPErrorDomain = @"com.kernelplus.LlamaError";
     cp.n_threads_batch = (int32_t)[[NSProcessInfo processInfo] activeProcessorCount];
     cp.flash_attn_type = LLAMA_FLASH_ATTN_TYPE_ENABLED;
     cp.offload_kqv = true;
+    _kvTokens.clear();
     _ctx = llama_new_context_with_model(_model, cp);
     if (!_ctx) {
         llama_model_free(_model); _model = nullptr;
@@ -77,6 +79,7 @@ static NSErrorDomain const KPErrorDomain = @"com.kernelplus.LlamaError";
     _cancel = true;
     if (_queue) dispatch_sync(_queue, ^{});
     _cancel = false;
+    _kvTokens.clear();
     if (_ctx) { llama_free(_ctx); _ctx = nullptr; }
     if (_model) { llama_model_free(_model); _model = nullptr; }
 }
@@ -113,9 +116,21 @@ static NSErrorDomain const KPErrorDomain = @"com.kernelplus.LlamaError";
     int32_t n = llama_tokenize(vocab, prompt.c_str(), (int32_t)prompt.size(), tokens.data(), (int32_t)tokens.size(), true, true);
     if (n < 0) { callback(nil, YES, [NSError errorWithDomain:KPErrorDomain code:102 userInfo:@{NSLocalizedDescriptionKey: @"トークナイズに失敗しました"}]); return; }
     tokens.resize(n);
-    llama_memory_clear(llama_get_memory(_ctx), true);
-    llama_batch batch = llama_batch_get_one(tokens.data(), n);
+    // KV prefix reuse: keep the longest token prefix already present in
+    // the KV cache from the previous generation and decode only the
+    // suffix, so follow-up messages start generating almost instantly
+    // instead of re-processing the whole conversation history.
+    size_t prefix = 0;
+    while (prefix < tokens.size() && prefix < _kvTokens.size() && tokens[prefix] == _kvTokens[prefix]) prefix++;
+    if (prefix == tokens.size()) prefix = tokens.size() - 1; // keep >= 1 token to decode (logits)
+    llama_memory_t mem = llama_get_memory(_ctx);
+    if (prefix == 0 || !llama_memory_seq_rm(mem, 0, (llama_pos)prefix, -1)) {
+        llama_memory_clear(mem, true);
+        prefix = 0;
+    }
+    llama_batch batch = llama_batch_get_one(tokens.data() + prefix, (int32_t)(tokens.size() - prefix));
     if (llama_decode(_ctx, batch) != 0) { callback(nil, YES, [NSError errorWithDomain:KPErrorDomain code:103 userInfo:@{NSLocalizedDescriptionKey: @"プロンプトのデコードに失敗しました"}]); return; }
+    _kvTokens = tokens;
     llama_sampler *smpl = llama_sampler_chain_init(llama_sampler_chain_default_params());
     llama_sampler_chain_add(smpl, llama_sampler_init_top_k(_topK));
     llama_sampler_chain_add(smpl, llama_sampler_init_top_p(_topP, 1));
@@ -134,6 +149,7 @@ static NSErrorDomain const KPErrorDomain = @"com.kernelplus.LlamaError";
         if (s) { callback(s, NO, nil); pending.clear(); }
         batch = llama_batch_get_one(&tok, 1);
         if (llama_decode(_ctx, batch) != 0) break;
+        _kvTokens.push_back(tok);
         nCur++; remaining--;
     }
     if (!pending.empty()) { NSString *s = [NSString stringWithUTF8String:pending.c_str()]; if (s) callback(s, NO, nil); }
