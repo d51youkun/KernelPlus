@@ -8,6 +8,11 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 Section {
+                    TextField("AIの名前", text: $vm.settings.aiName)
+                } header: { Text("AI") } footer: {
+                    Text("アシスタントの表示名です。会話画面と書き出しに使われます。")
+                }
+                Section {
                     Toggle("メモリを使う", isOn: $vm.settings.useMemory)
                     ForEach(memory.items, id: \.self) { item in Text(item).font(.subheadline) }
                         .onDelete { memory.remove(at: $0) }
