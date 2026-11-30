@@ -182,42 +182,81 @@ final class ChatViewModel: ObservableObject {
         guard let conv = selected, let model = activeModel(for: conv) else { statusText = "先にモデルをダウンロードしてください（左下のモデル管理から）"; return }
         isGenerating = true; statusText = "モデル読み込み中…"
         generationTask = Task {
-            do {
-                try await llama.loadModel(model, params: settings.params)
-                statusText = nil
-                guard let current = selected else { return }
-                var systemContent = current.systemPrompt
-                if settings.useMemory { systemContent += memory.promptBlock }
-                if settings.devMode, model.fileName.lowercased().contains("coder") || model.sourceURL.lowercased().contains("coder") {
-                    systemContent += "\n\n" + Self.developerPersona
-                }
-                if settings.webSearch, let q = current.messages.last(where: { $0.role == .user })?.content {
-                    statusText = "Webで検索中…"
-                    let results = await WebSearchService.search(String(q.prefix(200)))
-                    if !results.isEmpty {
-                        systemContent += "\n\n" + WebSearchService.contextBlock(results)
-                    }
-                    statusText = nil
-                }
-                var payload: [[String: String]] = [["role": "system", "content": systemContent]]
-                for m in current.messages.dropLast() where m.role != .system { payload.append(["role": m.role.rawValue, "content": m.content]) }
-                let stream = llama.generate(messages: payload)
-                // Show every piece the moment it arrives: the streaming
-                // row is the only observer, so per-token updates are
-                // cheap and the answer appears as it is generated.
-                streaming.text = ""
-                for try await piece in stream {
-                    if Task.isCancelled { break }
-                    streaming.text += piece
-                }
-                commitStreaming()
-            } catch {
-                commitStreaming()
-                statusText = "エラー: " + error.localizedDescription
-            }
+            await performGeneration(model: model, roundsLeft: 3)
             llama.generationFinished(); isGenerating = false
         }
     }
+
+    /// One generation pass. In developer mode, if the reply contains
+    /// JavaScript blocks and auto-run is on, the code is executed in a
+    /// sandbox, the output is appended to the conversation, and the
+    /// model continues with the result (up to roundsLeft times).
+    private func performGeneration(model: ModelEntry, roundsLeft: Int) async {
+        do {
+            try await llama.loadModel(model, params: settings.params)
+            statusText = nil
+            guard let current = selected else { return }
+            var systemContent = current.systemPrompt
+            if settings.useMemory { systemContent += memory.promptBlock }
+            if settings.devMode, model.fileName.lowercased().contains("coder") || model.sourceURL.lowercased().contains("coder") {
+                systemContent += "\n\n" + Self.developerPersona
+                if settings.autoRunJS { systemContent += "\n\n" + Self.jsToolNote }
+            }
+            if settings.webSearch, let q = current.messages.last(where: { $0.role == .user })?.content {
+                statusText = "Webで検索中…"
+                let results = await WebSearchService.search(String(q.prefix(200)))
+                if !results.isEmpty {
+                    systemContent += "\n\n" + WebSearchService.contextBlock(results)
+                }
+                statusText = nil
+            }
+            var payload: [[String: String]] = [["role": "system", "content": systemContent]]
+            for m in current.messages.dropLast() where m.role != .system { payload.append(["role": m.role.rawValue, "content": m.content]) }
+            let stream = llama.generate(messages: payload)
+            // Show every piece the moment it arrives: the streaming
+            // row is the only observer, so per-token updates are
+            // cheap and the answer appears as it is generated.
+            streaming.text = ""
+            for try await piece in stream {
+                if Task.isCancelled { break }
+                streaming.text += piece
+            }
+            commitStreaming()
+            if roundsLeft > 0, settings.devMode, settings.autoRunJS, !Task.isCancelled,
+               let reply = selected?.messages.last(where: { $0.role == .assistant })?.content,
+               let code = Self.extractJavaScript(from: reply) {
+                statusText = "JavaScriptを実行中…"
+                let output = await JavaScriptRunner.run(code)
+                statusText = nil
+                updateSelected { c in
+                    c.messages.append(Message(role: .user, content: "[JavaScript実行結果]\n```\n" + output + "\n```"))
+                    c.messages.append(Message(role: .assistant, content: ""))
+                }
+                await performGeneration(model: model, roundsLeft: roundsLeft - 1)
+            }
+        } catch {
+            commitStreaming()
+            statusText = "エラー: " + error.localizedDescription
+        }
+    }
+
+    /// All ```js / ```javascript fenced blocks in a reply, joined.
+    static func extractJavaScript(from text: String) -> String? {
+        guard let re = try? NSRegularExpression(pattern: "```(?:js|javascript)[^\\S\\n]*\\n(.*?)```", options: [.dotMatchesLineSeparators]) else { return nil }
+        let ns = text as NSString
+        var blocks: [String] = []
+        for m in re.matches(in: text, range: NSRange(location: 0, length: ns.length)) where m.numberOfRanges > 1 {
+            let code = ns.substring(with: m.range(at: 1)).trimmingCharacters(in: .whitespacesAndNewlines)
+            if !code.isEmpty { blocks.append(code) }
+        }
+        guard !blocks.isEmpty else { return nil }
+        return String(blocks.joined(separator: "\n").prefix(8000))
+    }
+
+    static let jsToolNote = """
+        [Tool: JavaScript execution]
+        You can run JavaScript: when a computation, data processing, or verification is needed, include a ```js code block in your reply. It is executed automatically in a sandbox (no network or file access; console.log output and the final expression value are returned to you), and you then continue with the result. Keep scripts short and self-contained.
+        """
     /// Moves the streamed text into the last assistant message and
     /// persists (updateSelected saves). Called once per generation.
     private func commitStreaming() {
