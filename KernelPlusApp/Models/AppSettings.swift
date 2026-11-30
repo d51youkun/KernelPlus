@@ -18,8 +18,11 @@ struct AppSettings: Codable, Equatable {
     var webSearch: Bool = false
     /// Display name of the assistant (user-renamable, ChatGPT-style).
     var aiName: String = "KernelPlus"
+    /// Developer mode: Coder models get a direct, code-first persona
+    /// (no refusals/disclaimers) and lean on web search results.
+    var devMode: Bool = true
 
-    enum CodingKeys: String, CodingKey { case params, defaultSystemPrompt, activeModelId, useMemory, webSearch, aiName }
+    enum CodingKeys: String, CodingKey { case params, defaultSystemPrompt, activeModelId, useMemory, webSearch, aiName, devMode }
     init() {}
     // Custom decode so settings saved by older builds (without the
     // newer keys) keep working instead of resetting to defaults.
@@ -31,5 +34,6 @@ struct AppSettings: Codable, Equatable {
         useMemory = try c.decodeIfPresent(Bool.self, forKey: .useMemory) ?? true
         webSearch = try c.decodeIfPresent(Bool.self, forKey: .webSearch) ?? false
         aiName = try c.decodeIfPresent(String.self, forKey: .aiName) ?? "KernelPlus"
+        devMode = try c.decodeIfPresent(Bool.self, forKey: .devMode) ?? true
     }
 }
