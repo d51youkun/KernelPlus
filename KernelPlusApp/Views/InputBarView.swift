@@ -128,13 +128,25 @@ struct GrowingTextView: UIViewRepresentable {
     /// content. No height state and no async dispatches per keystroke.
     func sizeThatFits(_ proposal: ProposedViewSize, uiView tv: UITextView, context: Context) -> CGSize? {
         let width = proposal.width ?? 200
+        let c = context.coordinator
+        // SwiftUI re-asks for the size many times per layout pass (and
+        // during the keyboard animation); measuring the text view is a
+        // full TextKit layout, so cache by (text, width).
+        if c.measuredText == tv.text, c.measuredWidth == width, let size = c.measuredSize {
+            return size
+        }
         let fitting = tv.sizeThatFits(CGSize(width: width, height: .greatestFiniteMagnitude))
-        return CGSize(width: width, height: min(max(fitting.height, 36), 170))
+        let size = CGSize(width: width, height: min(max(fitting.height, 36), 170))
+        c.measuredText = tv.text; c.measuredWidth = width; c.measuredSize = size
+        return size
     }
 
     final class Coordinator: NSObject, UITextViewDelegate {
         let parent: GrowingTextView
         var lastKnownText: String = ""
+        var measuredText: String?
+        var measuredWidth: CGFloat = 0
+        var measuredSize: CGSize?
         init(_ parent: GrowingTextView) { self.parent = parent }
 
         func textViewDidChange(_ tv: UITextView) {
