@@ -55,6 +55,8 @@ struct ChatView: View {
             ToolbarItem(placement: .primaryAction) {
                 if let conv = vm.selected {
                     Menu {
+                        Toggle("Web検索", isOn: $vm.settings.webSearch)
+                        Divider()
                         Button { showConvSettings = true } label: { Label("会話の設定", systemImage: "slider.horizontal.3") }
                         Button { vm.extractMemories() } label: { Label("この会話からメモリを抽出", systemImage: "brain") }
                         Button { exportURL = vm.exportMarkdown(conv) } label: { Label("Markdownで書き出し", systemImage: "square.and.arrow.up") }
