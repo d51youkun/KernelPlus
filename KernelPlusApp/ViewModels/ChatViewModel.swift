@@ -31,7 +31,18 @@ final class ChatViewModel: ObservableObject {
     let memory = MemoryStore.shared
 
     var selected: Conversation? { conversations.first { $0.id == selectedId } }
-    init() { load(); if conversations.isEmpty { newConversation() } }
+    init() {
+        load()
+        // Web search was requested explicitly by the user: enable it
+        // once for existing installs too (it used to default to off and
+        // its only switch was buried in Settings).
+        if !UserDefaults.standard.bool(forKey: "kp.wsEnabled.v2") {
+            settings.webSearch = true
+            UserDefaults.standard.set(true, forKey: "kp.wsEnabled.v2")
+            save()
+        }
+        if conversations.isEmpty { newConversation() }
+    }
 
     // MARK: conversations
     func newConversation() {
@@ -168,9 +179,13 @@ final class ChatViewModel: ObservableObject {
                 guard let current = selected else { return }
                 var systemContent = current.systemPrompt
                 if settings.useMemory { systemContent += memory.promptBlock }
-                if settings.webSearch, let q = current.messages.last(where: { $0.role == .user })?.content,
-                   let results = await WebSearchService.search(q) {
-                    systemContent += "\n\n[Web search results - reference]\n" + results
+                if settings.webSearch, let q = current.messages.last(where: { $0.role == .user })?.content {
+                    statusText = "Webで検索中…"
+                    let results = await WebSearchService.search(String(q.prefix(200)))
+                    if !results.isEmpty {
+                        systemContent += "\n\n" + WebSearchService.contextBlock(results)
+                    }
+                    statusText = nil
                 }
                 var payload: [[String: String]] = [["role": "system", "content": systemContent]]
                 for m in current.messages.dropLast() where m.role != .system { payload.append(["role": m.role.rawValue, "content": m.content]) }
