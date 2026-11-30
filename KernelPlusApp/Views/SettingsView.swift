@@ -13,6 +13,11 @@ struct SettingsView: View {
                     Text("アシスタントの表示名です。会話画面と書き出しに使われます。")
                 }
                 Section {
+                    Toggle("開発者モード", isOn: $vm.settings.devMode)
+                } header: { Text("コード生成") } footer: {
+                    Text("Coder系モデル使用時に、コード特化の指示（簡潔に・コード優先・Web検索結果を活用）を自動で追加します。")
+                }
+                Section {
                     Toggle("メモリを使う", isOn: $vm.settings.useMemory)
                     ForEach(memory.items, id: \.self) { item in Text(item).font(.subheadline) }
                         .onDelete { memory.remove(at: $0) }
