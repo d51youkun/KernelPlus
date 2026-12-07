@@ -192,12 +192,16 @@ def main():
         packing=use_unsloth,         # Unsloth packing: no padding waste
         optim="paged_adamw_8bit",
     )
-    # Tesla T4 (Turing) has no bf16; use fp16 there, bf16 on Ampere+.
+    # Tesla T4 (Turing) has no bf16, and its fp16 path is also broken for
+    # this model: the AMP GradScaler's unscale op is not implemented for
+    # the BFloat16 grads the 4-bit load produces on sm75. On non-bf16 GPUs
+    # train in pure float32 (no GradScaler) and skip grad clipping, whose
+    # foreach ops hit the same gap.
     import torch as _torch
     if _torch.cuda.is_available() and _torch.cuda.is_bf16_supported():
         sft_kwargs["bf16"] = True
     else:
-        sft_kwargs["fp16"] = True
+        sft_kwargs["max_grad_norm"] = 0.0
     if "warmup_ratio" in sft_fields:
         sft_kwargs["warmup_ratio"] = args.warmup_ratio
     elif "warmup_steps" in sft_fields:
