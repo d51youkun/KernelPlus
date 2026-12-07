@@ -1,0 +1,51 @@
+name: Build sdcpp engine (img2img)
+
+# Builds the self-hosted stable-diffusion.cpp engine (with the KernelPlus
+# img2img bridge) into sdcpp.xcframework and publishes it as the
+# "sdcpp-kp1" release asset that scripts/fetch_sd.sh downloads.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-sdcpp:
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - name: Checkout KernelPlus
+        uses: actions/checkout@v4
+
+      - name: Fetch pinned stable-diffusion.cpp fork
+        run: |
+          mkdir -p native/sdcpp/vendor/sd-cpp
+          cd native/sdcpp/vendor/sd-cpp
+          git init -q
+          git remote add origin https://github.com/haplollc/stable-diffusion.cpp.git
+          git fetch -q --depth 1 origin 9caad4d6c59f46615c21962fc349d67877c9213d
+          git checkout -q FETCH_HEAD
+          git log --oneline -1
+
+      - name: Install build tools
+        run: |
+          which ninja || brew install ninja
+          which cmake || brew install cmake
+
+      - name: Build xcframework
+        run: bash native/sdcpp/build-xcframework.sh ios
+
+      - name: Package and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd Frameworks
+          rm -f sdcpp.xcframework.zip
+          zip -qry sdcpp.xcframework.zip sdcpp.xcframework
+          SHA=$(shasum -a 256 sdcpp.xcframework.zip | awk '{print $1}')
+          echo "SHA256=$SHA" | tee "$GITHUB_STEP_SUMMARY"
+          ls -lh sdcpp.xcframework.zip
+          gh release delete sdcpp-kp1 --yes || true
+          gh release create sdcpp-kp1 sdcpp.xcframework.zip \
+            --title "sdcpp engine kp1 (img2img)" \
+            --notes "Self-built sdcpp.xcframework with KernelPlus img2img bridge. sha256: $SHA"
