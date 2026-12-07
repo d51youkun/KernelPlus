@@ -33,7 +33,7 @@ struct ChatView: View {
                         Label("再生成", systemImage: "arrow.clockwise")
                             .font(.subheadline)
                             .padding(.horizontal, 12).padding(.vertical, 6)
-                            .background(Color.primary.opacity(0.06), in: Capsule())
+                            .liquidGlassCapsule(interactive: true)
                     }
                     .buttonStyle(.plain)
                     .padding(.top, 6)
@@ -87,6 +87,8 @@ struct ChatView: View {
                     .font(.body.weight(.semibold)).foregroundStyle(.primary).lineLimit(1)
                 Image(systemName: "chevron.down").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
             }
+            .padding(.horizontal, 12).padding(.vertical, 6)
+            .liquidGlassCapsule(interactive: true)
         }
     }
 
@@ -105,7 +107,7 @@ struct ChatView: View {
                     Button { vm.send(s.prompt) } label: {
                         HStack { Text(s.title); Spacer(); Image(systemName: "arrow.up.left").foregroundStyle(.secondary) }
                             .padding(.horizontal, 14).padding(.vertical, 12)
-                            .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 14))
+                            .liquidGlass(cornerRadius: 14, interactive: true)
                     }
                     .buttonStyle(.plain)
                 }
