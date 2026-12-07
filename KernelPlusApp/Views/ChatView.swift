@@ -38,7 +38,7 @@ struct ChatView: View {
                     .buttonStyle(.plain)
                     .padding(.top, 6)
                 }
-                if let s = vm.statusText {
+                if !vm.isGenerating, let s = vm.statusText {
                     Text(s).font(.footnote).foregroundStyle(.secondary)
                         .padding(.horizontal).padding(.top, 4)
                 }
@@ -120,6 +120,9 @@ struct ChatView: View {
 
     private func composer(conv: Conversation) -> some View {
         VStack(spacing: 6) {
+            if vm.isGenerating {
+                GeneratingBarView(status: vm.statusText, onStop: { vm.cancelGeneration() })
+            }
             InputBarView(isGenerating: vm.isGenerating,
                          onSend: { vm.send($0) },
                          onStop: { vm.cancelGeneration() },
@@ -132,6 +135,35 @@ struct ChatView: View {
         .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 6)
     }
 }
+/// Always-visible "the AI is alive" bar shown above the composer
+/// while generating: spinner, current phase, elapsed seconds, and a
+/// labeled stop button (the composer's icon-only stop was too easy
+/// to miss, and a long model load looked like a freeze).
+private struct GeneratingBarView: View {
+    let status: String?
+    let onStop: () -> Void
+    @State private var started = Date()
+    var body: some View {
+        HStack(spacing: 8) {
+            ProgressView()
+            TimelineView(.periodic(from: started, by: 1)) { ctx in
+                let elapsed = max(0, Int(ctx.date.timeIntervalSince(started)))
+                Text("\(status ?? "生成中…")（\(elapsed)秒）")
+                    .font(.subheadline)
+                    .lineLimit(1)
+            }
+            Spacer()
+            Button(role: .destructive, action: onStop) {
+                Label("停止", systemImage: "stop.circle.fill")
+                    .font(.subheadline.weight(.semibold))
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(.horizontal, 12).padding(.vertical, 8)
+        .liquidGlass(cornerRadius: 16)
+    }
+}
+
 /// The scrolling message list. While generating, the in-progress
 /// reply is rendered by StreamingRowView (observing StreamingState
 /// only), so token updates never re-render this list or the sidebar.
