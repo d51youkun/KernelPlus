@@ -1,0 +1,4 @@
+module CMirage {
+    header "MirageC.h"
+    export *
+}
