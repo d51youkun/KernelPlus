@@ -37,7 +37,7 @@ struct PresetModel: Identifiable {
         .init(name: "Dolphin 3.0 Llama 3.1 8B (Q4_K_M)", url: "https://huggingface.co/bartowski/Dolphin3.0-Llama3.1-8B-GGUF/resolve/main/Dolphin3.0-Llama3.1-8B-Q4_K_M.gguf", note: "検閲なし（アンセンサード）・約4.9GB", categories: [.chat, .uncensored]),
         .init(name: "Qwen3-8B 検閲なし v2 (Q4_K_M)", url: "https://huggingface.co/mradermacher/Huihui-Qwen3-8B-abliterated-v2-GGUF/resolve/main/Huihui-Qwen3-8B-abliterated-v2.Q4_K_M.gguf", note: "Qwen3-8Bの検閲なし版・思考モード対応・約5.0GB", categories: [.uncensored, .chat, .web]),
         .init(name: "Qwen2.5-Coder 7B 検閲なし (Q4_K_M)", url: "https://huggingface.co/bartowski/Qwen2.5-Coder-7B-Instruct-abliterated-GGUF/resolve/main/Qwen2.5-Coder-7B-Instruct-abliterated-Q4_K_M.gguf", note: "コード生成特化・検閲なし・アプリ開発向け・約4.7GB", categories: [.code, .uncensored]),
-        .init(name: "FLUX Prompt 3B (Q5_K_M)", url: "https://huggingface.co/MaziyarPanahi/llm_3_2_flux_prompt-GGUF/resolve/main/llm_3_2_flux_prompt.Q5_K_M.gguf", note: "画像生成プロンプト特化（FLUX用）・約2.3GB", categories: [.image]),
+        .init(name: "FLUX Prompt 3B (Q5_K_M)", url: "https://huggingface.co/MaziyarPanahi/llm_3_2_flux_prompt-GGUF/resolve/main/llm_3_2_flux_prompt.Q5_K_M.gguf", note: "プロンプト作成専用（絵そのものはサイドバーの「画像生成」で）・約2.3GB", categories: [.image]),
         .init(name: "Qwen3-4B (Q4_K_M)", url: "https://huggingface.co/bartowski/Qwen_Qwen3-4B-GGUF/resolve/main/Qwen_Qwen3-4B-Q4_K_M.gguf", note: "軽くて速い・普段使い向け・約2.5GB", categories: [.light, .chat]),
         .init(name: "Gemma 3 4B (Q4_K_M)", url: "https://huggingface.co/bartowski/google_gemma-3-4b-it-GGUF/resolve/main/google_gemma-3-4b-it-Q4_K_M.gguf", note: "Google製・軽量・約2.5GB", categories: [.light, .chat]),
     ]
