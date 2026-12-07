@@ -26,6 +26,10 @@ jobs:
           git fetch -q --depth 1 origin 9caad4d6c59f46615c21962fc349d67877c9213d
           git checkout -q FETCH_HEAD
           git log --oneline -1
+          # ggml is a submodule of the fork; without it cmake configure
+          # fails (ggml/CMakeLists.txt missing).
+          git submodule update --init --recursive
+          ls ggml/CMakeLists.txt
 
       - name: Install build tools
         run: |
