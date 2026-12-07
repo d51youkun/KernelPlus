@@ -1,4 +1,5 @@
 import SwiftUI
+import PhotosUI
 /// ChatGPT-for-iPad style chat screen: model picker in the top bar,
 /// a centered reading column, a greeting + suggestion chips when the
 /// conversation is empty, and a floating composer at the bottom.
@@ -6,6 +7,7 @@ struct ChatView: View {
     @EnvironmentObject var vm: ChatViewModel
     @State private var showConvSettings = false
     @State private var exportURL: URL?
+    @State private var basePhotoItem: PhotosPickerItem?
 
     private let suggestions: [(title: String, prompt: String)] = [
         ("アイデアを出す", "面白いアプリのアイデアを5つ提案して"),
@@ -122,6 +124,44 @@ struct ChatView: View {
         VStack(spacing: 6) {
             if vm.isGenerating {
                 GeneratingBarView(status: vm.statusText, onStop: { vm.cancelGeneration() })
+            }
+            if vm.imageMode {
+                HStack(spacing: 10) {
+                    PhotosPicker(selection: $basePhotoItem, matching: .images) {
+                        Label("元画像", systemImage: "photo.badge.plus")
+                            .font(.subheadline)
+                    }
+                    if let img = vm.chatBaseImage {
+                        Image(uiImage: img)
+                            .resizable().scaledToFill()
+                            .frame(width: 34, height: 34)
+                            .clipShape(RoundedRectangle(cornerRadius: 8))
+                        Text("変化")
+                            .font(.caption).foregroundStyle(.secondary)
+                        Slider(value: $vm.chatStrength, in: 0.1...1.0)
+                            .frame(width: 110)
+                        Text("\(Int(vm.chatStrength * 100))%")
+                            .font(.caption).foregroundStyle(.secondary)
+                        Button { vm.chatBaseImage = nil } label: {
+                            Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
+                        }
+                        .buttonStyle(.plain)
+                    } else {
+                        Text("選ぶと、その写真をもとに生成します")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                }
+                .padding(.horizontal, 4)
+                .onChange(of: basePhotoItem) { _, item in
+                    guard let item else { return }
+                    Task {
+                        if let data = try? await item.loadTransferable(type: Data.self),
+                           let ui = UIImage(data: data) {
+                            vm.chatBaseImage = ui
+                        }
+                    }
+                }
             }
             InputBarView(isGenerating: vm.isGenerating,
                          onSend: { vm.send($0) },
