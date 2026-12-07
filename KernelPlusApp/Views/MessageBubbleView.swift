@@ -36,6 +36,12 @@ struct MessageBubbleView: View {
                 }
                 VStack(alignment: .leading, spacing: 2) {
                     Text(assistantName).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                    if let name = message.imageFileName, let img = Self.chatImage(named: name) {
+                        Image(uiImage: img)
+                            .resizable().scaledToFit()
+                            .frame(maxWidth: 360, maxHeight: 360)
+                            .clipShape(RoundedRectangle(cornerRadius: 12))
+                    }
                     Group {
                         if streaming {
                             Text(displayContent.isEmpty ? " " : displayContent)
@@ -52,6 +58,15 @@ struct MessageBubbleView: View {
                 }
             }
         }
+    }
+
+    private static let chatImageCache = NSCache<NSString, UIImage>()
+    private static func chatImage(named name: String) -> UIImage? {
+        if let hit = chatImageCache.object(forKey: name as NSString) { return hit }
+        let url = ChatViewModel.chatImagesDirectory.appendingPathComponent(name)
+        guard let img = UIImage(contentsOfFile: url.path) else { return nil }
+        chatImageCache.setObject(img, forKey: name as NSString)
+        return img
     }
 }
 
