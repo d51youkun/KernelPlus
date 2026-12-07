@@ -200,7 +200,12 @@ def main():
     import torch as _torch
     if _torch.cuda.is_available() and _torch.cuda.is_bf16_supported():
         sft_kwargs["bf16"] = True
+        sft_kwargs["fp16"] = False
     else:
+        # Both flags must be set explicitly: TRL's SFTConfig auto-derives
+        # bf16=True when neither flag is given, which T4 then rejects.
+        sft_kwargs["bf16"] = False
+        sft_kwargs["fp16"] = False
         sft_kwargs["max_grad_norm"] = 0.0
     if "warmup_ratio" in sft_fields:
         sft_kwargs["warmup_ratio"] = args.warmup_ratio
