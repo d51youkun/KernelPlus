@@ -11,37 +11,50 @@ struct ImageGenView: View {
     var body: some View {
         NavigationStack {
             List {
+                if service.downloadingName != nil {
+                    Section("ダウンロード中") {
+                        ProgressView(value: service.downloadProgress) { Text("\(Int(service.downloadProgress * 100))%") }
+                        Button("キャンセル", role: .destructive) { service.cancelDownload() }
+                    }
+                }
                 Section("画像モデル") {
                     ForEach(ImagePreset.all) { preset in
-                        HStack {
-                            VStack(alignment: .leading) {
-                                Text(preset.name)
-                                Text(preset.note).font(.caption).foregroundStyle(.secondary)
-                            }
-                            Spacer()
-                            if service.localFiles.contains(preset.fileName) {
+                        if service.localFiles.contains(preset.fileName) {
+                            HStack {
+                                VStack(alignment: .leading) {
+                                    Text(preset.name)
+                                    Text(preset.note).font(.caption).foregroundStyle(.secondary)
+                                }
+                                Spacer()
                                 if selectedFile == preset.fileName {
                                     Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
                                 }
-                            } else if service.downloadingName == preset.fileName {
-                                ProgressView(value: service.downloadProgress) { Text("\(Int(service.downloadProgress * 100))%") }
-                                    .frame(width: 90)
-                            } else {
-                                Button("ダウンロード") { service.download(preset) }
-                                    .disabled(service.downloadingName != nil)
                             }
-                        }
-                        .contentShape(Rectangle())
-                        .onTapGesture {
-                            if service.localFiles.contains(preset.fileName) { selectedFile = preset.fileName }
-                        }
-                        .swipeActions {
-                            if service.localFiles.contains(preset.fileName) {
+                            .contentShape(Rectangle())
+                            .onTapGesture { selectedFile = preset.fileName }
+                            .swipeActions {
                                 Button(role: .destructive) {
                                     service.delete(fileName: preset.fileName)
                                     if selectedFile == preset.fileName { selectedFile = nil }
                                 } label: { Label("削除", systemImage: "trash") }
                             }
+                        } else {
+                            Button { service.download(preset) } label: {
+                                HStack {
+                                    VStack(alignment: .leading) {
+                                        Text(preset.name).foregroundStyle(.primary)
+                                        Text(preset.note).font(.caption).foregroundStyle(.secondary)
+                                    }
+                                    Spacer()
+                                    if service.downloadingName == preset.fileName {
+                                        Text("\(Int(service.downloadProgress * 100))%").foregroundStyle(.secondary)
+                                    } else {
+                                        Text("ダウンロード").foregroundStyle(Color.accentColor)
+                                    }
+                                }
+                            }
+                            .buttonStyle(.plain)
+                            .disabled(service.downloadingName != nil)
                         }
                     }
                 }
