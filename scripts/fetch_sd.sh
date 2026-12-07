@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Downloads the pinned sdcpp (stable-diffusion.cpp) prebuilt xcframework
-# from haplollc/Mirage releases. The framework exposes the small MirageC
-# shim API and is built symbol-isolated so it can coexist with
-# llama.xcframework's ggml in the same app.
+# Downloads the pinned sdcpp (stable-diffusion.cpp) xcframework built by
+# this repo's build-sdcpp workflow (release tag sdcpp-kp1). It carries the
+# KernelPlus bridge with img2img support, and is symbol-localized so it
+# can coexist with llama.xcframework's ggml in the same app.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-TAG="sdcpp-2026-08-27"
-URL="https://github.com/haplollc/Mirage/releases/download/${TAG}/sdcpp.xcframework.zip"
-SHA256="f56d84fa1d15baaa440507a7905f00fed28e7683ecf47b3af0aa05f53d4c0b94"
+TAG="sdcpp-kp1"
+URL="https://github.com/d51youkun/KernelPlus/releases/download/${TAG}/sdcpp.xcframework.zip"
+SHA256="90f80b931122b23b4646d59ee1745e1dbf362737d8a3507d38f4a53dde19aaec"
 DEST="$ROOT/Frameworks/sdcpp.xcframework"
 if [ -d "$DEST" ]; then echo "sdcpp.xcframework already present"; exit 0; fi
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
