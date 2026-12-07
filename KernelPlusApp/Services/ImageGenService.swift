@@ -44,14 +44,14 @@ final class ImageGenService: NSObject, ObservableObject {
         return dir
     }
 
-    private var session: URLSession!
+    private var session: URLSession?
+    private var downloadTask: URLSessionDownloadTask?
     private final class PendingBox: @unchecked Sendable { var fileName = "" }
     private let pending = PendingBox()
     private let progressBox = SDProgressBox()
 
     override init() {
         super.init()
-        session = URLSession(configuration: .default, delegate: self, delegateQueue: nil)
         refreshLocal()
     }
 
@@ -60,13 +60,27 @@ final class ImageGenService: NSObject, ObservableObject {
         localFiles = files.filter { $0.hasSuffix(".gguf") || $0.hasSuffix(".safetensors") }.sorted()
     }
 
+    /// Same download shape as ModelManager (which works on device):
+    /// a fresh session per download, delegate callbacks on the main
+    /// queue, and the finished file moved synchronously.
     func download(_ preset: ImagePreset) {
         guard downloadingName == nil, let url = URL(string: preset.url) else { return }
         errorText = nil
         pending.fileName = preset.fileName
         downloadingName = preset.fileName
         downloadProgress = 0
-        session.downloadTask(with: url).resume()
+        let config = URLSessionConfiguration.default
+        session = URLSession(configuration: config, delegate: self, delegateQueue: .main)
+        downloadTask = session?.downloadTask(with: url)
+        downloadTask?.resume()
+    }
+
+    func cancelDownload() {
+        downloadTask?.cancel()
+        downloadTask = nil
+        session?.invalidateAndCancel()
+        session = nil
+        downloadingName = nil
     }
 
     func delete(fileName: String) {
@@ -162,20 +176,30 @@ final class ImageGenService: NSObject, ObservableObject {
 }
 
 extension ImageGenService: URLSessionDownloadDelegate {
-    func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
+    nonisolated func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
         // Move synchronously: the temp file is deleted when this returns.
         let dest = Self.modelsDirectory.appendingPathComponent(pending.fileName)
         try? FileManager.default.removeItem(at: dest)
         try? FileManager.default.moveItem(at: location, to: dest)
-        DispatchQueue.main.async { self.downloadingName = nil; self.refreshLocal() }
+        DispatchQueue.main.async {
+            self.downloadingName = nil
+            self.downloadTask = nil
+            self.session = nil
+            self.refreshLocal()
+        }
     }
-    func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {
+    nonisolated func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {
         guard totalBytesExpectedToWrite > 0 else { return }
         let f = Double(totalBytesWritten) / Double(totalBytesExpectedToWrite)
         DispatchQueue.main.async { self.downloadProgress = f }
     }
-    func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
-        guard let error else { return }
-        DispatchQueue.main.async { self.downloadingName = nil; self.errorText = error.localizedDescription }
+    nonisolated func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
+        guard let error, (error as NSError).code != NSURLErrorCancelled else { return }
+        DispatchQueue.main.async {
+            self.downloadingName = nil
+            self.downloadTask = nil
+            self.session = nil
+            self.errorText = error.localizedDescription
+        }
     }
 }
