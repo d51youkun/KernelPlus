@@ -18,13 +18,21 @@ struct MessageBubbleView: View {
         if message.role == .user {
             HStack {
                 Spacer(minLength: 90)
-                Text(message.content)
+                VStack(alignment: .trailing, spacing: 6) {
+                    if let name = message.imageFileName, let img = Self.chatImage(named: name) {
+                        Image(uiImage: img)
+                            .resizable().scaledToFit()
+                            .frame(maxWidth: 240, maxHeight: 240)
+                            .clipShape(RoundedRectangle(cornerRadius: 12))
+                    }
+                    Text(message.content)
                     .padding(.horizontal, 14).padding(.vertical, 9)
                     .background(Color.primary.opacity(0.07), in: RoundedRectangle(cornerRadius: 18))
                     .contextMenu {
                         Button { UIPasteboard.general.string = message.content } label: { Label("コピー", systemImage: "doc.on.doc") }
                         Button { vm.editingMessage = message } label: { Label("編集して再送信", systemImage: "pencil") }
                     }
+                }
             }
         } else {
             HStack(alignment: .top, spacing: 10) {
