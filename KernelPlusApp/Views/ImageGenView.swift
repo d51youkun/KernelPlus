@@ -1,11 +1,15 @@
 import SwiftUI
 import Photos
+import PhotosUI
 
 struct ImageGenView: View {
     @ObservedObject private var service = ImageGenService.shared
     @State private var prompt = ""
     @State private var selectedFile: String?
     @State private var savedMessage = ""
+    @State private var basePhotoItem: PhotosPickerItem?
+    @State private var baseImage: UIImage?
+    @State private var strength: Double = 0.65
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -61,13 +65,47 @@ struct ImageGenView: View {
                 if let err = service.errorText {
                     Section { Text(err).foregroundStyle(.red).font(.footnote) }
                 }
+                Section("元画像（任意）") {
+                    if let img = baseImage {
+                        HStack(spacing: 12) {
+                            Image(uiImage: img)
+                                .resizable().scaledToFill()
+                                .frame(width: 56, height: 56)
+                                .clipShape(RoundedRectangle(cornerRadius: 8))
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("この写真をもとに生成します").font(.subheadline)
+                                Button("元画像を外す", role: .destructive) { baseImage = nil }
+                                    .font(.subheadline)
+                            }
+                        }
+                        HStack {
+                            Text("変化の強さ").font(.subheadline)
+                            Slider(value: $strength, in: 0.1...1.0)
+                            Text("\(Int(strength * 100))%").font(.caption).foregroundStyle(.secondary)
+                        }
+                        Text("強いほど元画像から離れてプロンプト寄りに、弱いほど元の写真に近くなります")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                    PhotosPicker(selection: $basePhotoItem, matching: .images) {
+                        Label(baseImage == nil ? "写真を選ぶ" : "写真を変更", systemImage: "photo")
+                    }
+                }
+                .onChange(of: basePhotoItem) { _, item in
+                    guard let item else { return }
+                    Task {
+                        if let data = try? await item.loadTransferable(type: Data.self),
+                           let ui = UIImage(data: data) {
+                            baseImage = ui
+                        }
+                    }
+                }
                 Section("生成") {
                     TextField("作りたい画像の説明（英語がおすすめ）", text: $prompt, axis: .vertical)
                         .lineLimit(2...4)
                     Button {
                         if let f = selectedFile, let p = ImagePreset.all.first(where: { $0.fileName == f }) {
                             savedMessage = ""
-                            service.generate(prompt: prompt, preset: p)
+                            service.generate(prompt: prompt, preset: p, baseImage: baseImage, strength: Float(strength))
                         }
                     } label: {
                         HStack { Image(systemName: "wand.and.stars"); Text("画像を生成") }
