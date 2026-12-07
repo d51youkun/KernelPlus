@@ -122,7 +122,9 @@ struct ChatView: View {
         VStack(spacing: 6) {
             InputBarView(isGenerating: vm.isGenerating,
                          onSend: { vm.send($0) },
-                         onStop: { vm.cancelGeneration() })
+                         onStop: { vm.cancelGeneration() },
+                         isImageMode: vm.imageMode,
+                         onToggleImageMode: { vm.imageMode.toggle() })
             GenerationStatsView(llama: vm.llama, isGenerating: vm.isGenerating)
         }
         .frame(maxWidth: 780)
