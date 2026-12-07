@@ -14,6 +14,8 @@ struct InputBarView: View {
     let isGenerating: Bool
     var onSend: (String) -> Void
     var onStop: () -> Void
+    var isImageMode: Bool = false
+    var onToggleImageMode: () -> Void = {}
     @State private var text = ""
     @StateObject private var speech = SpeechRecognitionService()
     @State private var showImporter = false
@@ -22,6 +24,14 @@ struct InputBarView: View {
 
     var body: some View {
         HStack(alignment: .bottom, spacing: 6) {
+            Button(action: onToggleImageMode) {
+                Image(systemName: isImageMode ? "photo.fill" : "photo")
+                    .font(.system(size: 16))
+                    .foregroundStyle(isImageMode ? Color.accentColor : .secondary)
+                    .frame(width: 32, height: 34)
+                    .background(isImageMode ? Color.accentColor.opacity(0.15) : Color.clear, in: Circle())
+            }
+            .accessibilityLabel("画像生成モード")
             Button { showImporter = true } label: {
                 Image(systemName: "paperclip")
                     .font(.system(size: 16))
@@ -31,7 +41,7 @@ struct InputBarView: View {
             .accessibilityLabel("テキストファイルを添付")
             ZStack(alignment: .topLeading) {
                 if text.isEmpty {
-                    Text("メッセージを入力…")
+                    Text(isImageMode ? "作りたい画像を入力…" : "メッセージを入力…")
                         .foregroundStyle(.secondary)
                         .padding(.leading, 9)
                         .padding(.top, 8)
