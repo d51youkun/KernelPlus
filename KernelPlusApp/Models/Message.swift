@@ -5,4 +5,6 @@ struct Message: Identifiable, Codable, Equatable {
     var role: Role
     var content: String
     var date: Date = Date()
+    /// Generated-image attachment (file name in ChatImages), if any.
+    var imageFileName: String? = nil
 }
