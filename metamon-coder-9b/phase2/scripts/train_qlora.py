@@ -153,12 +153,14 @@ def main():
         from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
         from transformers import AutoModelForCausalLM, BitsAndBytesConfig
 
+        compute_dtype = (torch.bfloat16 if torch.cuda.is_bf16_supported()
+                         else torch.float16)
         bnb = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
-                                 bnb_4bit_compute_dtype=torch.bfloat16,
+                                 bnb_4bit_compute_dtype=compute_dtype,
                                  bnb_4bit_use_double_quant=True)
         model = AutoModelForCausalLM.from_pretrained(
             args.base, quantization_config=bnb, device_map="auto",
-            dtype=torch.bfloat16)
+            dtype=compute_dtype)
         model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
         model = get_peft_model(model, LoraConfig(
             r=args.r, lora_alpha=args.alpha, lora_dropout=0.0, bias="none",
@@ -189,8 +191,13 @@ def main():
         dataset_text_field="text",
         packing=use_unsloth,         # Unsloth packing: no padding waste
         optim="paged_adamw_8bit",
-        bf16=True,
     )
+    # Tesla T4 (Turing) has no bf16; use fp16 there, bf16 on Ampere+.
+    import torch as _torch
+    if _torch.cuda.is_available() and _torch.cuda.is_bf16_supported():
+        sft_kwargs["bf16"] = True
+    else:
+        sft_kwargs["fp16"] = True
     if "warmup_ratio" in sft_fields:
         sft_kwargs["warmup_ratio"] = args.warmup_ratio
     elif "warmup_steps" in sft_fields:
