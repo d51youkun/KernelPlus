@@ -30,11 +30,13 @@ struct ModelManagerView: View {
                     }
                     Text("「ファイル」アプリや共有ストレージにある .gguf を取り込めます").font(.caption).foregroundStyle(.secondary)
                 }
-                Section("おすすめ（Hugging Face）") {
-                    ForEach(PresetModel.all) { preset in
-                        Button { manager.download(from: preset.url) } label: {
-                            VStack(alignment: .leading) { Text(preset.name).foregroundStyle(.primary); Text(preset.note).font(.caption).foregroundStyle(.secondary) }
-                        }.disabled(manager.downloadingName != nil)
+                ForEach(PresetCategory.allCases, id: \.self) { category in
+                    Section(category.title) {
+                        ForEach(PresetModel.inCategory(category)) { preset in
+                            Button { manager.download(from: preset.url) } label: {
+                                VStack(alignment: .leading) { Text(preset.name).foregroundStyle(.primary); Text(preset.note).font(.caption).foregroundStyle(.secondary) }
+                            }.disabled(manager.downloadingName != nil)
+                        }
                     }
                 }
                 Section("ダウンロード済み") {
