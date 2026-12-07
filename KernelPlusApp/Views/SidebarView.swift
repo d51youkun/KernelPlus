@@ -36,7 +36,7 @@ struct SidebarView: View {
                     }
                     .font(.body.weight(.medium))
                     .padding(.horizontal, 12).padding(.vertical, 10)
-                    .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 10))
+                    .liquidGlass(cornerRadius: 10, interactive: true)
                 }
                 .buttonStyle(.plain)
                 Button { vm.newTemporaryConversation() } label: {
@@ -65,7 +65,7 @@ struct SidebarView: View {
                     TextField("チャットを検索", text: $query)
                 }
                 .padding(.horizontal, 12).padding(.vertical, 8)
-                .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 10))
+                .liquidGlass(cornerRadius: 10)
             }
             .padding(12)
 
@@ -107,12 +107,14 @@ struct SidebarView: View {
                 Button { showModels = true } label: {
                     HStack { Image(systemName: "cube.box"); Text("モデル管理") }
                         .padding(.horizontal, 10).padding(.vertical, 8)
+                        .liquidGlassCapsule(interactive: true)
                 }
                 .buttonStyle(.plain)
                 Spacer()
                 Button { showSettings = true } label: {
                     HStack { Image(systemName: "gearshape"); Text("設定") }
                         .padding(.horizontal, 10).padding(.vertical, 8)
+                        .liquidGlassCapsule(interactive: true)
                 }
                 .buttonStyle(.plain)
             }
