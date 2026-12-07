@@ -1,0 +1,12 @@
+# GPU box (Colab / Kaggle / RunPod / Vast) — install in this order.
+# Versions are the known-good Dec-2026-era stack for Unsloth QLoRA;
+# if pip resolves newer majors, pin back to these.
+unsloth
+trl>=0.12
+peft>=0.13
+transformers>=4.46
+datasets>=3.0
+accelerate>=1.0
+bitsandbytes>=0.44
+huggingface_hub
+gguf        # only needed for metadata inspection / repack experiments
