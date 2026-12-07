@@ -6,6 +6,7 @@ struct SidebarView: View {
     @EnvironmentObject var vm: ChatViewModel
     @Binding var showModels: Bool
     @Binding var showSettings: Bool
+    @Binding var showImageGen: Bool
     @State private var query = ""
     @State private var showArchived = false
     @State private var renaming: Conversation?
@@ -44,6 +45,16 @@ struct SidebarView: View {
                         Text("一時チャット")
                         Spacer()
                         Text("保存しない").font(.caption).foregroundStyle(.secondary)
+                    }
+                    .font(.body)
+                    .padding(.horizontal, 12).padding(.vertical, 8)
+                }
+                .buttonStyle(.plain)
+                Button { showImageGen = true } label: {
+                    HStack(spacing: 8) {
+                        Image(systemName: "photo.badge.plus")
+                        Text("画像生成")
+                        Spacer()
                     }
                     .font(.body)
                     .padding(.horizontal, 12).padding(.vertical, 8)
