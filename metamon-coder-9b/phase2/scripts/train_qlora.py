@@ -166,30 +166,52 @@ def main():
             target_modules=["q_proj", "k_proj", "v_proj", "o_proj",
                             "gate_proj", "up_proj", "down_proj"]))
 
+    # trl renames/drops SFTConfig fields between versions (e.g. warmup_ratio
+    # and max_seq_length); build the kwargs defensively so the same script
+    # runs on the trl that Colab happens to install today.
+    import dataclasses
+    import inspect
+
+    sft_fields = {f.name for f in dataclasses.fields(SFTConfig)}
+    sft_kwargs = dict(
+        per_device_train_batch_size=args.batch,
+        gradient_accumulation_steps=args.grad_accum,
+        num_train_epochs=args.epochs,
+        learning_rate=args.lr,
+        lr_scheduler_type="cosine",
+        logging_steps=20,
+        save_strategy="steps",
+        save_steps=args.save_steps,
+        save_total_limit=2,          # Drive space guard
+        output_dir=args.out,
+        report_to="none",
+        seed=args.seed,
+        dataset_text_field="text",
+        packing=use_unsloth,         # Unsloth packing: no padding waste
+        optim="paged_adamw_8bit",
+        bf16=True,
+    )
+    if "warmup_ratio" in sft_fields:
+        sft_kwargs["warmup_ratio"] = args.warmup_ratio
+    elif "warmup_steps" in sft_fields:
+        steps_per_epoch = max(1, len(dataset) // (args.batch * args.grad_accum))
+        sft_kwargs["warmup_steps"] = max(
+            10, int(steps_per_epoch * args.epochs * args.warmup_ratio))
+    if "max_seq_length" in sft_fields:
+        sft_kwargs["max_seq_length"] = args.max_len
+    elif "max_length" in sft_fields:
+        sft_kwargs["max_length"] = args.max_len
+    sft_kwargs = {k: v for k, v in sft_kwargs.items() if k in sft_fields}
+
+    trainer_params = inspect.signature(SFTTrainer.__init__).parameters
+    tok_kw = ({"processing_class": tokenizer}
+              if "processing_class" in trainer_params
+              else {"tokenizer": tokenizer})
     trainer = SFTTrainer(
         model=model,
-        tokenizer=tokenizer,
         train_dataset=dataset,
-        args=SFTConfig(
-            per_device_train_batch_size=args.batch,
-            gradient_accumulation_steps=args.grad_accum,
-            num_train_epochs=args.epochs,
-            learning_rate=args.lr,
-            lr_scheduler_type="cosine",
-            warmup_ratio=args.warmup_ratio,
-            logging_steps=20,
-            save_strategy="steps",
-            save_steps=args.save_steps,
-            save_total_limit=2,          # Drive space guard
-            output_dir=args.out,
-            report_to="none",
-            seed=args.seed,
-            dataset_text_field="text",
-            max_seq_length=args.max_len,
-            packing=use_unsloth,         # Unsloth packing: no padding waste
-            optim="paged_adamw_8bit",
-            bf16=True,
-        ),
+        args=SFTConfig(**sft_kwargs),
+        **tok_kw,
     )
     trainer.train(resume_from_checkpoint=resume_ckpt)
 
