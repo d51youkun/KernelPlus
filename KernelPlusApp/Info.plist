@@ -20,6 +20,7 @@
 	<key>UIRequiresFullScreen</key><false/>
 	<key>NSMicrophoneUsageDescription</key><string>音声入力のためにマイクを使用します</string>
 	<key>NSSpeechRecognitionUsageDescription</key><string>音声をテキストに変換するために音声認識を使用します</string>
+	<key>NSPhotoLibraryAddUsageDescription</key><string>生成した画像を写真に保存するために使用します</string>
 	<key>NSAppTransportSecurity</key>
 	<dict><key>NSAllowsArbitraryLoads</key><true/></dict>
 </dict>
