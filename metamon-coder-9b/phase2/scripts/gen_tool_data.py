@@ -56,6 +56,7 @@ Deterministic with a fixed seed. Pure stdlib — runs anywhere.
 
 import argparse
 import json
+import os
 import random
 import sys
 
@@ -408,6 +409,8 @@ def main():
                     conv = {"messages": conv}
                 rows.append(conv)
     rng.shuffle(rows)
+    parent = os.path.dirname(os.path.abspath(args.out))
+    os.makedirs(parent, exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
