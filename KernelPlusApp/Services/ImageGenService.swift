@@ -74,7 +74,7 @@ final class ImageGenService: NSObject, ObservableObject {
         refreshLocal()
     }
 
-    func generate(prompt: String, preset: ImagePreset) {
+    @MainActor func generate(prompt: String, preset: ImagePreset) {
         guard !isGenerating else { return }
         guard localFiles.contains(preset.fileName) else { errorText = "先にモデルをダウンロードしてください"; return }
         if LlamaService.shared.isGenerating { errorText = "チャットの生成が終わってから使ってください"; return }
@@ -111,43 +111,44 @@ final class ImageGenService: NSObject, ObservableObject {
     }
 
     private static func runGeneration(modelPath: String, prompt: String, preset: ImagePreset) -> (image: UIImage?, error: String?) {
-        let cPath = strdup(modelPath)
-        let cPrompt = strdup(prompt)
-        defer { free(cPath); free(cPrompt) }
-        var paths = mirage_model_paths()
-        paths.diffusion_model_path = cPath
-        guard let ctx = mirage_ctx_create(&paths) else {
-            return (nil, String(cString: mirage_last_error()))
+        modelPath.withCString { cPath in
+            prompt.withCString { cPrompt in
+                var paths = mirage_model_paths()
+                paths.diffusion_model_path = cPath
+                guard let ctx = mirage_ctx_create(&paths) else {
+                    return (nil, String(cString: mirage_last_error()))
+                }
+                defer { mirage_ctx_free(ctx) }
+                var params = mirage_gen_params()
+                params.prompt = cPrompt
+                params.width = preset.size
+                params.height = preset.size
+                params.steps = preset.steps
+                params.cfg_scale = preset.cfg
+                params.seed = -1
+                params.batch_size = 1
+                guard let result = mirage_generate(ctx, &params) else {
+                    return (nil, String(cString: mirage_last_error()))
+                }
+                defer { mirage_free_image(result) }
+                let w = Int(result.pointee.width)
+                let h = Int(result.pointee.height)
+                let ch = Int(result.pointee.channels)
+                guard w > 0, h > 0, ch == 4, let pixels = result.pointee.pixels else {
+                    return (nil, "画像データが不正でした")
+                }
+                let data = Data(bytes: pixels, count: w * h * ch)
+                guard let provider = CGDataProvider(data: data as CFData),
+                      let cg = CGImage(width: w, height: h, bitsPerComponent: 8, bitsPerPixel: 32,
+                                       bytesPerRow: w * ch, space: CGColorSpaceCreateDeviceRGB(),
+                                       bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.last.rawValue),
+                                       provider: provider, decode: nil, shouldInterpolate: false,
+                                       intent: .defaultIntent) else {
+                    return (nil, "画像の変換に失敗しました")
+                }
+                return (UIImage(cgImage: cg), nil)
+            }
         }
-        defer { mirage_ctx_free(ctx) }
-        var params = mirage_gen_params()
-        params.prompt = cPrompt
-        params.width = preset.size
-        params.height = preset.size
-        params.steps = preset.steps
-        params.cfg_scale = preset.cfg
-        params.seed = -1
-        params.batch_size = 1
-        guard let result = mirage_generate(ctx, &params) else {
-            return (nil, String(cString: mirage_last_error()))
-        }
-        defer { mirage_free_image(result) }
-        let w = Int(result.pointee.width)
-        let h = Int(result.pointee.height)
-        let ch = Int(result.pointee.channels)
-        guard w > 0, h > 0, ch == 4, let pixels = result.pointee.pixels else {
-            return (nil, "画像データが不正でした")
-        }
-        let data = Data(bytes: pixels, count: w * h * ch)
-        guard let provider = CGDataProvider(data: data as CFData),
-              let cg = CGImage(width: w, height: h, bitsPerComponent: 8, bitsPerPixel: 32,
-                               bytesPerRow: w * ch, space: CGColorSpaceCreateDeviceRGB(),
-                               bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.last.rawValue),
-                               provider: provider, decode: nil, shouldInterpolate: false,
-                               intent: .defaultIntent) else {
-            return (nil, "画像の変換に失敗しました")
-        }
-        return (UIImage(cgImage: cg), nil)
     }
 }
 
