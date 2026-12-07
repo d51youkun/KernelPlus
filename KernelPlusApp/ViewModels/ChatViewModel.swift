@@ -16,6 +16,10 @@ final class ChatViewModel: ObservableObject {
     @Published var isGenerating = false
     @Published var statusText: String?
     @Published var imageMode = false
+    /// img2img base photo picked in the composer (session-only), and
+    /// how far the result may drift from it (0..1, higher = freer).
+    @Published var chatBaseImage: UIImage? = nil
+    @Published var chatStrength: Double = 0.65
     /// Assistant text currently being generated (see StreamingState).
     let streaming = StreamingState()
 
@@ -208,11 +212,25 @@ final class ChatViewModel: ObservableObject {
             updateSelected { $0.messages.append(Message(role: .assistant, content: "画像モデルがまだダウンロードされていません。サイドバーの「画像生成」からモデル（SDXS-512など）をダウンロードしてください。")) }
             return
         }
+        let baseImage = chatBaseImage
+        let strength = Float(chatStrength)
+        // Show the base photo on the user's own message, so the
+        // conversation records what the image was made from.
+        if let baseImage, let data = baseImage.pngData() {
+            let name = UUID().uuidString + ".png"
+            if (try? data.write(to: Self.chatImagesDirectory.appendingPathComponent(name), options: .atomic)) != nil {
+                updateSelected { c in
+                    if let idx = c.messages.lastIndex(where: { $0.role == .user }) {
+                        c.messages[idx].imageFileName = name
+                    }
+                }
+            }
+        }
         isGenerating = true
         statusText = "画像を生成中…"
         updateSelected { $0.messages.append(Message(role: .assistant, content: "画像を生成しています…")) }
         let placeholderId = selected?.messages.last?.id
-        service.generateImage(prompt: prompt, preset: preset) { [weak self] image, error in
+        service.generateImage(prompt: prompt, preset: preset, baseImage: baseImage, strength: strength) { [weak self] image, error in
             Task { @MainActor [weak self] in
                 guard let self else { return }
                 self.isGenerating = false
