@@ -50,7 +50,7 @@ def parse_args():
     ap.add_argument("--max-len", type=int, default=2048)
     ap.add_argument("--batch", type=int, default=1)
     ap.add_argument("--grad-accum", type=int, default=16)
-    ap.add_argument("--save-steps", type=int, default=400)
+    ap.add_argument("--save-steps", type=int, default=100)
     ap.add_argument("--warmup-ratio", type=float, default=0.03)
     ap.add_argument("--seed", type=int, default=3407)
     ap.add_argument("--max-samples", type=int, default=0, help="0 = all")
