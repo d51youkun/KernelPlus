@@ -15,6 +15,7 @@ final class ChatViewModel: ObservableObject {
     @Published var settings = AppSettings()
     @Published var isGenerating = false
     @Published var statusText: String?
+    @Published var imageMode = false
     /// Assistant text currently being generated (see StreamingState).
     let streaming = StreamingState()
 
@@ -186,12 +187,65 @@ final class ChatViewModel: ObservableObject {
                 return
             }
         }
+        if imageMode {
+            updateSelected { $0.messages.append(Message(role: .user, content: trimmed)) }
+            if selected?.title == "新しい会話" { let t = String(trimmed.prefix(30)); updateSelected { $0.title = t } }
+            startImageGeneration(prompt: trimmed)
+            return
+        }
         guard let conv = selected, activeModel(for: conv) != nil else { statusText = "先にモデルをダウンロードしてください（左下のモデル管理から）"; return }
         updateSelected { $0.messages.append(Message(role: .user, content: trimmed)) }
         if selected?.title == "新しい会話" { let t = String(trimmed.prefix(30)); updateSelected { $0.title = t } }
         updateSelected { $0.messages.append(Message(role: .assistant, content: "")) }
         startGeneration()
     }
+    /// Image mode: the composer prompt goes to the on-device image
+    /// engine instead of the chat model, and the picture lands in the
+    /// conversation as an assistant message with the image attached.
+    private func startImageGeneration(prompt: String) {
+        let service = ImageGenService.shared
+        guard let preset = ImagePreset.all.first(where: { service.localFiles.contains($0.fileName) }) else {
+            updateSelected { $0.messages.append(Message(role: .assistant, content: "画像モデルがまだダウンロードされていません。サイドバーの「画像生成」からモデル（SDXS-512など）をダウンロードしてください。")) }
+            return
+        }
+        isGenerating = true
+        statusText = "画像を生成中…"
+        updateSelected { $0.messages.append(Message(role: .assistant, content: "画像を生成しています…")) }
+        let placeholderId = selected?.messages.last?.id
+        service.generateImage(prompt: prompt, preset: preset) { [weak self] image, error in
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                self.isGenerating = false
+                self.statusText = nil
+                var fileName: String?
+                var text = "画像を生成しました"
+                if let error {
+                    text = "画像生成に失敗しました：" + error
+                } else if let image, let data = image.pngData() {
+                    let name = UUID().uuidString + ".png"
+                    if (try? data.write(to: Self.chatImagesDirectory.appendingPathComponent(name), options: .atomic)) != nil {
+                        fileName = name
+                    } else {
+                        text = "画像の保存に失敗しました"
+                    }
+                }
+                self.updateSelected { c in
+                    if let pid = placeholderId, let idx = c.messages.firstIndex(where: { $0.id == pid }) {
+                        c.messages[idx].content = text
+                        c.messages[idx].imageFileName = fileName
+                    }
+                }
+            }
+        }
+    }
+
+    static var chatImagesDirectory: URL {
+        let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+        let dir = base.appendingPathComponent("ChatImages", isDirectory: true)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        return dir
+    }
+
     /// Regenerates the last assistant reply (ChatGPT-style).
     func regenerate() {
         guard !isGenerating, let conv = selected else { return }
