@@ -73,8 +73,7 @@ struct InputBarView: View {
             }
         }
         .padding(6)
-        .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 26))
-        .overlay(RoundedRectangle(cornerRadius: 26).stroke(Color.primary.opacity(0.08), lineWidth: 1))
+        .liquidGlass(cornerRadius: 26)
         .fileImporter(isPresented: $showImporter,
                       allowedContentTypes: [.plainText, .text, .json, .commaSeparatedText, .xml],
                       allowsMultipleSelection: false) { result in
