@@ -29,6 +29,7 @@ Sources (all verified on the HF API 2026-12-07, see BUILD_PLAN.md §4):
 import argparse
 import hashlib
 import json
+import os
 import random
 import re
 import sys
@@ -202,7 +203,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     ap.add_argument("--eval-out", default=None)
-    ap.add_argument("--tool-data", default="../data/tool_calls.jsonl")
+    ap.add_argument("--tool-data", default=os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), "..", "data",
+        "tool_calls.jsonl"))
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--eval-frac", type=float, default=0.01)
     args = ap.parse_args()
