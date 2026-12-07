@@ -18,6 +18,8 @@ jobs:
         run: brew install xcodegen
       - name: Fetch llama.xcframework
         run: bash scripts/fetch_llama.sh
+      - name: Fetch sdcpp.xcframework
+        run: bash scripts/fetch_sd.sh
       - name: Generate project
         run: xcodegen generate --spec project.yml
       - name: Build (unsigned)
