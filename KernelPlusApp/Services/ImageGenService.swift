@@ -74,12 +74,24 @@ final class ImageGenService: NSObject, ObservableObject {
         refreshLocal()
     }
 
+    /// View-facing wrapper: mirrors the outcome into the published
+    /// state used by ImageGenView.
     @MainActor func generate(prompt: String, preset: ImagePreset) {
-        guard !isGenerating else { return }
-        guard localFiles.contains(preset.fileName) else { errorText = "先にモデルをダウンロードしてください"; return }
-        if LlamaService.shared.isGenerating { errorText = "チャットの生成が終わってから使ってください"; return }
         errorText = nil
         resultImage = nil
+        generateImage(prompt: prompt, preset: preset) { [weak self] _, error in
+            if let error { self?.errorText = error }
+        }
+    }
+
+    /// Completion-based generation shared by the image screen and the
+    /// chat screen. The completion always fires on the main queue.
+    /// Chat and image models are mutually exclusive in RAM, so the
+    /// chat model is unloaded first.
+    @MainActor func generateImage(prompt: String, preset: ImagePreset, completion: @escaping (UIImage?, String?) -> Void) {
+        guard !isGenerating else { completion(nil, "生成中です"); return }
+        guard localFiles.contains(preset.fileName) else { completion(nil, "先にモデルをダウンロードしてください"); return }
+        if LlamaService.shared.isGenerating { completion(nil, "チャットの生成が終わってから使ってください"); return }
         isGenerating = true
         progressFraction = 0
         progressText = "モデルを読み込み中…"
@@ -101,11 +113,8 @@ final class ImageGenService: NSObject, ObservableObject {
             mirage_set_progress_callback(nil, nil)
             DispatchQueue.main.async {
                 self?.isGenerating = false
-                if let image = outcome.image {
-                    self?.resultImage = image
-                } else {
-                    self?.errorText = outcome.error ?? "生成に失敗しました"
-                }
+                if let image = outcome.image { self?.resultImage = image }
+                completion(outcome.image, outcome.error)
             }
         }
     }
